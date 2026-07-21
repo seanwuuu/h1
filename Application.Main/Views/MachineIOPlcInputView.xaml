@@ -1,0 +1,83 @@
+<UserControl
+    x:Class="Application.Main.Views.MachineIOPlcInputView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:prism="http://prismlibrary.com/"
+    d:DesignHeight="720"
+    d:DesignWidth="620"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="#FFE8D5"
+    FontSize="14"
+    mc:Ignorable="d">
+    <Border BorderBrush="#E65100" BorderThickness="4,0,0,0">
+        <Grid Margin="8,4,8,4">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Margin="0,0,0,8">
+                <TextBlock
+                    FontSize="16"
+                    FontWeight="Bold"
+                    Foreground="#E65100"
+                    Text="Grindler OPC IN（非机台IO）· PLC→PC · 只读" />
+                <TextBlock
+                    Margin="0,2,0,0"
+                    FontSize="12"
+                    Foreground="#BF360C"
+                    Text="{Binding ConnectionStatus}" />
+                <TextBlock
+                    FontSize="11"
+                    Foreground="#6D4C41"
+                    Text="前缀 [PLC INxx]；数据来自 OPC 缓存，与雷赛 X/DI 无关" />
+            </StackPanel>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding Signals}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="0,0,0,6" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="88"
+                                    Background="#E65100"
+                                    FontSize="12"
+                                    Foreground="White"
+                                    Padding="4,4"
+                                    Text="{Binding Prefix}"
+                                    TextAlignment="Center" />
+                                <Border
+                                    Width="2"
+                                    Height="28"
+                                    Margin="4,0"
+                                    Background="#BF360C" />
+                                <TextBlock
+                                    Width="200"
+                                    Background="#FFCC80"
+                                    FontSize="12"
+                                    Padding="6,4"
+                                    Text="{Binding Label}"
+                                    TextWrapping="NoWrap"
+                                    ToolTip="{Binding Name}" />
+                                <Border
+                                    Width="18"
+                                    Height="18"
+                                    Margin="10,0,6,0"
+                                    VerticalAlignment="Center"
+                                    Background="{Binding Value, Converter={StaticResource BooleanToColorConverter}}"
+                                    CornerRadius="9" />
+                                <TextBlock
+                                    Width="56"
+                                    VerticalAlignment="Center"
+                                    FontSize="12"
+                                    Text="{Binding StatusText}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+    </Border>
+</UserControl>

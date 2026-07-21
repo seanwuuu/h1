@@ -1,0 +1,170 @@
+﻿<UserControl
+    x:Class="Application.Main.Views.MachineHandlerView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:Application.Share.Controls;assembly=Application.Share"
+    xmlns:coremodel="clr-namespace:Core.Models;assembly=Core"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:Application.Main.Views"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:prism="http://prismlibrary.com/"
+    xmlns:vm="clr-namespace:Application.Main.ViewModels"
+    d:DesignHeight="900"
+    d:DesignWidth="1800"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="#B8D8FF"
+    FontSize="16"
+    mc:Ignorable="d">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!--  控制面板  -->
+        <Border
+            Grid.Row="0"
+            Margin="0,0,0,10"
+            Padding="10"
+            BorderBrush="LightBlue"
+            BorderThickness="1">
+            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                <TextBlock
+                    Margin="5"
+                    VerticalAlignment="Center"
+                    Text="选择气缸:" />
+                <ComboBox
+                    Width="150"
+                    Margin="5"
+                    ItemsSource="{Binding CylinderTypes}"
+                    SelectedItem="{Binding SelectedCylinderType}" />
+                <Button
+                    Width="80"
+                    Margin="5"
+                    Background="LightGreen"
+                    Command="{Binding ExtendCommand}"
+                    Content="伸出" />
+                <Button
+                    Width="80"
+                    Margin="5"
+                    Background="LightSalmon"
+                    Command="{Binding RetractCommand}"
+                    Content="缩回" />
+                <Button
+                    Width="80"
+                    Margin="5"
+                    Background="Orange"
+                    Command="{Binding ResetCommand}"
+                    Content="复位" />
+                <TextBlock
+                    Margin="20,5,5,5"
+                    VerticalAlignment="Center"
+                    Foreground="Blue"
+                    Text="{Binding StatusMessage}" />
+            </StackPanel>
+        </Border>
+
+        <!--  气缸状态列表  -->
+        <Border
+            Grid.Row="1"
+            Margin="0,0,0,10"
+            Padding="5"
+            BorderBrush="LightGray"
+            BorderThickness="1">
+            <TextBlock
+                HorizontalAlignment="Center"
+                FontWeight="Bold"
+                Text="所有气缸状态" />
+        </Border>
+
+        <ScrollViewer Grid.Row="2">
+            <ItemsControl ItemsSource="{Binding CylinderItems}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border
+                            MinWidth="200"
+                            Margin="5"
+                            Padding="10"
+                            BorderBrush="Gray"
+                            BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    FontSize="14"
+                                    FontWeight="Bold"
+                                    Text="{Binding CylinderId}" />
+                                <TextBlock
+                                    Margin="0,5"
+                                    FontSize="12"
+                                    Text="{Binding Status.StatusMessage}"
+                                    TextWrapping="Wrap" />
+
+                                <Border Margin="0,5" Visibility="{Binding HasSensor, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                        <Border
+                                            Width="20"
+                                            Height="20"
+                                            Margin="2"
+                                            Background="{Binding Status.IsRetracted, Converter={StaticResource BoolToColorConverter}}"
+                                            ToolTip="缩回到位传感器" />
+                                        <Border
+                                            Width="20"
+                                            Height="20"
+                                            Margin="2"
+                                            Background="{Binding Status.IsExtended, Converter={StaticResource BoolToColorConverter}}"
+                                            ToolTip="伸出到位传感器" />
+
+                                    </StackPanel>
+                                </Border>
+
+                                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                    <Button
+                                        Width="60"
+                                        Margin="2"
+                                        Command="{Binding ExtendCommand}"
+                                        Content="伸出" />
+                                    <Button
+                                        Width="60"
+                                        Margin="2"
+                                        Command="{Binding RetractCommand}"
+                                        Content="缩回" />
+                                    <Button
+                                        Width="60"
+                                        Margin="2"
+                                        Background="Orange"
+                                        Command="{Binding ResetCommand}"
+                                        Content="复位"
+                                        Foreground="White"
+                                        Visibility="{Binding HasSensor, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                </StackPanel>
+
+                                <TextBlock
+                                    FontWeight="Bold"
+                                    Foreground="Red"
+                                    Text="故障!"
+                                    Visibility="{Binding Status.IsFaulted, Converter={StaticResource BooleanToVisibilityConverter}}" />
+
+                                <TextBlock
+                                    FontSize="10"
+                                    Foreground="Gray"
+                                    Text="无传感器反馈"
+                                    Visibility="{Binding HasSensor, Converter={StaticResource InverseBooleanToVisibilityConverter}}" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
+

@@ -1,0 +1,339 @@
+﻿<UserControl
+    x:Class="Application.Main.Views.MachinePageView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:coremodel="clr-namespace:Core.Models;assembly=Core"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:iconpacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:Application.Main.Views"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:prism="http://prismlibrary.com/"
+    xmlns:views="clr-namespace:Application.Main.Views"
+    xmlns:vm="clr-namespace:Application.Main.ViewModels"
+    Width="800"
+    Height="600"
+    d:DataContext="{d:DesignInstance vm:MachinePageViewModel}"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="#B8D8FF"
+    BorderBrush="#0078D7"
+    BorderThickness="1"
+    FontSize="16"
+    mc:Ignorable="d">
+    <!--  GroupBox 包裹整个页面，标题为 /O Status  -->
+    <GroupBox
+        Margin="5,5"
+        Padding="5"
+        BorderBrush="#CCCCCC"
+        BorderThickness="2"
+        Header="I/O Status">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <!--  I/O Status 区域  -->
+                <RowDefinition Height="Auto" />
+                <!--  数值/时间戳区域  -->
+            </Grid.RowDefinitions>
+
+            <!--  I/O Status 区域  -->
+            <Border
+                Grid.Row="0"
+                Margin="0,0,0,15"
+                Padding="10"
+                BorderBrush="#DDDDDD"
+                BorderThickness="1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <!--  左列：传感器/报警项  -->
+                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                        <!--  Main Air Sensor  -->
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock
+                                Style="{StaticResource MachineStatusLabelStyle}"
+                                Text="Main Air Sensor"
+                                TextAlignment="Right" />
+                            <Border
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+                                Style="{StaticResource StatusLightStyle}" />
+                        </StackPanel>
+
+                        <!--  Vacuum Sensor (三个小圆点)  -->
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource MachineStatusLabelStyle}" Text="Vacuum Sensor" />
+                            <StackPanel Orientation="Horizontal">
+                                <Border
+                                    Margin="10,0,10,0"
+                                    Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+                                    Style="{StaticResource StatusLightStyle}" />
+                                <Border
+                                    Margin="0,0,10,0"
+                                    Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+                                    Style="{StaticResource StatusLightStyle}" />
+                                <Border
+                                    Margin="0,0,10,0"
+                                    Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+                                    Style="{StaticResource StatusLightStyle}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!--  Vacuum Pump Flow Sensor  -->
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource MachineStatusLabelStyle}" Text="Vacuum Pump Flow Sensor" />
+                            <Border
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+                                Style="{StaticResource StatusLightStyle}" />
+                        </StackPanel>
+
+                        <!--  Coolant Flow Sensor  -->
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource MachineStatusLabelStyle}" Text="Coolant Flow Sensor" />
+                            <Border
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+                                Style="{StaticResource StatusLightStyle}" />
+                        </StackPanel>
+
+                        <!--  CP Trip Alarm  -->
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource MachineStatusLabelStyle}" Text="CP Trip Alarm " />
+                            <Border
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+                                Style="{StaticResource StatusLightStyle}" />
+                        </StackPanel>
+
+                        <!--  MC Alarm  -->
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource MachineStatusLabelStyle}" Text=" MC Alarm " />
+                            <Border
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+                                Style="{StaticResource StatusLightStyle}" />
+                        </StackPanel>
+
+                        <!--  Water Level Sensor  -->
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource MachineStatusLabelStyle}" Text=" Water Level Sensor " />
+                            <Border
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+                                Style="{StaticResource StatusLightStyle}" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!--  右列：传感器/报警项  -->
+                    <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                        <!--  Wheel Thick Under Limit  -->
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource MachineStatusLabelStyle}" Text="Wheel Thick Under Limit" />
+                            <Border
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+                                Style="{StaticResource StatusLightStyle}" />
+                        </StackPanel>
+
+                        <!--  Stone Thick Under Limit  -->
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock
+                                Style="{StaticResource MachineStatusLabelStyle}"
+                                Text="Stone Thick Under Limit"
+                                TextAlignment="Right" />
+                            <Border
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+                                Style="{StaticResource StatusLightStyle}" />
+                        </StackPanel>
+
+                        <!--  Spindle Coolant Sensor  -->
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock
+                                Style="{StaticResource MachineStatusLabelStyle}"
+                                Text=" Spindle Coolant Sensor"
+                                TextAlignment="Right" />
+                            <Border
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+                                Style="{StaticResource StatusLightStyle}" />
+                        </StackPanel>
+
+                        <!--  Spindle Temp. Alarm  -->
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock
+                                Style="{StaticResource MachineStatusLabelStyle}"
+                                Text=" Spindle Temp. Alarm"
+                                TextAlignment="Right" />
+                            <Border
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+                                Style="{StaticResource StatusLightStyle}" />
+                        </StackPanel>
+
+
+                        <!--  Cylinder Check Valve Alarm  -->
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock
+                                Style="{StaticResource MachineStatusLabelStyle}"
+                                Text="  Cylinder Check Valve Alarm"
+                                TextAlignment="Right" />
+                            <Border
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+                                Style="{StaticResource StatusLightStyle}" />
+                        </StackPanel>
+
+                        <!--  Cylinder IR Level Alarm  -->
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock
+                                Style="{StaticResource MachineStatusLabelStyle}"
+                                Text="Cylinder IR Level Alarm"
+                                TextAlignment="Right" />
+                            <Border
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+                                Style="{StaticResource StatusLightStyle}" />
+                        </StackPanel>
+
+                        <!--  Door Open  -->
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock
+                                Style="{StaticResource MachineStatusLabelStyle}"
+                                Text="Door Open "
+                                TextAlignment="Right" />
+                            <Border
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+                                Style="{StaticResource StatusLightStyle}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <!--  数值/时间戳区域  -->
+            <Grid Grid.Row="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!--  第一行：ZeroSet Status 独占一整行（跨两列）  -->
+                <StackPanel
+                    Grid.Row="0"
+                    Grid.ColumnSpan="2"
+                    Margin="0,0,0,1"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal">
+                    <TextBlock
+                        Width="150"
+                        Style="{StaticResource MachineStatusLabelStyle}"
+                        Text="ZeroSet Status" />
+                    <Border Width="183" Style="{StaticResource MachineBorder}">
+                        <TextBlock
+                            Foreground="Yellow"
+                            Style="{StaticResource MachineWhiteText}"
+                            Text="2021/12/08 14:48" />
+                    </Border>
+                </StackPanel>
+
+                <!--  第二行：左列：Wheel Touch Pos. / 右列：Touch Status  -->
+                <StackPanel
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Margin="0,0,10,0">
+                    <!--  Wheel Touch Pos.  -->
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource MachineStatusLabelStyle}" Text="Wheel Touch Pos." />
+                        <Border Style="{StaticResource MachineBorder}">
+                            <TextBlock Style="{StaticResource MachineWhiteText}" Text="72037" />
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Margin="10,0,0,0">
+                    <!--  Touch Status  -->
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock
+                            Width="160"
+                            Style="{StaticResource MachineStatusLabelStyle}"
+                            Text="Touch Status" />
+                        <Border Width="190" Style="{StaticResource MachineBorder}">
+                            <TextBlock Style="{StaticResource MachineWhiteText}" Text="Touched" />
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+
+                <!--  第三行：左列：Wheel Work Wear / 右列：Wheel Change Time  -->
+                <StackPanel
+                    Grid.Row="2"
+                    Grid.Column="0"
+                    Margin="0,0,10,0">
+                    <!--  Wheel Work Wear  -->
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource MachineStatusLabelStyle}" Text="Wheel Work Wear" />
+                        <Border Style="{StaticResource MachineBorder}">
+                            <TextBlock Style="{StaticResource MachineWhiteText}" Text="0.000/0.000" />
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    Margin="10,0,0,0">
+                    <!--  Wheel Change Time  -->
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock
+                            Width="160"
+                            Style="{StaticResource MachineStatusLabelStyle}"
+                            Text="Wheel Change Time" />
+                        <Border Width="190" Style="{StaticResource MachineBorder}">
+                            <TextBlock Style="{StaticResource MachineWhiteText}" Text="1970/01/01 09:00" />
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+
+                <!--  第四行：左列：Stone Work Wear / 右列：Stone Change Time  -->
+                <StackPanel
+                    Grid.Row="3"
+                    Grid.Column="0"
+                    Margin="0,0,10,0">
+                    <!--  Stone Work Wear  -->
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource MachineStatusLabelStyle}" Text="Stone Work Wear" />
+                        <Border Style="{StaticResource MachineBorder}">
+                            <TextBlock Style="{StaticResource MachineWhiteText}" Text="3.100/25.000" />
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel
+                    Grid.Row="3"
+                    Grid.Column="1"
+                    Margin="10,0,0,0">
+                    <!--  Stone Change Time  -->
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock
+                            Width="160"
+                            Style="{StaticResource MachineStatusLabelStyle}"
+                            Text="Stone Change Time" />
+                        <Border Width="190" Style="{StaticResource MachineBorder}">
+                            <TextBlock Style="{StaticResource MachineWhiteText}" Text="2021/12/01 09:08" />
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Grid>
+
+    </GroupBox>
+</UserControl>

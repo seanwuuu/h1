@@ -1,0 +1,1589 @@
+﻿<UserControl
+    x:Class="Application.Config.Views.ConfigAxisView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controlcard="clr-namespace:Hardware.ControlCard.Base;assembly=Hardware.ControlCard.Base"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:iconpacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:Application.Config.Views"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:prism="http://prismlibrary.com/"
+    xmlns:vm="clr-namespace:Application.Config.ViewModels;assembly=Application.Config"
+    d:DataContext="{d:DesignInstance vm:ConfigAxisViewModel}"
+    d:DesignHeight="900"
+    d:DesignWidth="1280"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="{StaticResource Login.Background.Color}"
+    FontSize="16"
+    mc:Ignorable="d">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition />
+            <ColumnDefinition />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <Grid
+            Grid.Row="0"
+            Grid.Column="0"
+            Background="White">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="25" />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <Border Background="#F5F5F5">
+                <TextBlock
+                    Margin="5,0"
+                    VerticalAlignment="Center"
+                    Text="Wheel(主轴上下)" />
+            </Border>
+            <Border Grid.Row="1" Margin="5,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Vertical">
+                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                            <Border
+                                Margin="0,0,0,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{StaticResource Main.Background.Color}">
+                                <TextBlock Margin="0,10,5,10">
+                                    <Run FontSize="13" Text="位置: " />
+                                    <Run
+                                        FontSize="13"
+                                        Foreground="Green"
+                                        Text="{Binding ControlCard.ServoDatas[0].DisplayPosition, Mode=OneWay, StringFormat=F2}" />
+                                    <Run FontSize="13" Text=" um" />
+                                </TextBlock>
+                            </Border>
+                            <Border
+                                Margin="5,0,0,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{StaticResource Main.Background.Color}">
+                                <TextBlock Margin="10,10,5,10">
+                                    <Run FontSize="13" Text="扭矩: " />
+                                    <Run
+                                        FontSize="13"
+                                        Foreground="Green"
+                                        Text="{Binding ControlCard.ServoDatas[0].DisplayTorque, Mode=OneWay}" />
+                                    <Run FontSize="13" Text="%" />
+                                </TextBlock>
+                            </Border>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                            <Border
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{StaticResource Main.Background.Color}">
+                                <TextBlock Margin="5,10,5,10">
+                                    <Run FontSize="13" Text="速度: " />
+                                    <Run
+                                        FontSize="13"
+                                        Foreground="Green"
+                                        Text="{Binding ControlCard.ServoDatas[0]. DisplayVelocity, Mode=OneWay, StringFormat=F2}" />
+                                    <Run FontSize="13" Text=" um/s" />
+                                </TextBlock>
+                            </Border>
+
+
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel
+                        Grid.Row="1"
+                        Margin="10,10,0,25"
+                        Orientation="Vertical">
+                        <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                            <TextBlock
+                                Margin="0,0,0,0"
+                                VerticalAlignment="Center"
+                                Text="P" />
+                            <Border
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.ServoDatas[0].IsPositiveHardLimit, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+                                Style="{StaticResource StatusLightStyle}" />
+                            <TextBlock
+                                Margin="10,0,0,0"
+                                VerticalAlignment="Center"
+                                Text="N" />
+                            <Border
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.ServoDatas[0].IsNegativeHardLimit, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+                                Style="{StaticResource StatusLightStyle}" />
+                            <TextBlock
+                                Margin="10,0,0,0"
+                                VerticalAlignment="Center"
+                                Text="O" />
+                            <Border
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.ServoDatas[0].IsAtOrigin, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+                                Style="{StaticResource StatusLightStyle}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                FontSize="13"
+                                Text="等待位" />
+                            <Rectangle Width="20" />
+                            <TextBox
+                                x:Name="_Wheel等待位"
+                                Width="100"
+                                Height="30"
+                                Margin="5,0"
+                                Tag="{x:Static controlcard:AxisType.Wheel}"
+                                Text="{Binding SystemConfigManager.WheelAxisParams.等待位, UpdateSourceTrigger=LostFocus}" />
+                            <Button
+                                Command="{Binding MoveAbsoluteCommand}"
+                                CommandParameter="{Binding ElementName=_Wheel等待位}"
+                                Content="移动" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                FontSize="13"
+                                Text="允转位" />
+                            <Rectangle Width="20" />
+                            <TextBox
+                                x:Name="_Wheel允转位"
+                                Width="100"
+                                Height="30"
+                                Margin="5,0"
+                                Tag="{x:Static controlcard:AxisType.Wheel}"
+                                Text="{Binding SystemConfigManager.WheelAxisParams.允转位, UpdateSourceTrigger=LostFocus}" />
+                            <Button
+                                Command="{Binding MoveAbsoluteCommand}"
+                                CommandParameter="{Binding ElementName=_Wheel允转位}"
+                                Content="移动" />
+                        </StackPanel>
+
+                    </StackPanel>
+
+                    <WrapPanel Grid.Row="2">
+                        <Button Style="{StaticResource JogButtonStyle}">
+                            <Button.Content>向上</Button.Content>
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                    <i:InvokeCommandAction Command="{Binding WheelUpPressCommand}" />
+                                </i:EventTrigger>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                    <i:InvokeCommandAction Command="{Binding WheelUpReleaseCommand}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </Button>
+                        <Button Style="{StaticResource JogButtonStyle}">
+                            <Button.Content>向下</Button.Content>
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                    <i:InvokeCommandAction Command="{Binding WheelDownPressCommand}" />
+                                </i:EventTrigger>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                    <i:InvokeCommandAction Command="{Binding WheelDownReleaseCommand}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </Button>
+                        <Button
+                            Command="{Binding AxisJogMinusCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.Wheel}}"
+                            Content="寸动上"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisJogPlusCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.Wheel}}"
+                            Content="寸动下"
+                            Style="{StaticResource JogButtonStyle}" />
+
+                        <Button
+                            Command="{Binding AxisResetCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.Wheel}}"
+                            Content="复位"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisStopCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.Wheel}}"
+                            Content="停止"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisRecoverCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.Wheel}}"
+                            Content="回零"
+                            IsEnabled="False"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisEnableCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.Wheel}}"
+                            Style="{StaticResource JogButtonStyle}">
+                            <StackPanel Orientation="Horizontal">
+                                <Border
+                                    Width="20"
+                                    Height="20"
+                                    Margin="0,0,5,0"
+                                    VerticalAlignment="Center" />
+                                <StackPanel Orientation="Horizontal">
+                                    <Border
+                                        Width="16"
+                                        Height="16"
+                                        Margin="-30,0,5,0"
+                                        VerticalAlignment="Center"
+                                        Background="{Binding ControlCard.ServoDatas[0].IsServoOn, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+                                        BorderBrush="Black"
+                                        BorderThickness="1"
+                                        CornerRadius="30" />
+                                    <TextBlock FontSize="13" Text="使能" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Button>
+                    </WrapPanel>
+                </Grid>
+            </Border>
+        </Grid>
+        <Grid
+            Grid.Row="0"
+            Grid.Column="1"
+            Background="White">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="25" />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <Border Background="#F5F5F5">
+                <TextBlock
+                    Margin="5,0"
+                    VerticalAlignment="Center"
+                    Text="Table(转台)" />
+            </Border>
+            <Border Grid.Row="1" Margin="5,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto" />
+                        <RowDefinition Height="auto" />
+                        <RowDefinition Height="auto" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Vertical">
+                        <StackPanel Orientation="Vertical">
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <Border
+                                    Margin="0,0,0,0"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Background="{StaticResource Main.Background.Color}">
+                                    <TextBlock Margin="0,10,5,10">
+                                        <Run FontSize="13" Text="位置: " />
+                                        <Run
+                                            FontSize="13"
+                                            Foreground="Green"
+                                            Text="{Binding ControlCard.ServoDatas[1].DisplayPosition, Mode=OneWay, StringFormat=F2}" />
+                                        <Run FontSize="13" Text="度" />
+                                    </TextBlock>
+                                </Border>
+                                <Border
+                                    Margin="5,0,0,0"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Background="{StaticResource Main.Background.Color}">
+                                    <TextBlock Margin="10,10,5,10">
+                                        <Run FontSize="13" Text="扭矩: " />
+                                        <Run
+                                            FontSize="13"
+                                            Foreground="Green"
+                                            Text="{Binding ControlCard.ServoDatas[1].DisplayTorque, Mode=OneWay}" />
+                                        <Run FontSize="13" Text="%" />
+                                    </TextBlock>
+                                </Border>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <Border
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Background="{StaticResource Main.Background.Color}">
+                                    <TextBlock Margin="5,10,5,10">
+                                        <Run FontSize="13" Text="速度: " />
+                                        <Run
+                                            FontSize="13"
+                                            Foreground="Green"
+                                            Text="{Binding ControlCard.ServoDatas[1]. DisplayVelocity, Mode=OneWay, StringFormat=F2}" />
+                                        <Run FontSize="13" Text="rpm" />
+                                    </TextBlock>
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontSize="13"
+                                    Text="P1.1" />
+                                <Rectangle Width="2" />
+                                <TextBox
+                                    x:Name="_壹号正角度"
+                                    Width="50"
+                                    Height="30"
+                                    Margin="5,0"
+                                    Tag="{x:Static controlcard:AxisType.Table}"
+                                    Text="{Binding SystemConfigManager.TableAxisParams.壹号正角度, UpdateSourceTrigger=LostFocus}" />
+                                <Button
+                                    Command="{Binding MoveAbsoluteCommand}"
+                                    CommandParameter="{Binding ElementName=_壹号正角度}"
+                                    Content="移动" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontSize="13"
+                                    Text="P2.1" />
+                                <Rectangle Width="2" />
+                                <TextBox
+                                    x:Name="_贰号正角度"
+                                    Width="50"
+                                    Height="30"
+                                    Margin="5,0"
+                                    Tag="{x:Static controlcard:AxisType.Table}"
+                                    Text="{Binding SystemConfigManager.TableAxisParams.贰号正角度, UpdateSourceTrigger=LostFocus}" />
+                                <Button
+                                    Command="{Binding MoveAbsoluteCommand}"
+                                    CommandParameter="{Binding ElementName=_贰号正角度}"
+                                    Content="移动" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontSize="13"
+                                    Text="P3.1" />
+                                <Rectangle Width="2" />
+                                <TextBox
+                                    x:Name="_叁号正角度"
+                                    Width="50"
+                                    Height="30"
+                                    Margin="5,0"
+                                    Tag="{x:Static controlcard:AxisType.Table}"
+                                    Text="{Binding SystemConfigManager.TableAxisParams.叁号正角度, UpdateSourceTrigger=LostFocus}" />
+                                <Button
+                                    Command="{Binding MoveAbsoluteCommand}"
+                                    CommandParameter="{Binding ElementName=_叁号正角度}"
+                                    Content="移动" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontSize="13"
+                                    Text="等待位"
+                                    TextAlignment="Right" />
+                                <Rectangle Width="2" />
+                                <TextBox
+                                    x:Name="_Table等待位"
+                                    Width="50"
+                                    Height="30"
+                                    Margin="5,0"
+                                    Tag="{x:Static controlcard:AxisType.Table}"
+                                    Text="{Binding SystemConfigManager.TableAxisParams.等待位, UpdateSourceTrigger=LostFocus}" />
+                                <Button
+                                    Command="{Binding MoveAbsoluteCommand}"
+                                    CommandParameter="{Binding ElementName=_Table等待位}"
+                                    Content="移动" />
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontSize="13"
+                                    Text="P1.2" />
+                                <Rectangle Width="2" />
+                                <TextBox
+                                    x:Name="_壹号负角度"
+                                    Width="50"
+                                    Height="30"
+                                    Margin="5,0"
+                                    Tag="{x:Static controlcard:AxisType.Table}"
+                                    Text="{Binding SystemConfigManager.TableAxisParams.壹号负角度, UpdateSourceTrigger=LostFocus}" />
+                                <Button
+                                    Command="{Binding MoveAbsoluteCommand}"
+                                    CommandParameter="{Binding ElementName=_壹号负角度}"
+                                    Content="移动" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontSize="13"
+                                    Text="P2.2" />
+                                <Rectangle Width="2" />
+                                <TextBox
+                                    x:Name="_贰号负角度"
+                                    Width="50"
+                                    Height="30"
+                                    Margin="5,0"
+                                    Tag="{x:Static controlcard:AxisType.Table}"
+                                    Text="{Binding SystemConfigManager.TableAxisParams.贰号负角度, UpdateSourceTrigger=LostFocus}" />
+                                <Button
+                                    Command="{Binding MoveAbsoluteCommand}"
+                                    CommandParameter="{Binding ElementName=_贰号负角度}"
+                                    Content="移动" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontSize="13"
+                                    Text="P3.2" />
+                                <Rectangle Width="2" />
+                                <TextBox
+                                    x:Name="_叁号负角度"
+                                    Width="50"
+                                    Height="30"
+                                    Margin="5,0"
+                                    Tag="{x:Static controlcard:AxisType.Table}"
+                                    Text="{Binding SystemConfigManager.TableAxisParams.叁号负角度, UpdateSourceTrigger=LostFocus}" />
+                                <Button
+                                    Command="{Binding MoveAbsoluteCommand}"
+                                    CommandParameter="{Binding ElementName=_叁号负角度}"
+                                    Content="移动" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+
+                    <WrapPanel Grid.Row="2" Margin="0,0,0,0">
+                        <Button Style="{StaticResource JogButtonStyle}">
+                            <Button.Content>逆时针</Button.Content>
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                    <i:InvokeCommandAction Command="{Binding TableTurnPositivePressCommand}" />
+                                </i:EventTrigger>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                    <i:InvokeCommandAction Command="{Binding TableTurnPositiveReleaseCommand}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </Button>
+                        <Button Style="{StaticResource JogButtonStyle}">
+                            <Button.Content>顺时针</Button.Content>
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                    <i:InvokeCommandAction Command="{Binding TableTurnNegativePressCommand}" />
+                                </i:EventTrigger>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                    <i:InvokeCommandAction Command="{Binding TableTurnNegativeReleaseCommand}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </Button>
+                        <Button
+                            Command="{Binding AxisJogPlusCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.Table}}"
+                            Content="寸动逆"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisJogMinusCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.Table}}"
+                            Content="寸动顺"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisResetCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.Table}}"
+                            Content="复位"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisStopCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.Table}}"
+                            Content="停止"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisRecoverCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.Table}}"
+                            Content="回零"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisEnableCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.Table}}"
+                            Style="{StaticResource JogButtonStyle}">
+                            <StackPanel Orientation="Horizontal">
+                                <Border
+                                    Width="20"
+                                    Height="20"
+                                    Margin="0,0,5,0"
+                                    VerticalAlignment="Center" />
+                                <StackPanel Orientation="Horizontal">
+                                    <Border
+                                        Width="16"
+                                        Height="16"
+                                        Margin="-30,0,5,0"
+                                        VerticalAlignment="Center"
+                                        Background="{Binding ControlCard.ServoDatas[1].IsServoOn, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+                                        BorderBrush="Black"
+                                        BorderThickness="1"
+                                        CornerRadius="30" />
+                                    <TextBlock Text="使能" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Button>
+                    </WrapPanel>
+                </Grid>
+            </Border>
+        </Grid>
+        <Grid
+            Grid.Row="0"
+            Grid.Column="2"
+            Background="White">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="25" />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <Border Background="#F5F5F5">
+                <TextBlock
+                    Margin="5,0"
+                    VerticalAlignment="Center"
+                    Text="DressTurn(磨刀旋转)" />
+            </Border>
+            <Border Grid.Row="1" Margin="5,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Vertical">
+                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                            <Border
+                                Margin="0,0,0,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{StaticResource Main.Background.Color}">
+                                <TextBlock Margin="0,10,5,10">
+                                    <Run FontSize="13" Text="位置: " />
+                                    <Run
+                                        FontSize="13"
+                                        Foreground="Green"
+                                        Text="{Binding ControlCard.ServoDatas[2].DisplayPosition, Mode=OneWay, StringFormat=F2}" />
+                                    <Run FontSize="13" Text=" 度" />
+                                </TextBlock>
+                            </Border>
+                            <Border
+                                Margin="5,0,0,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{StaticResource Main.Background.Color}">
+                                <TextBlock Margin="10,10,5,10">
+                                    <Run FontSize="13" Text="扭矩: " />
+                                    <Run
+                                        FontSize="13"
+                                        Foreground="Green"
+                                        Text="{Binding ControlCard.ServoDatas[2].DisplayTorque, Mode=OneWay}" />
+                                    <Run FontSize="13" Text="%" />
+                                </TextBlock>
+                            </Border>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                            <Border
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{StaticResource Main.Background.Color}">
+                                <TextBlock Margin="5,10,5,10">
+                                    <Run FontSize="13" Text="速度: " />
+                                    <Run
+                                        FontSize="13"
+                                        Foreground="Green"
+                                        Text="{Binding ControlCard.ServoDatas[2]. DisplayVelocity, Mode=OneWay, StringFormat=F2}" />
+                                    <Run FontSize="13" Text="rpm" />
+                                </TextBlock>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel
+                        Grid.Row="1"
+                        Margin="10,10,0,90"
+                        Orientation="Vertical">
+                        <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                FontSize="13"
+                                Text="等待位" />
+                            <Rectangle Width="20" />
+                            <TextBox
+                                x:Name="_DressTurn等待位"
+                                Width="100"
+                                Height="30"
+                                Margin="5,0"
+                                Tag="{x:Static controlcard:AxisType.DressTurn}"
+                                Text="{Binding SystemConfigManager.DressTurnAxisParams.等待位, UpdateSourceTrigger=LostFocus}" />
+                            <Button
+                                Command="{Binding MoveAbsoluteCommand}"
+                                CommandParameter="{Binding ElementName=_DressTurn等待位}"
+                                Content="移动" />
+                        </StackPanel>
+
+
+                    </StackPanel>
+
+                    <WrapPanel Grid.Row="2">
+                        <Button Style="{StaticResource JogButtonStyle}">
+                            <Button.Content>逆时针</Button.Content>
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                    <i:InvokeCommandAction Command="{Binding DressTurnPostivePressCommand}" />
+                                </i:EventTrigger>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                    <i:InvokeCommandAction Command="{Binding DressTurnPostiveReleaseCommand}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </Button>
+                        <Button Style="{StaticResource JogButtonStyle}">
+                            <Button.Content>顺时针</Button.Content>
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                    <i:InvokeCommandAction Command="{Binding DressTurnNegtivePressCommand}" />
+                                </i:EventTrigger>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                    <i:InvokeCommandAction Command="{Binding DressTurnNegtiveReleaseCommand}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </Button>
+                        <Button
+                            Command="{Binding AxisResetCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.DressTurn}}"
+                            Content="复位"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisStopCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.DressTurn}}"
+                            Content="停止"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisRecoverCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.DressTurn}}"
+                            Content="回零"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisEnableCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.DressTurn}}"
+                            Style="{StaticResource JogButtonStyle}">
+                            <StackPanel Orientation="Horizontal">
+                                <Border
+                                    Width="20"
+                                    Height="20"
+                                    Margin="0,0,5,0"
+                                    VerticalAlignment="Center" />
+                                <StackPanel Orientation="Horizontal">
+                                    <Border
+                                        Width="16"
+                                        Height="16"
+                                        Margin="-30,0,5,0"
+                                        VerticalAlignment="Center"
+                                        Background="{Binding ControlCard.ServoDatas[2].IsServoOn, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+                                        BorderBrush="Black"
+                                        BorderThickness="1"
+                                        CornerRadius="30" />
+                                    <TextBlock FontSize="13" Text="使能" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Button>
+                    </WrapPanel>
+                </Grid>
+            </Border>
+        </Grid>
+        <Grid
+            Grid.Row="0"
+            Grid.Column="3"
+            Background="White">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="25" />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <Border Background="#F5F5F5">
+                <TextBlock
+                    Margin="5,0"
+                    VerticalAlignment="Center"
+                    Text="Dress(磨刀上下)" />
+            </Border>
+            <Border Grid.Row="1" Margin="5,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Vertical">
+                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                            <Border
+                                Margin="0,0,0,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{StaticResource Main.Background.Color}">
+                                <TextBlock Margin="0,10,5,10">
+                                    <Run FontSize="13" Text="位置: " />
+                                    <Run
+                                        FontSize="13"
+                                        Foreground="Green"
+                                        Text="{Binding ControlCard.ServoDatas[3].DisplayPosition, Mode=OneWay, StringFormat=F2}" />
+                                    <Run FontSize="13" Text=" um" />
+                                </TextBlock>
+                            </Border>
+                            <Border
+                                Margin="5,0,0,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{StaticResource Main.Background.Color}">
+                                <TextBlock Margin="10,10,5,10">
+                                    <Run FontSize="13" Text="扭矩: " />
+                                    <Run
+                                        FontSize="13"
+                                        Foreground="Green"
+                                        Text="{Binding ControlCard.ServoDatas[3].DisplayTorque, Mode=OneWay}" />
+                                    <Run FontSize="13" Text="%" />
+                                </TextBlock>
+                            </Border>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                            <Border
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{StaticResource Main.Background.Color}">
+                                <TextBlock Margin="5,10,5,10">
+                                    <Run FontSize="13" Text="速度: " />
+                                    <Run
+                                        FontSize="13"
+                                        Foreground="Green"
+                                        Text="{Binding ControlCard.ServoDatas[3]. DisplayVelocity, Mode=OneWay, StringFormat=F2}" />
+                                    <Run FontSize="13" Text=" um/s" />
+                                </TextBlock>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel
+                        Grid.Row="1"
+                        Margin="10,10,0,25"
+                        Orientation="Vertical">
+                        <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                            <TextBlock
+                                Margin="0,0,0,0"
+                                VerticalAlignment="Center"
+                                Text="P" />
+                            <Border
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.ServoDatas[3].IsPositiveHardLimit, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+                                Style="{StaticResource StatusLightStyle}" />
+                            <TextBlock
+                                Margin="10,0,0,0"
+                                VerticalAlignment="Center"
+                                Text="N" />
+                            <Border
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.ServoDatas[3].IsNegativeHardLimit, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+                                Style="{StaticResource StatusLightStyle}" />
+                            <TextBlock
+                                Margin="10,0,0,0"
+                                VerticalAlignment="Center"
+                                Text="O" />
+                            <Border
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.ServoDatas[3].IsAtOrigin, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+                                Style="{StaticResource StatusLightStyle}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                FontSize="13"
+                                Text="等待位" />
+                            <Rectangle Width="20" />
+                            <TextBox
+                                x:Name="_Dress等待位"
+                                Width="100"
+                                Height="30"
+                                Margin="5,0"
+                                Tag="{x:Static controlcard:AxisType.Dress}"
+                                Text="{Binding SystemConfigManager.DressAxisParams.等待位, UpdateSourceTrigger=LostFocus}" />
+                            <Button
+                                Command="{Binding MoveAbsoluteCommand}"
+                                CommandParameter="{Binding ElementName=_Dress等待位}"
+                                Content="移动" />
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                FontSize="13"
+                                Text="测量位" />
+                            <Rectangle Width="20" />
+                            <TextBox
+                                x:Name="_Dress测量位"
+                                Width="100"
+                                Height="30"
+                                Margin="5,0"
+                                Tag="{x:Static controlcard:AxisType.Dress}"
+                                Text="{Binding SystemConfigManager.DressAxisParams.工作位, UpdateSourceTrigger=LostFocus}" />
+                            <Button
+                                Command="{Binding MoveAbsoluteCommand}"
+                                CommandParameter="{Binding ElementName=_Dress测量位}"
+                                Content="移动" />
+                        </StackPanel>
+
+                    </StackPanel>
+
+                    <WrapPanel Grid.Row="2">
+                        <Button Style="{StaticResource JogButtonStyle}">
+                            <Button.Content>向上</Button.Content>
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                    <i:InvokeCommandAction Command="{Binding DressUpPressCommand}" />
+                                </i:EventTrigger>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                    <i:InvokeCommandAction Command="{Binding DressUpReleaseCommand}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </Button>
+                        <Button Style="{StaticResource JogButtonStyle}">
+                            <Button.Content>向下</Button.Content>
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                    <i:InvokeCommandAction Command="{Binding DressDownPressCommand}" />
+                                </i:EventTrigger>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                    <i:InvokeCommandAction Command="{Binding DressDownReleaseCommand}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </Button>
+                        <Button
+                            Command="{Binding AxisJogPlusCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.Dress}}"
+                            Content="寸动上"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisJogMinusCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.Dress}}"
+                            Content="寸动下"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisResetCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.Dress}}"
+                            Content="复位"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisStopCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.Dress}}"
+                            Content="停止"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisRecoverCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.Dress}}"
+                            Content="回零"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisEnableCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.Dress}}"
+                            Style="{StaticResource JogButtonStyle}">
+                            <StackPanel Orientation="Horizontal">
+                                <Border
+                                    Width="20"
+                                    Height="20"
+                                    Margin="0,0,5,0"
+                                    VerticalAlignment="Center" />
+                                <StackPanel Orientation="Horizontal">
+                                    <Border
+                                        Width="16"
+                                        Height="16"
+                                        Margin="-30,0,5,0"
+                                        VerticalAlignment="Center"
+                                        Background="{Binding ControlCard.ServoDatas[3].IsServoOn, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+                                        BorderBrush="Black"
+                                        BorderThickness="1"
+                                        CornerRadius="30" />
+                                    <TextBlock FontSize="13" Text="使能" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Button>
+                    </WrapPanel>
+                </Grid>
+            </Border>
+        </Grid>
+        <Grid
+            Grid.Row="1"
+            Grid.Column="0"
+            Background="White">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="25" />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <Border Background="#F5F5F5">
+                <TextBlock
+                    Margin="5,0"
+                    VerticalAlignment="Center"
+                    Text="InnerWaterDoor(内门)" />
+            </Border>
+            <Border Grid.Row="1" Margin="5,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Vertical">
+                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                            <Border
+                                Margin="0,0,0,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{StaticResource Main.Background.Color}">
+                                <TextBlock Margin="0,10,5,10">
+                                    <Run FontSize="13" Text="位置: " />
+                                    <Run
+                                        FontSize="13"
+                                        Foreground="Green"
+                                        Text="{Binding ControlCard.ServoDatas[4].DisplayPosition, Mode=OneWay, StringFormat=F2}" />
+                                    <Run FontSize="13" Text=" um" />
+                                </TextBlock>
+                            </Border>
+                            <Border
+                                Margin="5,0,0,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{StaticResource Main.Background.Color}">
+                                <TextBlock Margin="10,10,5,10">
+                                    <Run FontSize="13" Text="扭矩: " />
+                                    <Run
+                                        FontSize="13"
+                                        Foreground="Green"
+                                        Text="{Binding ControlCard.ServoDatas[4].DisplayTorque, Mode=OneWay}" />
+                                    <Run FontSize="13" Text="%" />
+                                </TextBlock>
+                            </Border>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                            <Border
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{StaticResource Main.Background.Color}">
+                                <TextBlock Margin="5,10,5,10">
+                                    <Run FontSize="13" Text="速度: " />
+                                    <Run
+                                        FontSize="13"
+                                        Foreground="Green"
+                                        Text="{Binding ControlCard.ServoDatas[4]. DisplayVelocity, Mode=OneWay, StringFormat=F2}" />
+                                    <Run FontSize="13" Text=" um/s" />
+                                </TextBlock>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel
+                        Grid.Row="1"
+                        Margin="10,10,0,25"
+                        Orientation="Vertical">
+                        <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                            <TextBlock
+                                Margin="0,0,0,0"
+                                VerticalAlignment="Center"
+                                Text="P" />
+                            <Border
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.ServoDatas[4].IsPositiveHardLimit, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+                                Style="{StaticResource StatusLightStyle}" />
+                            <TextBlock
+                                Margin="10,0,0,0"
+                                VerticalAlignment="Center"
+                                Text="N" />
+                            <Border
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.ServoDatas[4].IsNegativeHardLimit, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+                                Style="{StaticResource StatusLightStyle}" />
+                            <TextBlock
+                                Margin="10,0,0,0"
+                                VerticalAlignment="Center"
+                                Text="O" />
+                            <Border
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.ServoDatas[4].IsAtOrigin, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+                                Style="{StaticResource StatusLightStyle}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                FontSize="13"
+                                Text="等待位" />
+                            <Rectangle Width="20" />
+                            <TextBox
+                                x:Name="InnerWaterDoor等待位"
+                                Width="100"
+                                Height="30"
+                                Margin="5,0"
+                                Tag="{x:Static controlcard:AxisType.InnerWaterDoor}"
+                                Text="{Binding SystemConfigManager.InnerWaterDoorAxisParams.等待位, UpdateSourceTrigger=LostFocus}" />
+                            <Button
+                                Command="{Binding MoveAbsoluteCommand}"
+                                CommandParameter="{Binding ElementName=InnerWaterDoor等待位}"
+                                Content="移动" />
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                FontSize="13"
+                                Text="工作位" />
+                            <Rectangle Width="20" />
+                            <TextBox
+                                x:Name="InnerWaterDoor工作位"
+                                Width="100"
+                                Height="30"
+                                Margin="5,0"
+                                Tag="{x:Static controlcard:AxisType.InnerWaterDoor}"
+                                Text="{Binding SystemConfigManager.InnerWaterDoorAxisParams.工作位, UpdateSourceTrigger=LostFocus}" />
+                            <Button
+                                Command="{Binding MoveAbsoluteCommand}"
+                                CommandParameter="{Binding ElementName=InnerWaterDoor工作位}"
+                                Content="移动" />
+                        </StackPanel>
+
+                    </StackPanel>
+
+                    <WrapPanel Grid.Row="2">
+                        <Button Style="{StaticResource JogButtonStyle}">
+                            <Button.Content>向上</Button.Content>
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                    <i:InvokeCommandAction Command="{Binding InnerWaterDoorUpPressCommand}" />
+                                </i:EventTrigger>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                    <i:InvokeCommandAction Command="{Binding InnerWaterDoorUpReleaseCommand}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </Button>
+                        <Button Style="{StaticResource JogButtonStyle}">
+                            <Button.Content>向下</Button.Content>
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                    <i:InvokeCommandAction Command="{Binding InnerWaterDoorDownPressCommand}" />
+                                </i:EventTrigger>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                    <i:InvokeCommandAction Command="{Binding InnerWaterDoorDownReleaseCommand}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </Button>
+                        <Button
+                            Command="{Binding AxisJogMinusCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.InnerWaterDoor}}"
+                            Content="寸动上"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisJogPlusCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.InnerWaterDoor}}"
+                            Content="寸动下"
+                            Style="{StaticResource JogButtonStyle}" />
+
+                        <Button
+                            Command="{Binding AxisResetCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.InnerWaterDoor}}"
+                            Content="复位"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisStopCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.InnerWaterDoor}}"
+                            Content="停止"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisRecoverCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.InnerWaterDoor}}"
+                            Content="回零"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisEnableCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.InnerWaterDoor}}"
+                            Style="{StaticResource JogButtonStyle}">
+                            <StackPanel Orientation="Horizontal">
+                                <Border
+                                    Width="20"
+                                    Height="20"
+                                    Margin="0,0,5,0"
+                                    VerticalAlignment="Center" />
+                                <StackPanel Orientation="Horizontal">
+                                    <Border
+                                        Width="16"
+                                        Height="16"
+                                        Margin="-30,0,5,0"
+                                        VerticalAlignment="Center"
+                                        Background="{Binding ControlCard.ServoDatas[4].IsServoOn, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+                                        BorderBrush="Black"
+                                        BorderThickness="1"
+                                        CornerRadius="30" />
+                                    <TextBlock FontSize="13" Text="使能" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Button>
+                    </WrapPanel>
+                </Grid>
+            </Border>
+        </Grid>
+        <Grid
+            Grid.Row="1"
+            Grid.Column="1"
+            Background="White">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="25" />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <Border Background="#F5F5F5">
+                <TextBlock
+                    Margin="5,0"
+                    VerticalAlignment="Center"
+                    Text="OMM(测高)" />
+            </Border>
+            <Border Grid.Row="1" Margin="5,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto" />
+                        <RowDefinition Height="auto" />
+                        <RowDefinition Height="auto" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Vertical">
+                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                            <Border
+                                Margin="0,0,0,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{StaticResource Main.Background.Color}">
+                                <TextBlock Margin="0,10,5,10">
+                                    <Run FontSize="13" Text="位置: " />
+                                    <Run
+                                        FontSize="13"
+                                        Foreground="Green"
+                                        Text="{Binding ControlCard.ServoDatas[5].DisplayPosition, Mode=OneWay, StringFormat=F2}" />
+                                    <Run FontSize="13" Text=" um" />
+                                </TextBlock>
+                            </Border>
+                            <Border
+                                Margin="5,0,0,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{StaticResource Main.Background.Color}">
+                                <TextBlock Margin="10,10,5,10">
+                                    <Run FontSize="13" Text="扭矩: " />
+                                    <Run
+                                        FontSize="13"
+                                        Foreground="Green"
+                                        Text="{Binding ControlCard.ServoDatas[5].DisplayTorque, Mode=OneWay}" />
+                                    <Run FontSize="13" Text="%" />
+                                </TextBlock>
+                            </Border>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                            <Border
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{StaticResource Main.Background.Color}">
+                                <TextBlock Margin="5,10,5,10">
+                                    <Run FontSize="13" Text="速度: " />
+                                    <Run
+                                        FontSize="13"
+                                        Foreground="Green"
+                                        Text="{Binding ControlCard.ServoDatas[5]. DisplayVelocity, Mode=OneWay, StringFormat=F2}" />
+                                    <Run FontSize="13" Text=" um/s" />
+                                </TextBlock>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Margin="10,0,0,0">
+                        <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                            <TextBlock
+                                Margin="0,0,0,0"
+                                VerticalAlignment="Center"
+                                Text="P" />
+                            <Border
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.ServoDatas[5].IsPositiveHardLimit, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+                                Style="{StaticResource StatusLightStyle}" />
+                            <TextBlock
+                                Margin="10,0,0,0"
+                                VerticalAlignment="Center"
+                                Text="N" />
+                            <Border
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.ServoDatas[5].IsNegativeHardLimit, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+                                Style="{StaticResource StatusLightStyle}" />
+                            <TextBlock
+                                Margin="10,0,0,0"
+                                VerticalAlignment="Center"
+                                Text="O" />
+                            <Border
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.ServoDatas[5].IsAtOrigin, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+                                Style="{StaticResource StatusLightStyle}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                FontSize="13"
+                                Text="等待位"
+                                TextAlignment="Right" />
+                            <Rectangle Width="45" />
+                            <TextBox
+                                x:Name="_OMM等待位"
+                                Width="100"
+                                Height="30"
+                                Margin="5,0"
+                                Tag="{x:Static controlcard:AxisType.OMM}"
+                                Text="{Binding SystemConfigManager.OMMAxisParams.等待位, UpdateSourceTrigger=LostFocus}" />
+                            <Button
+                                Command="{Binding MoveAbsoluteCommand}"
+                                CommandParameter="{Binding ElementName=_OMM等待位}"
+                                Content="移动" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                FontSize="13"
+                                Text="开阀测量位"
+                                TextAlignment="Right" />
+                            <Rectangle Width="20" />
+                            <TextBox
+                                x:Name="_开阀测量位"
+                                Width="100"
+                                Height="30"
+                                Margin="5,0"
+                                Tag="{x:Static controlcard:AxisType.OMM}"
+                                Text="{Binding SystemConfigManager.OMMAxisParams.开阀测量位, UpdateSourceTrigger=LostFocus}" />
+                            <Button
+                                Command="{Binding MoveAbsoluteCommand}"
+                                CommandParameter="{Binding ElementName=_开阀测量位}"
+                                Content="移动" />
+                        </StackPanel>
+
+                    </StackPanel>
+
+                    <WrapPanel Grid.Row="2" Margin="0,25,0,0">
+                        <Button Style="{StaticResource JogButtonStyle}">
+                            <Button.Content>向上</Button.Content>
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                    <i:InvokeCommandAction Command="{Binding OMMUpPressCommand}" />
+                                </i:EventTrigger>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                    <i:InvokeCommandAction Command="{Binding OMMUpReleaseCommand}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </Button>
+                        <Button Style="{StaticResource JogButtonStyle}">
+                            <Button.Content>向下</Button.Content>
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                    <i:InvokeCommandAction Command="{Binding OMMDownPressCommand}" />
+                                </i:EventTrigger>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                    <i:InvokeCommandAction Command="{Binding OMMDownReleaseCommand}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </Button>
+                        <Button
+                            Command="{Binding AxisJogMinusCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.OMM}}"
+                            Content="寸动上"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisJogPlusCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.OMM}}"
+                            Content="寸动下"
+                            Style="{StaticResource JogButtonStyle}" />
+
+                        <Button
+                            Command="{Binding AxisResetCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.OMM}}"
+                            Content="复位"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisStopCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.OMM}}"
+                            Content="停止"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisRecoverCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.OMM}}"
+                            Content="回零"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisEnableCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.OMM}}"
+                            Style="{StaticResource JogButtonStyle}">
+                            <StackPanel Orientation="Horizontal">
+                                <Border
+                                    Width="20"
+                                    Height="20"
+                                    Margin="0,0,5,0"
+                                    VerticalAlignment="Center" />
+                                <StackPanel Orientation="Horizontal">
+                                    <Border
+                                        Width="16"
+                                        Height="16"
+                                        Margin="-30,0,5,0"
+                                        VerticalAlignment="Center"
+                                        Background="{Binding ControlCard.ServoDatas[5].IsServoOn, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+                                        BorderBrush="Black"
+                                        BorderThickness="1"
+                                        CornerRadius="30" />
+                                    <TextBlock Text="使能" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Button>
+                    </WrapPanel>
+                </Grid>
+            </Border>
+        </Grid>
+        <Grid
+            Grid.Row="1"
+            Grid.Column="2"
+            Background="White">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="25" />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <Border Background="#F5F5F5">
+                <TextBlock
+                    Margin="5,0"
+                    VerticalAlignment="Center"
+                    Text="OutterDoor(外门)" />
+            </Border>
+            <Border Grid.Row="1" Margin="5,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Vertical">
+                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                            <Border
+                                Margin="0,0,0,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{StaticResource Main.Background.Color}">
+                                <TextBlock Margin="0,10,5,10">
+                                    <Run FontSize="13" Text="位置: " />
+                                    <Run
+                                        FontSize="13"
+                                        Foreground="Green"
+                                        Text="{Binding ControlCard.ServoDatas[6].DisplayPosition, Mode=OneWay, StringFormat=F2}" />
+                                    <Run FontSize="13" Text=" um" />
+                                </TextBlock>
+                            </Border>
+                            <Border
+                                Margin="5,0,0,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{StaticResource Main.Background.Color}">
+                                <TextBlock Margin="10,10,5,10">
+                                    <Run FontSize="13" Text="扭矩: " />
+                                    <Run
+                                        FontSize="13"
+                                        Foreground="Green"
+                                        Text="{Binding ControlCard.ServoDatas[6].DisplayTorque, Mode=OneWay}" />
+                                    <Run FontSize="13" Text="%" />
+                                </TextBlock>
+                            </Border>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                            <Border
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{StaticResource Main.Background.Color}">
+                                <TextBlock Margin="5,10,5,10">
+                                    <Run FontSize="13" Text="速度: " />
+                                    <Run
+                                        FontSize="13"
+                                        Foreground="Green"
+                                        Text="{Binding ControlCard.ServoDatas[6]. DisplayVelocity, Mode=OneWay, StringFormat=F2}" />
+                                    <Run FontSize="13" Text=" um/s" />
+                                </TextBlock>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel
+                        Grid.Row="1"
+                        Margin="10,10,0,25"
+                        Orientation="Vertical">
+                        <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                            <TextBlock
+                                Margin="0,0,0,0"
+                                VerticalAlignment="Center"
+                                Text="P" />
+                            <Border
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.ServoDatas[6].IsPositiveHardLimit, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+                                Style="{StaticResource StatusLightStyle}" />
+                            <TextBlock
+                                Margin="10,0,0,0"
+                                VerticalAlignment="Center"
+                                Text="N" />
+                            <Border
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.ServoDatas[6].IsNegativeHardLimit, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+                                Style="{StaticResource StatusLightStyle}" />
+                            <TextBlock
+                                Margin="10,0,0,0"
+                                VerticalAlignment="Center"
+                                Text="O" />
+                            <Border
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                Margin="10,0,10,0"
+                                Background="{Binding ControlCard.ServoDatas[6].IsAtOrigin, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+                                Style="{StaticResource StatusLightStyle}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                FontSize="13"
+                                Text="等待位" />
+                            <Rectangle Width="20" />
+                            <TextBox
+                                x:Name="OutterDoor等待位"
+                                Width="100"
+                                Height="30"
+                                Margin="5,0"
+                                Tag="{x:Static controlcard:AxisType.OutterDoor}"
+                                Text="{Binding SystemConfigManager.OutterDoorAxisParams.等待位, UpdateSourceTrigger=LostFocus}" />
+                            <Button
+                                Command="{Binding MoveAbsoluteCommand}"
+                                CommandParameter="{Binding ElementName=OutterDoor等待位}"
+                                Content="移动" />
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                FontSize="13"
+                                Text="测量位" />
+                            <Rectangle Width="20" />
+                            <TextBox
+                                x:Name="OutterDoor测量位"
+                                Width="100"
+                                Height="30"
+                                Margin="5,0"
+                                Tag="{x:Static controlcard:AxisType.OutterDoor}"
+                                Text="{Binding SystemConfigManager.OutterDoorAxisParams.工作位, UpdateSourceTrigger=LostFocus}" />
+                            <Button
+                                Command="{Binding MoveAbsoluteCommand}"
+                                CommandParameter="{Binding ElementName=OutterDoor测量位}"
+                                Content="移动" />
+                        </StackPanel>
+
+                    </StackPanel>
+
+                    <WrapPanel Grid.Row="2">
+                        <Button Style="{StaticResource JogButtonStyle}">
+                            <Button.Content>向上</Button.Content>
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                    <i:InvokeCommandAction Command="{Binding OutterDoorUpPressCommand}" />
+                                </i:EventTrigger>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                    <i:InvokeCommandAction Command="{Binding OutterDoorUpReleaseCommand}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </Button>
+                        <Button Style="{StaticResource JogButtonStyle}">
+                            <Button.Content>向下</Button.Content>
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                    <i:InvokeCommandAction Command="{Binding OutterDoorDownPressCommand}" />
+                                </i:EventTrigger>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                    <i:InvokeCommandAction Command="{Binding OutterDoorDownReleaseCommand}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </Button>
+                        <Button
+                            Command="{Binding AxisJogMinusCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.OutterDoor}}"
+                            Content="寸动上"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisJogPlusCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.OutterDoor}}"
+                            Content="寸动下"
+                            Style="{StaticResource JogButtonStyle}" />
+
+                        <Button
+                            Command="{Binding AxisResetCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.OutterDoor}}"
+                            Content="复位"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisStopCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.OutterDoor}}"
+                            Content="停止"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisRecoverCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.OutterDoor}}"
+                            Content="回零"
+                            Style="{StaticResource JogButtonStyle}" />
+                        <Button
+                            Command="{Binding AxisEnableCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.OutterDoor}}"
+                            Style="{StaticResource JogButtonStyle}">
+                            <StackPanel Orientation="Horizontal">
+                                <Border
+                                    Width="20"
+                                    Height="20"
+                                    Margin="0,0,5,0"
+                                    VerticalAlignment="Center" />
+                                <StackPanel Orientation="Horizontal">
+                                    <Border
+                                        Width="16"
+                                        Height="16"
+                                        Margin="-30,0,5,0"
+                                        VerticalAlignment="Center"
+                                        Background="{Binding ControlCard.ServoDatas[6].IsServoOn, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+                                        BorderBrush="Black"
+                                        BorderThickness="1"
+                                        CornerRadius="30" />
+                                    <TextBlock FontSize="13" Text="使能" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Button>
+                    </WrapPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

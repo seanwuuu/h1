@@ -1,0 +1,19 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converters="clr-namespace:Application.UI.Converters">
+    <converters:BooleanToColorConverter x:Key="BooleanToColorConverter" />
+    <converters:IntToBoolConverter x:Key="IntToBoolConverter" />
+    <converters:IntToVisibilityConverter x:Key="IntToVisibilityConverter" />
+    <converters:CapsLockTextConverter x:Key="CapsLockTextConverter" />
+    <converters:BoolToCapsLockColorConverter x:Key="CapsLockBackgroundConverter" />
+    <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    <converters:InverseBooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter" />
+    <converters:BoolToColorConverter x:Key="BoolToColorConverter" />
+    <converters:AlarmLevelToColorConverter x:Key="AlarmLevelToColorConverter" />
+    <converters:AlarmLevelToBackgroundConverter x:Key="AlarmLevelToBackgroundConverter" />
+    <converters:ValueFormatConverter x:Key="ValueFormatConverter" />
+    <converters:UnitToDisplayConverter x:Key="UnitToDisplayConverter" />
+    <converters:TypeToVisibilityConverter x:Key="TypeToVisibilityConverter" />
+
+</ResourceDictionary>

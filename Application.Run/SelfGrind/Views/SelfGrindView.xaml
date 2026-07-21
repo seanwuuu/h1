@@ -1,0 +1,605 @@
+﻿<UserControl
+    x:Class="Application.Run.SelfGrind.Views.SelfGrindView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:Application.Run.SelfGrind.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:prism="http://prismlibrary.com/"
+    xmlns:vm="clr-namespace:Application.Run.SelfGrind.ViewModels"
+    Width="736"
+    Height="750"
+    d:DataContext="{d:DesignInstance Type=vm:SelfGrindViewModel,
+                                     IsDesignTimeCreatable=False}"
+    d:DesignHeight="750"
+    d:DesignWidth="736"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="Transparent"
+    BorderBrush="#0078D7"
+    BorderThickness="1"
+    FontSize="16"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/Application.UI;component/Styles/Generic.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="SelfGrindGroupHeaderBorder" TargetType="Border">
+                <Setter Property="Background" Value="#4682B4" />
+                <Setter Property="CornerRadius" Value="3" />
+                <Setter Property="Margin" Value="0,0,0,10" />
+                <Setter Property="Padding" Value="5" />
+            </Style>
+
+            <Style x:Key="SelfGrindGroupHeaderText" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="White" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+            </Style>
+
+            <Style x:Key="SelfGrindParamLabel" TargetType="TextBlock">
+                <Setter Property="Width" Value="150" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="TextAlignment" Value="Right" />
+                <Setter Property="Margin" Value="0,0,8,0" />
+            </Style>
+
+            <Style
+                x:Key="SelfGrindParamTextBox"
+                BasedOn="{StaticResource RecipeViewThickTextBoxStyle}"
+                TargetType="TextBox">
+                <Setter Property="Width" Value="104" />
+                <Setter Property="Height" Value="32" />
+            </Style>
+
+            <Style
+                x:Key="SelfGrindReadOnlyBox"
+                BasedOn="{StaticResource OperationBlcakTextBoxStyle}"
+                TargetType="TextBox">
+                <Setter Property="Height" Value="32" />
+                <Setter Property="IsReadOnly" Value="True" />
+                <Setter Property="Focusable" Value="False" />
+            </Style>
+
+            <Style
+                x:Key="SelfGrindReadOnlyBoxWide"
+                BasedOn="{StaticResource SelfGrindReadOnlyBox}"
+                TargetType="TextBox">
+                <Setter Property="Height" Value="29" />
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid Background="#B8D8FF">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border
+            Grid.Row="0"
+            Padding="5"
+            Background="#F0F0F0"
+            BorderBrush="#CCCCCC"
+            BorderThickness="0,0,0,1">
+            <Grid>
+                <TextBlock
+                    VerticalAlignment="Center"
+                    FontSize="18"
+                    FontWeight="Bold"
+                    Text="一键修台" />
+                <Button
+                    Width="86"
+                    Height="30"
+                    Margin="0,0,38,0"
+                    HorizontalAlignment="Right"
+                    Background="#F8F8F8"
+                    BorderBrush="#FF4C4C"
+                    BorderThickness="1"
+                    Command="{Binding OpenDebugCommand}"
+                    Foreground="Black">
+                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial
+                            Width="18"
+                            Height="18"
+                            Margin="0,0,8,0"
+                            VerticalAlignment="Center"
+                            Foreground="#1A4F7A"
+                            Kind="Wrench" />
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            FontSize="14"
+                            Text="调试" />
+                    </StackPanel>
+                </Button>
+                <Button
+                    Width="30"
+                    Height="30"
+                    HorizontalAlignment="Right"
+                    Command="{Binding CloseCommand}"
+                    Style="{StaticResource MahApps.Styles.Button.Chromeless}">
+                    <iconPacks:PackIconMaterial
+                        Width="16"
+                        Height="16"
+                        Foreground="Red"
+                        Kind="Close" />
+                </Button>
+            </Grid>
+        </Border>
+
+        <Viewbox Grid.Row="1" Stretch="Uniform">
+            <Grid Width="736" Height="770">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="25*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="auto" />
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="108*" />
+                            <ColumnDefinition Width="49*" />
+                            <ColumnDefinition Width="559*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock
+                            Grid.Column="2"
+                            Margin="559,0,0,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Text="{Binding CurrentDate}" />
+                    </Grid>
+
+                    <GroupBox
+                        Grid.Row="1"
+                        Padding="15"
+                        BorderBrush="#888888"
+                        BorderThickness="2">
+                        <GroupBox.Header>
+                            <Border Margin="0" Style="{StaticResource SelfGrindGroupHeaderBorder}">
+                                <TextBlock Style="{StaticResource SelfGrindGroupHeaderText}">
+                                    <Run Text="标定 " />
+                                    <Run Foreground="Red" Text="{Binding RecommendedGrindAmountText, Mode=OneWay}" />
+                                </TextBlock>
+                            </Border>
+                        </GroupBox.Header>
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Width="32"
+                                    VerticalAlignment="Center"
+                                    Text="A" />
+                                <TextBox
+                                    Width="100"
+                                    Height="32"
+                                    IsEnabled="{Binding CanEditCalibration}"
+                                    Style="{StaticResource RecipeViewThickTextBoxStyle}"
+                                    Text="{Binding A, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Style="{StaticResource RecipeViewUmTextStyle}" Text="um" />
+                                <TextBlock
+                                    Width="32"
+                                    Margin="60,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="B" />
+                                <TextBox
+                                    Width="100"
+                                    Height="32"
+                                    IsEnabled="{Binding CanEditCalibration}"
+                                    Style="{StaticResource RecipeViewThickTextBoxStyle}"
+                                    Text="{Binding B, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Style="{StaticResource RecipeViewUmTextStyle}" Text="um" />
+                                <CheckBox
+                                    Margin="60,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Content="一次换三个台面"
+                                    FontSize="16"
+                                    IsChecked="{Binding ReplaceAllThreeTables}"
+                                    IsEnabled="{Binding CanEditCalibration}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <GroupBox
+                        Grid.Row="2"
+                        Padding="15"
+                        BorderBrush="#888888"
+                        BorderThickness="2">
+                        <GroupBox.Header>
+                            <Border Style="{StaticResource SelfGrindGroupHeaderBorder}">
+                                <TextBlock Style="{StaticResource SelfGrindGroupHeaderText}">
+                                    <Run Text="运行条件 " />
+                                    <Run Foreground="Red" Text="{Binding ValidationMessageInParens, Mode=OneWay}" />
+                                </TextBlock>
+                            </Border>
+                        </GroupBox.Header>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Grid.Column="0" Margin="-40,0,-10,0">
+                                <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource SelfGrindParamLabel}" Text="砂轮RPM" />
+                                    <TextBox Style="{StaticResource SelfGrindParamTextBox}" Text="{Binding WheelRpm, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock VerticalAlignment="Center" Text="RPM" />
+                                    <TextBlock
+                                        Margin="4,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Foreground="Red"
+                                        Text="{Binding WheelRpmMaxHint, Mode=OneWay}" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource SelfGrindParamLabel}" Text="工作台RPM" />
+                                    <TextBox Style="{StaticResource SelfGrindParamTextBox}" Text="{Binding TableRpm, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock VerticalAlignment="Center" Text="RPM" />
+                                    <TextBlock
+                                        Margin="4,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Foreground="Red"
+                                        Text="{Binding TableRpmMaxHint, Mode=OneWay}" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource SelfGrindParamLabel}" Text="复位速度" />
+                                    <TextBox Style="{StaticResource SelfGrindParamTextBox}" Text="{Binding EscapeSpeed, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock VerticalAlignment="Center" Text="um/s" />
+                                    <TextBlock
+                                        Margin="4,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Foreground="Red"
+                                        Text="{Binding EscapeSpeedMaxHint, Mode=OneWay}" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource SelfGrindParamLabel}" Text="砂轮过载率" />
+                                    <TextBox Style="{StaticResource SelfGrindParamTextBox}" Text="{Binding WheelOverloadRate, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock VerticalAlignment="Center" Text="%" />
+                                    <TextBlock
+                                        Margin="4,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Foreground="Red"
+                                        Text="{Binding WheelOverloadRateMaxHint, Mode=OneWay}" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource SelfGrindParamLabel}" Text="工作台过载率" />
+                                    <TextBox Style="{StaticResource SelfGrindParamTextBox}" Text="{Binding TableOverloadRate, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock VerticalAlignment="Center" Text="%" />
+                                    <TextBlock
+                                        Margin="4,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Foreground="Red"
+                                        Text="{Binding TableOverloadRateMaxHint, Mode=OneWay}" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource SelfGrindParamLabel}" Text="砂轮过载限制值" />
+                                    <TextBox Style="{StaticResource SelfGrindParamTextBox}" Text="{Binding WheelOverloadLimit, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock VerticalAlignment="Center" Text="%" />
+                                    <TextBlock
+                                        Margin="4,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Foreground="Red"
+                                        Text="{Binding WheelOverloadLimitMaxHint, Mode=OneWay}" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource SelfGrindParamLabel}" Text="工作台过载限制值" />
+                                    <TextBox Style="{StaticResource SelfGrindParamTextBox}" Text="{Binding TableOverloadLimit, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock VerticalAlignment="Center" Text="%" />
+                                    <TextBlock
+                                        Margin="4,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Foreground="Red"
+                                        Text="{Binding TableOverloadLimitMaxHint, Mode=OneWay}" />
+                                </StackPanel>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Margin="-40,0,-10,0">
+                                <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource SelfGrindParamLabel}" Text="加工速度" />
+                                    <TextBox Style="{StaticResource SelfGrindParamTextBox}" Text="{Binding GrindSpeed, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock VerticalAlignment="Center" Text="um/s" />
+                                    <TextBlock
+                                        Margin="4,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Foreground="Red"
+                                        Text="{Binding GrindSpeedMaxHint, Mode=OneWay}" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource SelfGrindParamLabel}" Text="研磨量" />
+                                    <TextBox
+                                        IsEnabled="{Binding CanEditCalibration}"
+                                        Style="{StaticResource SelfGrindParamTextBox}"
+                                        Text="{Binding GrindAmount, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock VerticalAlignment="Center" Text="um" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource SelfGrindParamLabel}" Text="复位距离" />
+                                    <TextBox Style="{StaticResource SelfGrindParamTextBox}" Text="{Binding EscapeDistance, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock VerticalAlignment="Center" Text="um" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource SelfGrindParamLabel}" Text="过载率稳定化时间" />
+                                    <TextBox Style="{StaticResource SelfGrindParamTextBox}" Text="{Binding OverloadStabilizeSeconds, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock VerticalAlignment="Center" Text="秒" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource SelfGrindParamLabel}" Text="研磨等待时间" />
+                                    <TextBox
+                                        IsEnabled="False"
+                                        Style="{StaticResource SelfGrindParamTextBox}"
+                                        Text="{Binding GrindWaitSeconds, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock VerticalAlignment="Center" Text="秒" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource SelfGrindParamLabel}" Text="研磨完成等待时间" />
+                                    <TextBox Style="{StaticResource SelfGrindParamTextBox}" Text="{Binding SparkOutSeconds, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock VerticalAlignment="Center" Text="秒" />
+                                </StackPanel>
+
+                                <Button
+                                    Width="120"
+                                    Height="38"
+                                    Margin="0,10,0,0"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Bottom"
+                                    Command="{Binding SaveConfigCommand}"
+                                    Style="{StaticResource RecipeViewReLoadButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <iconPacks:PackIconMaterial
+                                            Width="22"
+                                            Height="22"
+                                            Margin="0,0,12,0"
+                                            Kind="ContentSave" />
+                                        <TextBlock VerticalAlignment="Center" Text="存储" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+
+                        </Grid>
+                    </GroupBox>
+
+                    <GroupBox
+                        Grid.Row="3"
+                        Padding="15"
+                        BorderBrush="#888888"
+                        BorderThickness="2">
+                        <GroupBox.Header>
+                            <Border Style="{StaticResource SelfGrindGroupHeaderBorder}">
+                                <TextBlock Style="{StaticResource SelfGrindGroupHeaderText}">
+                                    <Run Text="运行 " />
+                                    <Run Foreground="Red" Text="{Binding CurrentPhaseTextInParens, Mode=OneWay}" />
+                                </TextBlock>
+                            </Border>
+                        </GroupBox.Header>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="58*" />
+                                <ColumnDefinition Width="42*" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="64" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock
+                                        Grid.Column="1"
+                                        HorizontalAlignment="Center"
+                                        Text="转速(RPM)" />
+                                    <TextBlock
+                                        Grid.Column="2"
+                                        HorizontalAlignment="Center"
+                                        Text="过载率(%)" />
+                                </Grid>
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="64" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock
+                                        Grid.Column="0"
+                                        VerticalAlignment="Center"
+                                        Text="砂轮" />
+                                    <TextBox
+                                        Grid.Column="1"
+                                        Margin="4,0"
+                                        Style="{StaticResource SelfGrindReadOnlyBox}"
+                                        Text="{Binding WheelRpmActual, StringFormat=F0}" />
+                                    <controls:PercentProgressBar
+                                        Grid.Column="2"
+                                        Height="32"
+                                        Margin="4,0"
+                                        Percent="{Binding WheelOverloadPercent}">
+                                        <controls:PercentProgressBar.Style>
+                                            <Style TargetType="controls:PercentProgressBar">
+                                                <Setter Property="NormalFill" Value="#4682B4" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding WheelOverloadAlertActive}" Value="True">
+                                                        <Setter Property="NormalFill" Value="Red" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </controls:PercentProgressBar.Style>
+                                    </controls:PercentProgressBar>
+                                </Grid>
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="64" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock
+                                        Grid.Column="0"
+                                        VerticalAlignment="Center"
+                                        Text="工作台" />
+                                    <TextBox
+                                        Grid.Column="1"
+                                        Margin="4,0"
+                                        Style="{StaticResource SelfGrindReadOnlyBox}"
+                                        Text="{Binding TableRpmActual, StringFormat=F0}" />
+                                    <controls:PercentProgressBar
+                                        Grid.Column="2"
+                                        Height="32"
+                                        Margin="4,0"
+                                        Percent="{Binding TableOverloadPercent}">
+                                        <controls:PercentProgressBar.Style>
+                                            <Style TargetType="controls:PercentProgressBar">
+                                                <Setter Property="NormalFill" Value="#4682B4" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding TableOverloadAlertActive}" Value="True">
+                                                        <Setter Property="NormalFill" Value="Red" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </controls:PercentProgressBar.Style>
+                                    </controls:PercentProgressBar>
+                                </Grid>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock
+                                        Width="100"
+                                        VerticalAlignment="Center"
+                                        Text="砂轮位置(um)" />
+                                    <TextBox
+                                        Width="267"
+                                        Style="{StaticResource SelfGrindReadOnlyBoxWide}"
+                                        Text="{Binding WheelPositionUm}" />
+                                </StackPanel>
+                            </StackPanel>
+
+                            <Grid Grid.Column="1" Margin="16,0,0,0">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="48" />
+                                    <ColumnDefinition Width="88" />
+                                    <ColumnDefinition Width="88" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock
+                                    Grid.Row="1"
+                                    Grid.Column="0"
+                                    VerticalAlignment="Center"
+                                    Text="位置" />
+                                <TextBlock
+                                    Grid.Row="0"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    Text="开始(um)" />
+                                <TextBlock
+                                    Grid.Row="0"
+                                    Grid.Column="2"
+                                    HorizontalAlignment="Center"
+                                    Text="结束(um)" />
+
+                                <TextBox
+                                    Grid.Row="1"
+                                    Grid.Column="1"
+                                    Width="88"
+                                    Style="{StaticResource SelfGrindReadOnlyBoxWide}"
+                                    Text="{Binding StartPositionUm}" />
+                                <TextBox
+                                    Grid.Row="1"
+                                    Grid.Column="2"
+                                    Width="88"
+                                    Style="{StaticResource SelfGrindReadOnlyBoxWide}"
+                                    Text="{Binding EndPositionUm}" />
+
+                                <TextBlock
+                                    Grid.Row="2"
+                                    Grid.Column="0"
+                                    Margin="0,10,0,0"
+                                    VerticalAlignment="Center"
+                                    Text="时间" />
+                                <controls:PercentProgressBar
+                                    Grid.Row="2"
+                                    Grid.Column="1"
+                                    Grid.ColumnSpan="2"
+                                    Margin="0,10,0,6"
+                                    Percent="{Binding TimeProgress}" />
+
+                                <TextBlock
+                                    Grid.Row="3"
+                                    Grid.Column="0"
+                                    VerticalAlignment="Center"
+                                    Text="加工" />
+                                <controls:PercentProgressBar
+                                    Grid.Row="3"
+                                    Grid.Column="1"
+                                    Grid.ColumnSpan="2"
+                                    CompleteText="{Binding ProcessCompleteText}"
+                                    Percent="{Binding ProcessProgress}" />
+                            </Grid>
+                        </Grid>
+                    </GroupBox>
+
+                    <UniformGrid
+                        Grid.Row="4"
+                        Margin="0,8,0,0"
+                        Columns="4">
+                        <Button
+                            Height="34"
+                            Margin="0,0,6,0"
+                            Command="{Binding StartCommand}"
+                            Style="{StaticResource FunctionButtonStyle}">
+                            <StackPanel Orientation="Horizontal">
+                                <iconPacks:PackIconMaterial
+                                    Width="20"
+                                    Height="20"
+                                    Margin="0,0,8,0"
+                                    Kind="Play" />
+                                <TextBlock VerticalAlignment="Center" Text="开始" />
+                            </StackPanel>
+                        </Button>
+                        <Button
+                            Height="34"
+                            Margin="3,0"
+                            Command="{Binding PauseCommand}"
+                            Style="{StaticResource FunctionButtonStyle}">
+                            <StackPanel Orientation="Horizontal">
+                                <iconPacks:PackIconMaterial
+                                    Width="20"
+                                    Height="20"
+                                    Margin="0,0,8,0"
+                                    Kind="Pause" />
+                                <TextBlock VerticalAlignment="Center" Text="暂停" />
+                            </StackPanel>
+                        </Button>
+                        <Button
+                            Height="34"
+                            Margin="3,0"
+                            Command="{Binding StopCommand}"
+                            Style="{StaticResource FunctionButtonStyle}">
+                            <StackPanel Orientation="Horizontal">
+                                <iconPacks:PackIconMaterial
+                                    Width="20"
+                                    Height="20"
+                                    Margin="0,0,8,0"
+                                    Kind="Stop" />
+                                <TextBlock VerticalAlignment="Center" Text="停止" />
+                            </StackPanel>
+                        </Button>
+                        <Button
+                            Height="34"
+                            Margin="6,0,0,0"
+                            Command="{Binding CloseCommand}"
+                            Content="关闭"
+                            Style="{StaticResource FunctionButtonStyle}" />
+                    </UniformGrid>
+                </Grid>
+            </Grid>
+        </Viewbox>
+    </Grid>
+</UserControl>

@@ -1,0 +1,1040 @@
+﻿<UserControl
+    x:Class="Application.Run.Views.ManualView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controlcard="clr-namespace:Hardware.ControlCard.Base;assembly=Hardware.ControlCard.Base"
+    xmlns:controls="clr-namespace:Application.Share.Controls;assembly=Application.Share"
+    xmlns:coremodel="clr-namespace:Core.Models;assembly=Core"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:Application.Run.Views"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:prism="http://prismlibrary.com/"
+    xmlns:vm="clr-namespace:Application.Run.ViewModels"
+    d:DataContext="{d:DesignInstance vm:ManualViewModel}"
+    d:DesignHeight="900"
+    d:DesignWidth="1280"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="#B8D8FF"
+    FontSize="16"
+    mc:Ignorable="d">
+    <GroupBox
+        Background="Transparent"
+        BorderBrush="#888888"
+        BorderThickness="2">
+        <GroupBox.Header>
+            <TextBlock Text="Manual" />
+        </GroupBox.Header>
+
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.5* " />
+
+                <ColumnDefinition Width="0.9*" />
+
+            </Grid.ColumnDefinitions>
+
+
+            <Grid Grid.Column="0" Margin="5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+
+                </Grid.RowDefinitions>
+                <Grid Grid.Row=" 0 ">
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel Orientation="Vertical">
+                            <RadioButton
+                                Margin="0,0,5,0"
+                                Command="{Binding MoveToOriginCommand}"
+                                CommandParameter="{Binding Source={x:Static controlcard:AxisType.OMM}}"
+                                Style="{StaticResource RadioButton.Manual.Style}">
+                                <RadioButton.Tag>
+                                    <iconPacks:PackIconSimpleIcons
+                                        Width="30"
+                                        Height="30"
+                                        Margin="0,0,15,0"
+                                        Kind="Codacy" />
+                                </RadioButton.Tag>
+                                <TextBlock
+                                    Width="120"
+                                    FontSize="16"
+                                    Text="Orign OMM"
+                                    TextAlignment="Center" />
+                            </RadioButton>
+                            <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
+                                <StackPanel Orientation="Vertical">
+                                    <TextBlock
+                                        Width="170"
+                                        Margin="0,0,0,10"
+                                        VerticalAlignment="Center"
+                                        Text="OMM Position"
+                                        TextAlignment="Center" />
+                                    <TextBlock
+                                        Width="130"
+                                        Height="40"
+                                        FontSize="28"
+                                        Style="{StaticResource OperationBlackStyle}"
+                                        Text="{Binding ControlCard.ServoDatas[5].DisplayPosition, Mode=OneWay, FallbackValue='0', StringFormat={}{0:F0}}"
+                                        TextAlignment="Center" />
+                                </StackPanel>
+
+                                <TextBlock
+                                    Width="30"
+                                    Margin="-5,0,0,5"
+                                    VerticalAlignment="Bottom"
+                                    Foreground="Black"
+                                    Text="um" />
+
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Margin="30,0,20,0" Orientation="Vertical">
+                            <RadioButton
+                                Margin="0,0,5,0"
+                                Command="{Binding MoveToOriginCommand}"
+                                CommandParameter="{Binding Source={x:Static controlcard:AxisType.Wheel}}"
+                                Style="{StaticResource RadioButton.Manual.Style}">
+                                <RadioButton.Tag>
+                                    <iconPacks:PackIconSimpleIcons
+                                        Width="30"
+                                        Height="30"
+                                        Margin="0,0,15,0"
+                                        Kind="Codacy" />
+                                </RadioButton.Tag>
+                                <TextBlock
+                                    Width="120"
+                                    FontSize="16"
+                                    Text="Orign Wheel"
+                                    TextAlignment="Center" />
+                            </RadioButton>
+                            <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
+                                <StackPanel Orientation="Vertical">
+                                    <TextBlock
+                                        Width="170"
+                                        Margin="0,0,0,10"
+                                        VerticalAlignment="Center"
+                                        Text="Wheel Position"
+                                        TextAlignment="Center" />
+                                    <TextBlock
+                                        Width="130"
+                                        Height="40"
+                                        FontSize="28"
+                                        Style="{StaticResource OperationBlackStyle}"
+                                        Text="{Binding ControlCard.ServoDatas[0].DisplayPosition, Mode=OneWay, FallbackValue='0', StringFormat={}{0:F0}}"
+                                        TextAlignment="Center" />
+                                </StackPanel>
+
+                                <TextBlock
+                                    Width="30"
+                                    Margin="-5,0,0,5"
+                                    VerticalAlignment="Bottom"
+                                    Foreground="Black"
+                                    Text="um" />
+
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel
+                            Margin="0,0,11,15"
+                            VerticalAlignment="Top"
+                            Orientation="Horizontal">
+                            <RadioButton
+                                Margin="30,0,15,0"
+                                Command="{Binding OpenSelfGrindCommand}"
+                                Style="{StaticResource RadioButton.Manual.Style}">
+                                <TextBlock
+                                    Width="100"
+                                    FontSize="16"
+                                    Text="Self Grind"
+                                    TextAlignment="Center" />
+                            </RadioButton>
+
+                        </StackPanel>
+                        <StackPanel Orientation="Vertical">
+                            <StackPanel Margin="0,0,0,15" Orientation="Horizontal">
+                                <RadioButton
+                                    Width="130"
+                                    Command="{Binding AllMoveToOriginCommand}"
+                                    Style="{StaticResource RadioButton.Manual.Style}">
+                                    <RadioButton.Tag>
+                                        <iconPacks:PackIconRPGAwesome
+                                            Width="25"
+                                            Height="25"
+                                            Margin="15,0,0,0"
+                                            Kind="RadialBalance" />
+                                    </RadioButton.Tag>
+                                    <TextBlock
+                                        Width="120"
+                                        Margin="-25,0,0,0"
+                                        FontSize="16"
+                                        Text="Initial All"
+                                        TextAlignment="Center" />
+                                </RadioButton>
+
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,0" Orientation="Horizontal">
+                                <StackPanel
+                                    Margin="0,0,5,15"
+                                    VerticalAlignment="Top"
+                                    Orientation="Horizontal">
+                                    <RadioButton
+                                        Width="130"
+                                        Margin="0,0,15,0"
+                                        Command="{Binding OpenWarmUpDialogCommand}"
+                                        Style="{StaticResource RadioButton.Manual.Style}">
+                                        <TextBlock
+                                            Width="100"
+                                            FontSize="16"
+                                            FontWeight="Bold"
+                                            Foreground="Purple"
+                                            Text="Warm Up"
+                                            TextAlignment="Center" />
+                                    </RadioButton>
+
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+                <Grid Grid.Row="1">
+                    <StackPanel Background="#B8D8FF" Orientation="Horizontal">
+                        <StackPanel
+                            Margin="0,20,0,0"
+                            Background="#B8D8FF"
+                            Orientation="Vertical">
+                            <Image
+                                Width="200"
+                                Height=" 200"
+                                Source="/Application.Run;component/Images/OMM.png" />
+                        </StackPanel>
+                        <StackPanel
+                            Margin="0,20,0,0"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Panel.ZIndex="2"
+                            Orientation="Vertical">
+                            <controls:SectorMotorDisplay
+                                Width="220"
+                                Height="320"
+                                Margin="0,-50,0,10"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Top"
+                                Load="{Binding WheelLoad}"
+                                MaxRpm="2000"
+                                RedRpm="1800"
+                                Rpm="{Binding WheelRpm}" />
+                            <TextBlock
+                                Height="30"
+                                Margin="-30,-120,0,0"
+                                Foreground="Black"
+                                Text="Max Load: 4%"
+                                TextAlignment="Center" />
+                        </StackPanel>
+                        <StackPanel Panel.ZIndex="1">
+                            <Image
+                                Width="220"
+                                Height="350"
+                                Margin="-130,0,0,0"
+                                Source="/Application.Run;component/Images/wheel.png" />
+                        </StackPanel>
+
+                        <StackPanel Margin="20,20,0,0" Orientation="Vertical">
+                            <ToggleButton
+                                Width="170"
+                                HorizontalAlignment="Left"
+                                Command="{Binding SpinWheelCommand}"
+                                Style="{StaticResource ManualSpin.Style}">
+                                <ToggleButton.Tag>
+                                    <iconPacks:PackIconOcticons
+                                        Width="20"
+                                        Height="20"
+                                        Margin="15,0,0,0"
+                                        Kind="Sync" />
+                                </ToggleButton.Tag>
+                                <TextBlock
+                                    Width="120"
+                                    Text="Spin Wheel"
+                                    TextAlignment="Center" />
+                            </ToggleButton>
+
+                            <StackPanel Margin="0,20,0,0" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="100"
+                                    Margin="0,0,30,0"
+                                    VerticalAlignment="Center"
+                                    Text="Wheel RPM"
+                                    TextAlignment="Left" />
+                                <TextBox Style="{StaticResource ManualWhiteTextBoxStyle}" Text="{Binding SpindleRpm, FallbackValue='1000', UpdateSourceTrigger=PropertyChanged}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="GotFocus">
+                                            <i:InvokeCommandAction Command="{Binding ShowKeyboardCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=TextBox}}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                            </StackPanel>
+                        </StackPanel>
+
+                    </StackPanel>
+
+                </Grid>
+                <Grid Grid.Row=" 2" Margin="0,-100,0,0">
+                    <StackPanel Orientation="Horizontal">
+
+                        <StackPanel Orientation="Horizontal">
+                            <StackPanel
+                                Margin="-10,20,0,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Panel.ZIndex="2"
+                                Orientation="Vertical">
+                                <controls:SectorMotorDisplay
+                                    Width="220"
+                                    Height="350"
+                                    Margin="0,-50,0,10"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Top"
+                                    Load="{Binding TableLoad}"
+                                    Rpm="{Binding TableRpm}" />
+
+                            </StackPanel>
+                            <StackPanel Panel.ZIndex="1">
+                                <Image
+                                    Width="220"
+                                    Height="320"
+                                    Margin="-130,0,0,0"
+                                    Source="/Application.Run;component/Images/table.png" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal">
+                            <StackPanel
+                                Margin="0,20,0,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Panel.ZIndex="2"
+                                Orientation="Vertical">
+                                <controls:SectorMotorDisplay
+                                    Width="220"
+                                    Height="350"
+                                    Margin="0,-50,0,10"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Top"
+                                    Load="{Binding DressTurnLoad}"
+                                    Rpm="{Binding DressTurnRpm}" />
+                            </StackPanel>
+                            <StackPanel Panel.ZIndex="1">
+                                <Image
+                                    Width="220"
+                                    Height="350"
+                                    Margin="-140,0,0,0"
+                                    Source="/Application.Run;component/Images/Operationdress.png" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Margin="-20,0,0,0" Orientation="Vertical">
+
+                            <StackPanel Orientation="Horizontal">
+
+                                <ToggleButton
+                                    Width="150"
+                                    Margin="-30,0,0,0"
+                                    HorizontalAlignment="Left"
+                                    Command="{Binding DressTurnCommand}"
+                                    Style="{StaticResource ManualSpin.Style}">
+                                    <ToggleButton.Tag>
+                                        <iconPacks:PackIconOcticons
+                                            Width="20"
+                                            Height="20"
+                                            Margin="15,0,0,0"
+                                            Kind="Sync" />
+                                    </ToggleButton.Tag>
+                                    <TextBlock
+                                        Width="120"
+                                        Text="Spin Dress"
+                                        TextAlignment="Center" />
+                                </ToggleButton>
+                            </StackPanel>
+
+                            <StackPanel Margin="0,20,0,0" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="90"
+                                    Margin="-30,0,15,0"
+                                    VerticalAlignment="Center"
+                                    Text="Dress RPM"
+                                    TextAlignment="Right" />
+                                <TextBox Style="{StaticResource ManualWhiteTextBoxStyle}" Text="{Binding DressTurnInputRpm, FallbackValue='100', UpdateSourceTrigger=PropertyChanged}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="GotFocus">
+                                            <i:InvokeCommandAction Command="{Binding ShowKeyboardCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=TextBox}}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                            </StackPanel>
+
+                        </StackPanel>
+
+                    </StackPanel>
+
+                </Grid>
+                <Grid Grid.Row="3" Margin="0,-100,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel Orientation="Vertical">
+                            <Border
+                                Margin="0,10,0,10"
+                                Background="{Binding ControlCard.ServoDatas[1].IsServoOn, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+                                Style="{StaticResource StatusLightStyle}" />
+                            <Button
+                                Width="50"
+                                Height="50"
+                                Command="{Binding TableServeOffCommand}"
+                                Content="Off" />
+
+                        </StackPanel>
+                        <StackPanel Margin="10,10,0,0" Orientation="Vertical">
+                            <StackPanel Orientation="Horizontal">
+                                <ToggleButton
+                                    Width="150"
+                                    Height="40"
+                                    HorizontalAlignment="Left"
+                                    Command="{Binding SpinTableCommand}"
+                                    Style="{StaticResource ManualSpin.Style}">
+                                    <ToggleButton.Tag>
+                                        <iconPacks:PackIconOcticons
+                                            Width="20"
+                                            Height="20"
+                                            Margin="15,0,0,0"
+                                            Kind="Sync" />
+                                    </ToggleButton.Tag>
+                                    <TextBlock
+                                        Width="120"
+                                        Text="Spin W/T"
+                                        TextAlignment="Center" />
+                                </ToggleButton>
+                                <TextBlock
+                                    Width="100"
+                                    Height="30"
+                                    Margin="20,0,0,0"
+                                    FontSize="25"
+                                    Style="{StaticResource OperationBlackStyle}"
+                                    Text="{Binding ControlCard.ServoDatas[1].DisplayPosition, Mode=OneWay, FallbackValue='0', StringFormat={}{0:F0}}"
+                                    TextAlignment="Center" />
+                            </StackPanel>
+
+                            <StackPanel Margin="0,10,0,20" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="100"
+                                    Margin="0,0,10,0"
+                                    VerticalAlignment="Center"
+                                    Text="Work RPM"
+                                    TextAlignment="Left" />
+                                <TextBox Style="{StaticResource ManualWhiteTextBoxStyle}" Text="{Binding TableTurnRpm, FallbackValue='100', UpdateSourceTrigger=PropertyChanged}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="GotFocus">
+                                            <i:InvokeCommandAction Command="{Binding ShowKeyboardCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=TextBox}}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+
+                                </TextBox>
+                            </StackPanel>
+                        </StackPanel>
+                        <RadioButton
+                            Width="190"
+                            Margin="50,0,0,0"
+                            HorizontalAlignment="Left"
+                            Command="{Binding MoveToOriginCommand}"
+                            CommandParameter="{Binding Source={x:Static controlcard:AxisType.Dress}}"
+                            Style="{StaticResource RadioButton.Manual.Style}">
+                            <RadioButton.Tag>
+                                <iconPacks:PackIconSimpleIcons
+                                    Width="30"
+                                    Height="30"
+                                    Margin="0,0,15,0"
+                                    Kind="Codacy" />
+                            </RadioButton.Tag>
+                            <TextBlock
+                                Width="120"
+                                Text="Origin Dress"
+                                TextAlignment="Center" />
+                        </RadioButton>
+                        <StackPanel Margin="20,10,0,0" Orientation="Horizontal">
+                            <StackPanel Orientation="Vertical">
+                                <TextBlock
+                                    Width="160"
+                                    Margin="0,0,0,10"
+                                    VerticalAlignment="Center"
+                                    Text="Dress Position"
+                                    TextAlignment="Left" />
+                                <TextBlock
+                                    Width="100"
+                                    Height="30"
+                                    Margin="-60,0,0,0"
+                                    FontSize="25"
+                                    Style="{StaticResource OperationBlackStyle}"
+                                    Text="{Binding ControlCard.ServoDatas[3].DisplayPosition, Mode=OneWay, FallbackValue='0', StringFormat={}{0:F0}}"
+                                    TextAlignment="Center" />
+                            </StackPanel>
+                            <TextBlock
+                                Width="50"
+                                Margin="-50,0,0,5"
+                                VerticalAlignment="Center"
+                                Foreground="Black"
+                                Text="um" />
+                        </StackPanel>
+
+                    </StackPanel>
+                </Grid>
+            </Grid>
+
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+
+                    <RowDefinition Height="Auto" />
+
+                    <RowDefinition Height="Auto" />
+
+                    <RowDefinition Height="Auto" />
+
+                    <RowDefinition Height="Auto" />
+
+                </Grid.RowDefinitions>
+
+                <!--  Jog Move  -->
+                <StackPanel Grid.Row="0" Orientation="Vertical">
+                    <TextBlock
+                        MinWidth="520"
+                        Padding="5"
+                        HorizontalAlignment="Center"
+                        Background="#4682B4"
+                        FontWeight="Bold"
+                        Foreground="White"
+                        Text="Jog Move"
+                        TextAlignment="Center" />
+
+                    <Grid Margin="10,5,0,0" Cursor="">
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <!--  表头  -->
+                        <StackPanel Grid.Column="0" Orientation="Vertical">
+                            <TextBlock
+                                Margin="0,0,0,-5"
+                                Style="{StaticResource OperationHeaderStyle}"
+                                Text="Wheel" />
+                            <controls:PaintedArrowLedButton LedEnabled="False" Style="{StaticResource PaintedArrowLedButtonStyle}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                        <i:InvokeCommandAction Command="{Binding WheelUpPressCommand}" />
+                                    </i:EventTrigger>
+                                    <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                        <i:InvokeCommandAction Command="{Binding WheelUpReleaseCommand}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </controls:PaintedArrowLedButton>
+                            <TextBlock
+                                Width="70"
+                                Height="25"
+                                Background="#6CA6CD"
+                                FontSize="18"
+                                Text="{Binding ControlCard.ServoDatas[0].DisplayPosition, Mode=OneWay, FallbackValue='0', StringFormat={}{0:F0}}"
+                                TextAlignment="Center" />
+                            <controls:PaintedArrowLedButton
+                                ArrowDirection="Down"
+                                LedEnabled="False"
+                                Style="{StaticResource PaintedArrowLedButtonStyle}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                        <i:InvokeCommandAction Command="{Binding WheelDownPressCommand}" />
+                                    </i:EventTrigger>
+                                    <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                        <i:InvokeCommandAction Command="{Binding WheelDownReleaseCommand}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </controls:PaintedArrowLedButton>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Orientation="Vertical">
+                            <TextBlock
+                                Margin="0,0,0,-5"
+                                Style="{StaticResource OperationHeaderStyle}"
+                                Text="Dress" />
+                            <controls:PaintedArrowLedButton LedEnabled="False" Style="{StaticResource PaintedArrowLedButtonStyle}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                        <i:InvokeCommandAction Command="{Binding DressUpPressCommand}" />
+                                    </i:EventTrigger>
+                                    <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                        <i:InvokeCommandAction Command="{Binding DressUpReleaseCommand}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </controls:PaintedArrowLedButton>
+                            <TextBlock
+                                Width="70"
+                                Height="25"
+                                Background="#6CA6CD"
+                                FontSize="18"
+                                Text="{Binding ControlCard.ServoDatas[3].DisplayPosition, Mode=OneWay, FallbackValue='0', StringFormat={}{0:F0}}"
+                                TextAlignment="Center" />
+                            <controls:PaintedArrowLedButton
+                                ArrowDirection="Down"
+                                LedEnabled="False"
+                                Style="{StaticResource PaintedArrowLedButtonStyle}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                        <i:InvokeCommandAction Command="{Binding DressDownPressCommand}" />
+                                    </i:EventTrigger>
+                                    <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                        <i:InvokeCommandAction Command="{Binding DressDownReleaseCommand}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </controls:PaintedArrowLedButton>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Orientation="Vertical">
+                            <TextBlock
+                                Margin="0,0,0,-5"
+                                Style="{StaticResource OperationHeaderStyle}"
+                                Text="OMM Z" />
+                            <controls:PaintedArrowLedButton LedEnabled="False" Style="{StaticResource PaintedArrowLedButtonStyle}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                        <i:InvokeCommandAction Command="{Binding OMMUpPressCommand}" />
+                                    </i:EventTrigger>
+                                    <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                        <i:InvokeCommandAction Command="{Binding OMMUpReleaseCommand}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </controls:PaintedArrowLedButton>
+                            <TextBlock
+                                Width="70"
+                                Height="25"
+                                Background="#6CA6CD"
+                                FontSize="18"
+                                Text="{Binding ControlCard.ServoDatas[5].DisplayPosition, Mode=OneWay, FallbackValue='0', StringFormat={}{0:F0}}"
+                                TextAlignment="Center" />
+                            <controls:PaintedArrowLedButton
+                                ArrowDirection="Down"
+                                LedEnabled="False"
+                                Style="{StaticResource PaintedArrowLedButtonStyle}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                        <i:InvokeCommandAction Command="{Binding OMMDownPressCommand}" />
+                                    </i:EventTrigger>
+                                    <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                        <i:InvokeCommandAction Command="{Binding OMMDownReleaseCommand}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </controls:PaintedArrowLedButton>
+                        </StackPanel>
+
+                        <StackPanel
+                            Grid.Row="0"
+                            Grid.Column="3"
+                            Margin="20,0,0,0"
+                            Orientation="Vertical">
+                            <RadioButton
+                                Margin="0,30,0,5"
+                                Content="Low"
+                                GroupName="SpeedLevel"
+                                IsChecked="True"
+                                Style="{StaticResource JogSpeedRadioButtonStyle}" />
+
+                            <RadioButton
+                                Margin="0,10,0,5"
+                                Content="Middle"
+                                GroupName="SpeedLevel"
+                                Style="{StaticResource JogSpeedRadioButtonStyle}" />
+
+                            <RadioButton
+                                Margin="0,10,0,5"
+                                Content="High"
+                                GroupName="SpeedLevel"
+                                Style="{StaticResource JogSpeedRadioButtonStyle}" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+                <StackPanel Grid.Row="1" Orientation="Vertical">
+                    <TextBlock
+                        MinWidth="520"
+                        Padding="5"
+                        HorizontalAlignment="Center"
+                        Background="#4682B4"
+                        FontWeight="Bold"
+                        Foreground="White"
+                        Text="Work Condition"
+                        TextAlignment="Center" />
+
+                    <StackPanel Orientation="Horizontal">
+
+                        <RadioButton
+                            Width="100"
+                            Margin="10,0,0,0"
+                            HorizontalAlignment="Left"
+                            Command="{Binding TableHomeTurnCommand}"
+                            Style="{StaticResource RadioButton.Manual.Style}">
+                            <RadioButton.Tag>
+                                <iconPacks:PackIconBoxIcons
+                                    Width="24"
+                                    Height="24"
+                                    Margin="25,0,0,0"
+                                    Kind="RegularHomeAlt" />
+                            </RadioButton.Tag>
+                            <TextBlock
+                                Width="100"
+                                Margin="-20,0,0,0"
+                                FontSize="13"
+                                FontWeight="Bold"
+                                Text="Home"
+                                TextAlignment="Center" />
+                        </RadioButton>
+
+                        <StackPanel Margin="20,10,0,10" Orientation="Vertical">
+                            <StackPanel Orientation="Horizontal">
+                                <Border
+                                    Margin="0,0,10,5"
+                                    Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+                                    Style="{StaticResource StatusLightStyle}" />
+                                <TextBlock
+                                    Width="70"
+                                    Height="30"
+                                    FontSize="13"
+                                    FontWeight="Bold"
+                                    Foreground="Black"
+                                    Text="Homed" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Border
+                                    Margin="0,10,10,5"
+                                    Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+                                    Style="{StaticResource StatusLightStyle}" />
+
+                                <TextBlock
+                                    Width="70"
+                                    Height="30"
+                                    Margin="0,0,0,-10"
+                                    FontSize="13"
+                                    FontWeight="Bold"
+                                    Foreground="Black"
+                                    Text="Fault" />
+                            </StackPanel>
+
+                        </StackPanel>
+                        <RadioButton
+                            Width="90"
+                            Margin="10,0,0,0"
+                            HorizontalAlignment="Left"
+                            Command="{Binding TablePrevTurnCommand}"
+                            Style="{StaticResource RadioButton.Manual.Style}">
+                            <RadioButton.Tag>
+                                <iconPacks:PackIconFeatherIcons
+                                    Width="16"
+                                    Height="16"
+                                    Margin="30,0,0,0"
+                                    Kind="CornerDownLeft" />
+                            </RadioButton.Tag>
+                            <TextBlock
+                                Width="100"
+                                Margin="-15,0,0,0"
+                                FontSize="12"
+                                FontWeight="Bold"
+                                Text="Prev Turn"
+                                TextAlignment="Center" />
+                        </RadioButton>
+
+                        <RadioButton
+                            Width="90"
+                            Margin="20,0,0,0"
+                            HorizontalAlignment="Left"
+                            Command="{Binding TableNextTurnCommand}"
+                            Style="{StaticResource RadioButton.Manual.Style}">
+                            <RadioButton.Tag>
+                                <iconPacks:PackIconFeatherIcons
+                                    Width="16"
+                                    Height="16"
+                                    Margin="30,0,0,0"
+                                    Kind="CornerDownRight" />
+                            </RadioButton.Tag>
+                            <TextBlock
+                                Width="100"
+                                Margin="-15,0,0,0"
+                                FontSize="12"
+                                FontWeight="Bold"
+                                Text="Next Turn"
+                                TextAlignment="Center" />
+                        </RadioButton>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Grid.Row="2">
+                    <TextBlock
+                        MinWidth="520"
+                        Padding="5"
+                        HorizontalAlignment="Center"
+                        Background="#4682B4"
+                        FontWeight="Bold"
+                        Foreground="White"
+                        Text="Utility"
+                        TextAlignment="Center" />
+
+                    <StackPanel
+                        Margin="20,0,0,10"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+
+                        <StackPanel Margin="10,0,0,0" Orientation="Vertical">
+                            <StackPanel Margin="0,10,0,20" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="130"
+                                    Margin="-30,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontSize="11"
+                                    Style="{StaticResource OperationHeaderStyle}"
+                                    Text="Main Air Sensor" />
+                                <Border
+                                    Margin="-10,0,10,0"
+                                    Background="{Binding ControlCard.IOEntity.INCollection[19].Value, Converter={StaticResource BooleanToColorConverter}}"
+                                    Style="{StaticResource StatusLightStyle}" />
+
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Width="150"
+                                    Margin="-40,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontSize="11"
+                                    Style="{StaticResource OperationHeaderStyle}"
+                                    Text="VacuumSensor 1" />
+                                <Border
+                                    Margin="-20,0,10,0"
+                                    Background="{Binding ControlCard.IOEntity.INCollection[5].Value, Converter={StaticResource BooleanToColorConverter}}"
+                                    Style="{StaticResource StatusLightStyle}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Margin="30,0,0,0" Orientation="Vertical">
+                            <StackPanel Margin="0,10,0,20" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="130"
+                                    Margin="-30,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontSize="11"
+                                    Style="{StaticResource OperationHeaderStyle}"
+                                    Text="Coolant Sensor" />
+                                <Border
+                                    Margin="-10,0,10,0"
+                                    Background="{Binding ControlCard.IOEntity.INCollection[58].Value, Converter={StaticResource BooleanToColorConverter}}"
+                                    Style="{StaticResource StatusLightStyle}" />
+
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Width="150"
+                                    Margin="-40,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontSize="11"
+                                    Style="{StaticResource OperationHeaderStyle}"
+                                    Text="VacuumSensor 2" />
+                                <Border
+                                    Margin="-20,0,10,0"
+                                    Background="{Binding ControlCard.IOEntity.INCollection[8].Value, Converter={StaticResource BooleanToColorConverter}}"
+                                    Style="{StaticResource StatusLightStyle}" />
+                            </StackPanel>
+                        </StackPanel>
+
+
+                        <StackPanel Margin="20,0,0,0" Orientation="Vertical">
+                            <StackPanel Margin="0,10,0,20" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="130"
+                                    Margin="-30,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontSize="11"
+                                    Style="{StaticResource OperationHeaderStyle}"
+                                    Text="Vacuum Pump" />
+                                <Border
+                                    Margin="-10,0,10,0"
+                                    Background="{Binding ControlCard.IOEntity.INCollection[60].Value, Converter={StaticResource BooleanToColorConverter}}"
+                                    Style="{StaticResource StatusLightStyle}" />
+
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Width="150"
+                                    Margin="-40,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontSize="11"
+                                    Style="{StaticResource OperationHeaderStyle}"
+                                    Text="VacuumSensor 3" />
+                                <Border
+                                    Margin="-20,0,10,0"
+                                    Background="{Binding ControlCard.IOEntity.INCollection[11].Value, Converter={StaticResource BooleanToColorConverter}}"
+                                    Style="{StaticResource StatusLightStyle}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+
+                </StackPanel>
+                <Grid Grid.Row="3">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel
+                        Grid.Column="0"
+                        Margin="0,0,0,0"
+                        HorizontalAlignment="Center"
+                        Orientation="Vertical">
+                        <TextBlock
+                            Margin="15,0,0,0"
+                            Style="{StaticResource ProductInfoTextBlockStyle}"
+                            Text="Product Information"
+                            TextAlignment="Center" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Orientation="Vertical">
+                                <TextBlock
+                                    Margin="0,0,0,-5"
+                                    Style="{StaticResource OperationHeaderStyle}"
+                                    Text="Front" />
+                                <controls:PaintedArrowLedButton
+                                    Command="{Binding OutterDoorCommand}"
+                                    CommandParameter="Up"
+                                    LedEnabled="True"
+                                    LedState="{Binding IsOutterDoorOpened}"
+                                    Style="{StaticResource PaintedArrowLedButtonStyle}" />
+
+                                <controls:PaintedArrowLedButton
+                                    ArrowDirection="Down"
+                                    Command="{Binding OutterDoorCommand}"
+                                    CommandParameter="Down"
+                                    LedEnabled="True"
+                                    LedState="{Binding IsOutterDoorClosed}"
+                                    Style="{StaticResource PaintedArrowLedButtonStyle}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Vertical">
+                                <TextBlock
+                                    Margin="0,0,0,-5"
+                                    Style="{StaticResource OperationHeaderStyle}"
+                                    Text="Inner" />
+                                <controls:PaintedArrowLedButton
+                                    Command="{Binding InnerDoorCommand}"
+                                    CommandParameter="Up"
+                                    LedEnabled="True"
+                                    LedState="{Binding IsInnerDoorOpened}"
+                                    Style="{StaticResource PaintedArrowLedButtonStyle}" />
+
+                                <controls:PaintedArrowLedButton
+                                    ArrowDirection="Down"
+                                    Command="{Binding InnerDoorCommand}"
+                                    CommandParameter="Down"
+                                    LedEnabled="True"
+                                    LedState="{Binding IsInnerDoorClosed}"
+                                    Style="{StaticResource PaintedArrowLedButtonStyle}" />
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                    <StackPanel
+                        Grid.Column="1"
+                        Margin="15,0,0,0"
+                        HorizontalAlignment="Center"
+                        Orientation="Vertical">
+                        <Button
+                            Command="{Binding PanelToggleCommand}"
+                            Content="{Binding PanelButtonText}"
+                            Style="{StaticResource ProductInfoButtonStyle}" />
+                        <StackPanel Orientation="Vertical" Visibility="{Binding IsFirstPanelVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
+                                <controls:SlipButton
+                                    Width="100"
+                                    Height="50"
+                                    Margin="0,0,10,0"
+                                    IsChecked="{Binding IsChannel1Vacuumed}"
+                                    LabelText="Vacuum1"
+                                    Style="{StaticResource SlipButtonStyle}" />
+                                <controls:SlipButton
+                                    Width="100"
+                                    Height="50"
+                                    Command="{Binding CoolantCommand}"
+                                    IsChecked="{Binding IsCoolantOn, Mode=TwoWay}"
+                                    LabelText="Cooalnt"
+                                    Style="{StaticResource SlipButtonStyle}" />
+                            </StackPanel>
+
+                            <StackPanel Margin="-20,10,20,0" Orientation="Horizontal">
+                                <controls:SlipButton
+                                    Width="100"
+                                    Height="50"
+                                    Margin="20,0,20,0"
+                                    IsChecked="{Binding IsChannel2Vacuumed}"
+                                    LabelText="Vacuum2"
+                                    Style="{StaticResource SlipButtonStyle}" />
+                                <controls:SlipButton
+                                    Width="100"
+                                    Height="50"
+                                    Margin="-10,0,0,0"
+                                    Command="{Binding AirDamperCommand}"
+                                    IsChecked="{Binding IsAirDamperOn, Mode=TwoWay}"
+                                    LabelText="Air Blow"
+                                    Style="{StaticResource SlipButtonStyle}" />
+                            </StackPanel>
+
+                            <StackPanel Margin="-20,10,10,0" Orientation="Horizontal">
+                                <controls:SlipButton
+                                    Width="100"
+                                    Height="50"
+                                    Margin="20,0,0,0"
+                                    IsChecked="{Binding IsChannel3Vacuumed}"
+                                    LabelText="Vacuum3"
+                                    Style="{StaticResource SlipButtonStyle}" />
+                                <controls:SlipButton
+                                    Width="100"
+                                    Height="50"
+                                    Margin="10,0,0,0"
+                                    Command="{Binding LeadScrewCommand}"
+                                    IsChecked="{Binding IsLeadScrew}"
+                                    LabelText="LeadComp"
+                                    Style="{StaticResource SlipButtonStyle}" />
+                            </StackPanel>
+
+                        </StackPanel>
+                        <StackPanel Orientation="Vertical" Visibility="{Binding IsSecondPanelVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <StackPanel Margin="0,10,20,0" Orientation="Horizontal">
+                                <controls:SlipButton
+                                    Width="100"
+                                    Height="50"
+                                    Margin="0,0,10,0"
+                                    Command="{Binding DressCoolantCommand}"
+                                    IsChecked="{Binding IsDressCoolantOn, Mode=TwoWay}"
+                                    LabelText="Dress Coolant"
+                                    Style="{StaticResource SlipButtonStyle}" />
+
+                            </StackPanel>
+
+                            <StackPanel Margin="-20,10,20,0" Orientation="Horizontal">
+                                <controls:SlipButton
+                                    Width="100"
+                                    Height="50"
+                                    Margin="20,0,20,0"
+                                    Command="{Binding ClearWaterCommand}"
+                                    IsChecked="{Binding IsClearWaterOn, Mode=TwoWay}"
+                                    LabelText="Clear Water"
+                                    Style="{StaticResource SlipButtonStyle}" />
+
+                            </StackPanel>
+                        </StackPanel>
+
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Grid>
+    </GroupBox>
+</UserControl>

@@ -1,0 +1,45 @@
+---
+description: 禁止修改雷赛等底层硬件驱动；业务问题在上层 Sync/FSM 解决
+alwaysApply: true
+---
+
+# 不改底层硬件（雷赛卡等）
+
+## 硬性禁止
+
+以下路径/模块 **不得修改**（含「顺手优化」、加 log、改单位换算、改 PDO/SDO）：
+
+| 禁止 | 路径示例 |
+|------|----------|
+| 雷赛控制卡驱动 | `Hardware.ControlCard.LeiSai/**` |
+| 雷赛专有发令/读位/卡单位 | `ControlCardLeiSai.cs` 及同类 vendor 封装 |
+
+除非用户 **明确书面要求** 改底层，否则一律拒绝并把修复上移到上层。
+
+## 应在哪里改
+
+| 问题类型 | 优先改动层 |
+|----------|------------|
+| 转台/轴到位、单位不一致 | `Application.Run/Operation/Sync/OperationSyncMotion.cs` |
+| 气缸/真空/变频器轮询 | `Application.Run/Operation/Sync/OperationSync*.cs` |
+| 测高流程、采样门禁、重试 | `Application.Run/Operation/WorkFlow/OperationFsm.cs` |
+| 探针读数净化、通道合理域 | `Hardware.Probe/ProbeService.cs`（仅数据净化，不动卡 IO） |
+| 校验与片厚公式 | `Application.Run/Operation/Sync/ProbeSampleValidation.cs` |
+
+## 原则
+
+1. **底层只读接口**：通过 `IControlCard` / `IProbeService` 调用，不穿透进 LeiSai 实现。
+2. **单位/时序/校验** 在 Sync 或 FSM 层补齐，不在雷赛驱动里打补丁。
+3. **最小 diff**：只改与当前 bug 相关的上层文件，不扩散到 `Hardware.ControlCard.Base` 除非用户明确要求。
+
+## 示例
+
+```text
+❌ 在 ControlCardLeiSai.MoveAbsolute 里给 Table 轴 ×10
+✅ 在 OperationSyncMotion.BeginMoveAbsolute 对 Type=2 做 logical→card 换算
+
+❌ 在雷赛 PDO 读函数里改探针 Normalize
+✅ 在 ProbeService.NormalizeProbeRaw + FSM 稳定采样
+```
+
+详细说明见 `docs/开发约束_不改底层硬件.md`。

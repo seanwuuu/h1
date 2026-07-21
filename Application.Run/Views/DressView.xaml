@@ -1,0 +1,968 @@
+﻿<UserControl
+    x:Class="Application.Run.Views.DressView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controlcard="clr-namespace:Hardware.ControlCard.Base;assembly=Hardware.ControlCard.Base"
+    xmlns:controls="clr-namespace:Application.Share.Controls;assembly=Application.Share"
+    xmlns:coremodel="clr-namespace:Core.Models;assembly=Core"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:Application.Run.Views"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:prism="http://prismlibrary.com/"
+    xmlns:vm="clr-namespace:Application.Run.ViewModels"
+    d:DesignHeight="900"
+    d:DesignWidth="1280"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="#B8D8FF"
+    FontSize="16"
+    mc:Ignorable="d">
+    <GroupBox
+        Background="Transparent"
+        BorderBrush="#888888"
+        BorderThickness="2">
+        <GroupBox.Header>
+            <TextBlock Text="Dress" />
+        </GroupBox.Header>
+        <Grid Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.5*" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Orientation="Vertical">
+
+                    <Border
+                        Grid.Row="0"
+                        Margin="0,0,0,10"
+                        Background="#4682B4"
+                        CornerRadius="3">
+                        <TextBlock
+                            Width="200"
+                            Padding="5"
+                            HorizontalAlignment="Center"
+                            FontWeight="Bold"
+                            Foreground="White"
+                            Text="Dress Touch Point" />
+                    </Border>
+
+                    <StackPanel
+                        Grid.Row="0"
+                        Margin="0,10,0,20"
+                        Orientation="Horizontal">
+                        <StackPanel Margin="0,0,60,0" Orientation="Vertical">
+                            <StackPanel Margin="0,0,0,20" Orientation="Horizontal">
+                                <TextBlock
+                                    FontSize="13"
+                                    Style="{StaticResource DressLabelTextStyle}"
+                                    Text="Wheel Z-Axis Pos in Touch Dress" />
+                                <TextBox
+                                    Margin="-40,0,0,0"
+                                    Style="{StaticResource DressValueTextBoxStyle}"
+                                    Text="{Binding WheelTouchPosition, FallbackValue='20000', Mode=TwoWay, StringFormat={}{0:F0}}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="GotFocus">
+                                            <i:InvokeCommandAction Command="{Binding ShowKeyboardCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=TextBox}}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+
+                                </TextBox>
+                                <TextBlock
+                                    Width="50"
+                                    Margin="10,0,0,0"
+                                    VerticalAlignment="Bottom"
+                                    Foreground="Black"
+                                    Text="um" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,20" Orientation="Horizontal">
+                                <TextBlock
+                                    FontSize="13"
+                                    Style="{StaticResource DressLabelTextStyle}"
+                                    Text="Dress Z-Axis Pos in Touch Wheel" />
+                                <TextBox
+                                    Margin="-40,0,0,0"
+                                    Style="{StaticResource DressValueTextBoxStyle}"
+                                    Text="{Binding DressTouchPosition, FallbackValue='10000', StringFormat={}{0:F0}}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="GotFocus">
+                                            <i:InvokeCommandAction Command="{Binding ShowKeyboardCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=TextBox}}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+
+                                </TextBox>
+                                <TextBlock
+                                    Width="50"
+                                    Margin="10,0,0,0"
+                                    VerticalAlignment="Bottom"
+                                    Foreground="Black"
+                                    Text="um" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,20" Orientation="Horizontal">
+                                <TextBlock
+                                    FontSize="13"
+                                    Style="{StaticResource DressLabelTextStyle}"
+                                    Text="Wheel Z-Axis Pos in Touch Table" />
+                                <TextBox
+                                    Margin="-40,0,0,0"
+                                    IsEnabled="False"
+                                    Style="{StaticResource DressValueTextBoxStyle}"
+                                    Text="84325" />
+                                <TextBlock
+                                    Width="50"
+                                    Margin="10,0,0,0"
+                                    VerticalAlignment="Bottom"
+                                    Foreground="Black"
+                                    Text="um" />
+                            </StackPanel>
+                        </StackPanel>
+
+
+                        <Button Width="120" Margin="-50,0,30,0">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                    <i:InvokeCommandAction Command="{Binding StartHoldCommand}" />
+                                </i:EventTrigger>
+                                <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                    <i:InvokeCommandAction Command="{Binding EndHoldCommand}" />
+                                </i:EventTrigger>
+                                <i:EventTrigger EventName="MouseLeave">
+                                    <i:InvokeCommandAction Command="{Binding EndHoldCommand}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                            <StackPanel IsHitTestVisible="False" Orientation="Horizontal">
+                                <iconPacks:PackIconBoxIcons
+                                    Width="30"
+                                    Height="30"
+                                    Margin="0,0,10,0"
+                                    Kind="RegularCheck" />
+                                <TextBlock
+                                    Margin="10,0,0,0"
+                                    FontSize="20"
+                                    Text="Set" />
+                            </StackPanel>
+                        </Button>
+
+                        <StackPanel Margin="0,0,0,0" Orientation="Vertical">
+                            <StackPanel Margin="-10,10,0,10" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="50"
+                                    FontSize="13"
+                                    Style="{StaticResource DressLabelTextStyle}"
+                                    Text="Speed" />
+                                <TextBox Style="{StaticResource DressValueTextBoxStyle}" Text="{Binding WheelRapidSpeed, FallbackValue='1', StringFormat={}{0:F0}}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="GotFocus">
+                                            <i:InvokeCommandAction Command="{Binding ShowKeyboardCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=TextBox}}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                                <TextBlock
+                                    Width="50"
+                                    VerticalAlignment="Bottom"
+                                    FontSize="13"
+                                    Text="mm/s" />
+                            </StackPanel>
+
+                            <StackPanel Margin="-10,0,0,10" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="50"
+                                    FontSize="13"
+                                    Style="{StaticResource DressLabelTextStyle}"
+                                    Text="Speed" />
+                                <TextBox Style="{StaticResource DressValueTextBoxStyle}" Text="{Binding DressRapidSpeed, FallbackValue='1', StringFormat={}{0:F0}}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="GotFocus">
+                                            <i:InvokeCommandAction Command="{Binding ShowKeyboardCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=TextBox}}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                                <TextBlock
+                                    Width="50"
+                                    VerticalAlignment="Bottom"
+                                    FontSize="13"
+                                    Text="mm/s" />
+                            </StackPanel>
+
+
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Orientation="Vertical">
+                    <Border
+                        Grid.Row="0"
+                        Margin="0,0,0,10"
+                        Background="#4682B4"
+                        CornerRadius="3">
+                        <TextBlock
+                            Width="200"
+                            Padding="5"
+                            HorizontalAlignment="Center"
+                            FontWeight="Bold"
+                            Foreground="White"
+                            Text="Dressing Parameter" />
+                    </Border>
+                    <StackPanel Orientation="Vertical">
+                        <StackPanel Margin="0,0,0,20" Orientation="Horizontal">
+                            <StackPanel Margin="0,0,50,0" Orientation="Horizontal">
+                                <TextBlock
+                                    FontSize="13"
+                                    Style="{StaticResource DressLabelTextStyle}"
+                                    Text="Wheel Z-Axis Safe Pos" />
+                                <TextBox
+                                    Margin="-70,0,0,0"
+                                    Style="{StaticResource DressValueTextBoxStyle}"
+                                    Text="100">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="GotFocus">
+                                            <i:InvokeCommandAction Command="{Binding ShowKeyboardCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=TextBox}}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                                <TextBlock
+                                    Width="50"
+                                    Margin="10,0,0,0"
+                                    VerticalAlignment="Bottom"
+                                    FontSize="13"
+                                    Foreground="Black"
+                                    Text="um" />
+                            </StackPanel>
+                            <StackPanel Margin="-20,0,0,0" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="80"
+                                    FontSize="13"
+                                    Style="{StaticResource DressLabelTextStyle}"
+                                    Text="Speed" />
+                                <TextBox
+                                    FontSize="13"
+                                    Style="{StaticResource DressValueTextBoxStyle}"
+                                    Text="">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="GotFocus">
+                                            <i:InvokeCommandAction Command="{Binding ShowKeyboardCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=TextBox}}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                                <TextBlock
+                                    Width="50"
+                                    VerticalAlignment="Bottom"
+                                    Text="um/s" />
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,20" Orientation="Horizontal">
+                            <StackPanel Margin="0,0,50,0" Orientation="Horizontal">
+                                <TextBlock
+                                    FontSize="13"
+                                    Style="{StaticResource DressLabelTextStyle}"
+                                    Text="Dress Wear" />
+                                <TextBox
+                                    Margin="-70,0,0,0"
+                                    Style="{StaticResource DressValueTextBoxStyle}"
+                                    Text="{Binding DressWear, UpdateSourceTrigger=PropertyChanged}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="GotFocus">
+                                            <i:InvokeCommandAction Command="{Binding ShowKeyboardCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=TextBox}}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                                <TextBlock
+                                    Width="50"
+                                    Margin="10,0,0,0"
+                                    VerticalAlignment="Bottom"
+                                    FontSize="13"
+                                    Foreground="Black"
+                                    Text="um" />
+                            </StackPanel>
+                            <StackPanel Margin="-20,0,0,0" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="80"
+                                    FontSize="13"
+                                    Style="{StaticResource DressLabelTextStyle}"
+                                    Text="Speed" />
+                                <TextBox Style="{StaticResource DressValueTextBoxStyle}" Text="{Binding DressFeedSpeed, UpdateSourceTrigger=PropertyChanged}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="GotFocus">
+                                            <i:InvokeCommandAction Command="{Binding ShowKeyboardCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=TextBox}}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                                <TextBlock
+                                    Width="50"
+                                    VerticalAlignment="Bottom"
+                                    Text="um/s" />
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <StackPanel Margin="0,0,50,60" Orientation="Horizontal">
+                                <TextBlock
+                                    FontSize="13"
+                                    Style="{StaticResource DressLabelTextStyle}"
+                                    Text="Safety Gap" />
+                                <TextBox
+                                    Margin="-70,0,0,0"
+                                    Style="{StaticResource DressValueTextBoxStyle}"
+                                    Text="{Binding SafetyGap, UpdateSourceTrigger=PropertyChanged}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="GotFocus">
+                                            <i:InvokeCommandAction Command="{Binding ShowKeyboardCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=TextBox}}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                                <TextBlock
+                                    Width="50"
+                                    Margin="10,0,0,0"
+                                    VerticalAlignment="Bottom"
+                                    FontSize="13"
+                                    Foreground="Black"
+                                    Text="um" />
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <StackPanel Margin="0,0,50,20" Orientation="Horizontal">
+                                <TextBlock
+                                    FontSize="13"
+                                    Style="{StaticResource DressLabelTextStyle}"
+                                    Text="Wheel RPM" />
+                                <TextBox
+                                    Margin="-70,0,0,0"
+                                    Style="{StaticResource DressValueTextBoxStyle}"
+                                    Text="{Binding WheelRPM, FallbackValue='100', UpdateSourceTrigger=PropertyChanged}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="GotFocus">
+                                            <i:InvokeCommandAction Command="{Binding ShowKeyboardCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=TextBox}}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                                <TextBlock
+                                    Width="50"
+                                    Margin="10,0,0,0"
+                                    VerticalAlignment="Bottom"
+                                    FontSize="13"
+                                    Foreground="Black"
+                                    Text="um" />
+                            </StackPanel>
+
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,20" Orientation="Horizontal">
+                            <StackPanel Margin="0,0,50,0" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource DressLabelTextStyle}" Text="Dress RPM" />
+                                <TextBox
+                                    Margin="-70,0,0,0"
+                                    Style="{StaticResource DressValueTextBoxStyle}"
+                                    Text="{Binding DressRPM, FallbackValue='30', UpdateSourceTrigger=PropertyChanged}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="GotFocus">
+                                            <i:InvokeCommandAction Command="{Binding ShowKeyboardCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=TextBox}}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                                <TextBlock
+                                    Width="50"
+                                    Margin="10,0,0,0"
+                                    VerticalAlignment="Bottom"
+                                    FontSize="13"
+                                    Foreground="Black"
+                                    Text="um" />
+                            </StackPanel>
+                            <StackPanel Margin="-50,0,0,0" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="180"
+                                    Margin="0,0,30,0"
+                                    Style="{StaticResource DressLabelTextStyle}"
+                                    Text="Limit Wheel Z Position"
+                                    TextAlignment="Right" />
+                                <TextBox Style="{StaticResource DressValueTextBoxStyle}" Text="10">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="GotFocus">
+                                            <i:InvokeCommandAction Command="{Binding ShowKeyboardCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=TextBox}}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                                <TextBlock
+                                    Width="50"
+                                    VerticalAlignment="Bottom"
+                                    Text="um" />
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,20" Orientation="Horizontal">
+                            <StackPanel Margin="0,0,50,0" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource DressLabelTextStyle}" Text="Work RPM" />
+                                <TextBox
+                                    Margin="-70,0,0,0"
+                                    Style="{StaticResource DressValueTextBoxStyle}"
+                                    Text="{Binding WorkRPM, FallbackValue='30', UpdateSourceTrigger=PropertyChanged}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="GotFocus">
+                                            <i:InvokeCommandAction Command="{Binding ShowKeyboardCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=TextBox}}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                                <TextBlock
+                                    Width="50"
+                                    Margin="10,0,0,0"
+                                    VerticalAlignment="Bottom"
+                                    FontSize="13"
+                                    Foreground="Black"
+                                    Text="um" />
+                            </StackPanel>
+                            <StackPanel Margin="-50,0,0,0" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="180"
+                                    Margin="0,0,30,0"
+                                    Style="{StaticResource DressLabelTextStyle}"
+                                    Text="Limit Wheel Z Position"
+                                    TextAlignment="Right" />
+                                <TextBox Style="{StaticResource DressValueTextBoxStyle}" Text="10">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="GotFocus">
+                                            <i:InvokeCommandAction Command="{Binding ShowKeyboardCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=TextBox}}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                                <TextBlock
+                                    Width="50"
+                                    VerticalAlignment="Bottom"
+                                    Text="um" />
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,20" Orientation="Horizontal">
+                            <StackPanel Margin="0,0,50,0" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource DressLabelTextStyle}" Text="Spark Out Time" />
+                                <TextBox
+                                    Margin="-70,0,0,0"
+                                    Style="{StaticResource DressValueTextBoxStyle}"
+                                    Text="{Binding SparkOutTime, UpdateSourceTrigger=PropertyChanged}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="GotFocus">
+                                            <i:InvokeCommandAction Command="{Binding ShowKeyboardCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=TextBox}}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                                <TextBlock
+                                    Width="50"
+                                    Margin="10,0,0,0"
+                                    VerticalAlignment="Bottom"
+                                    FontSize="13"
+                                    Foreground="Black"
+                                    Text="um" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,0" Orientation="Horizontal">
+                                <CheckBox
+                                    Content="Homing work table after dressing"
+                                    FontSize="13"
+                                    IsChecked="True" />
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel
+                                    Grid.Column="0"
+                                    Margin="0,0,50,0"
+                                    Orientation="Vertical">
+                                    <StackPanel Orientation="Horizontal">
+                                        <StackPanel Margin="0,0,50,50" Orientation="Horizontal">
+                                            <TextBlock Style="{StaticResource DressLabelTextStyle}" Text="Dress 2Step Speed" />
+                                            <TextBox
+                                                Margin="-70,0,0,0"
+                                                Style="{StaticResource DressValueTextBoxStyle}"
+                                                Text="0">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="GotFocus">
+                                                        <i:InvokeCommandAction Command="{Binding ShowKeyboardCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=TextBox}}" />
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </TextBox>
+                                            <TextBlock
+                                                Width="50"
+                                                Margin="10,0,0,0"
+                                                VerticalAlignment="Bottom"
+                                                FontSize="13"
+                                                Foreground="Black"
+                                                Text="%" />
+                                            <StackPanel Margin="-10,0,0,0" Orientation="Horizontal">
+                                                <TextBox Style="{StaticResource DressValueTextBoxStyle}" Text="1.0">
+                                                    <i:Interaction.Triggers>
+                                                        <i:EventTrigger EventName="GotFocus">
+                                                            <i:InvokeCommandAction Command="{Binding ShowKeyboardCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=TextBox}}" />
+                                                        </i:EventTrigger>
+                                                    </i:Interaction.Triggers>
+                                                </TextBox>
+                                                <TextBlock
+                                                    Width="50"
+                                                    Margin="10,0,0,0"
+                                                    VerticalAlignment="Bottom"
+                                                    FontSize="13"
+                                                    Foreground="Black"
+                                                    Text="um/s" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Margin="0,-30,0,0" Orientation="Horizontal">
+                                        <StackPanel Margin="20,10,0,0" Orientation="Horizontal">
+                                            <StackPanel Orientation="Vertical">
+                                                <TextBlock
+                                                    Width="130"
+                                                    Margin="10,0,0,10"
+                                                    VerticalAlignment="Center"
+                                                    Text="Wheel Position"
+                                                    TextAlignment="Left" />
+                                                <TextBox
+                                                    Width="130"
+                                                    Height="40"
+                                                    FontSize="28"
+                                                    Style="{StaticResource OperationBlcakTextBoxStyle}"
+                                                    Text="{Binding ControlCard.ServoDatas[0].DisplayPosition, Mode=OneWay, FallbackValue='0', StringFormat={}{0:F0}}"
+                                                    TextAlignment="Center" />
+                                            </StackPanel>
+                                            <TextBlock
+                                                Width="50"
+                                                Margin="10,0,0,5"
+                                                VerticalAlignment="Bottom"
+                                                Foreground="Black"
+                                                Text="um" />
+                                        </StackPanel>
+
+                                        <StackPanel Margin="20,10,0,0" Orientation="Horizontal">
+                                            <StackPanel Orientation="Vertical">
+                                                <TextBlock
+                                                    Width="130"
+                                                    Margin="10,0,0,10"
+                                                    VerticalAlignment="Center"
+                                                    Text="Dress Position"
+                                                    TextAlignment="Left" />
+                                                <TextBox
+                                                    Width="130"
+                                                    Height="40"
+                                                    FontSize="28"
+                                                    Style="{StaticResource OperationBlcakTextBoxStyle}"
+                                                    Text="{Binding ControlCard.ServoDatas[3].DisplayPosition, Mode=OneWay, FallbackValue='0', StringFormat={}{0:F0}}"
+                                                    TextAlignment="Center" />
+                                            </StackPanel>
+                                            <TextBlock
+                                                Width="50"
+                                                Margin="10,0,0,5"
+                                                VerticalAlignment="Bottom"
+                                                Foreground="Black"
+                                                Text="um" />
+                                        </StackPanel>
+
+
+
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel
+                                    Grid.Column="1"
+                                    Margin="-80,-10,0,0"
+                                    Orientation="Vertical">
+                                    <TextBlock
+                                        Width="220"
+                                        Height="30"
+                                        Background="Yellow"
+                                        Text="Dressing current targeted"
+                                        TextAlignment="Center" />
+                                    <Button
+                                        Width="160"
+                                        Height="40"
+                                        Margin="0,10,0,20"
+                                        Background="Black"
+                                        FontSize="13"
+                                        Foreground="White">
+                                        <Button.Content>
+                                            <TextBlock Text="Stone on the Dress Axis" />
+                                        </Button.Content>
+                                    </Button>
+                                    <Button
+                                        Width="160"
+                                        Height="40"
+                                        Margin="0,-10,0,10"
+                                        Background="White"
+                                        FontSize="13"
+                                        Foreground="Black">
+                                        <Button.Content>
+                                            <StackPanel Orientation="Horizontal">
+                                                <iconPacks:PackIconOcticons Margin="-20,0,30,0" Kind="Sync" />
+                                                <TextBlock Text="Change" />
+                                            </StackPanel>
+
+                                        </Button.Content>
+                                    </Button>
+
+                                </StackPanel>
+                            </Grid>
+
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0" Orientation="Vertical">
+                    <Border
+                        Grid.Row="0"
+                        Margin="10,0,0,10"
+                        Background="#4682B4"
+                        CornerRadius="3">
+                        <TextBlock
+                            Width="200"
+                            Padding="5"
+                            HorizontalAlignment="Center"
+                            FontWeight="Bold"
+                            Foreground="White"
+                            Text="Jog Move" />
+                    </Border>
+                    <Grid Margin="30,5,30,0">
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Orientation="Vertical">
+                            <TextBlock
+                                Margin="0,0,0,-5"
+                                Style="{StaticResource OperationHeaderStyle}"
+                                Text="Wheel" />
+                            <controls:PaintedArrowLedButton LedEnabled="False" Style="{StaticResource PaintedArrowLedButtonStyle}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                        <i:InvokeCommandAction Command="{Binding WheelUpPressCommand}" />
+                                    </i:EventTrigger>
+                                    <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                        <i:InvokeCommandAction Command="{Binding WheelUpReleaseCommand}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </controls:PaintedArrowLedButton>
+                            <TextBlock
+                                Width="60"
+                                Height="30"
+                                Background="#6CA6CD"
+                                FontSize="20"
+                                Text="{Binding ControlCard.ServoDatas[0].DisplayPosition, Mode=OneWay, FallbackValue='0', StringFormat={}{0:F0}}"
+                                TextAlignment="Center" />
+                            <controls:PaintedArrowLedButton
+                                ArrowDirection="Down"
+                                LedEnabled="False"
+                                Style="{StaticResource PaintedArrowLedButtonStyle}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                        <i:InvokeCommandAction Command="{Binding WheelDownPressCommand}" />
+                                    </i:EventTrigger>
+                                    <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                        <i:InvokeCommandAction Command="{Binding WheelDownReleaseCommand}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </controls:PaintedArrowLedButton>
+                            <Button
+                                Width="60"
+                                Margin="0,0,0,20"
+                                Background="White"
+                                Command="{Binding MoveToOriginCommand}"
+                                CommandParameter="{Binding Source={x:Static controlcard:AxisType.Wheel}}">
+                                <Button.Content>
+                                    <iconPacks:PackIconSimpleIcons
+                                        Width="30"
+                                        Height="30"
+                                        VerticalAlignment="Center"
+                                        Kind="Codacy" />
+                                </Button.Content>
+                            </Button>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Orientation="Vertical">
+                            <TextBlock
+                                Margin="0,0,0,-5"
+                                Style="{StaticResource OperationHeaderStyle}"
+                                Text="Dress" />
+                            <controls:PaintedArrowLedButton LedEnabled="False" Style="{StaticResource PaintedArrowLedButtonStyle}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                        <i:InvokeCommandAction Command="{Binding DressUpPressCommand}" />
+                                    </i:EventTrigger>
+                                    <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                        <i:InvokeCommandAction Command="{Binding DressUpReleaseCommand}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+
+                            </controls:PaintedArrowLedButton>
+                            <TextBlock
+                                Width="60"
+                                Height="30"
+                                Background="#6CA6CD"
+                                FontSize="20"
+                                Text="{Binding ControlCard.ServoDatas[3].DisplayPosition, Mode=OneWay, FallbackValue='0', StringFormat={}{0:F0}}"
+                                TextAlignment="Center" />
+                            <controls:PaintedArrowLedButton
+                                ArrowDirection="Down"
+                                LedEnabled="False"
+                                Style="{StaticResource PaintedArrowLedButtonStyle}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                        <i:InvokeCommandAction Command="{Binding DressDownPressCommand}" />
+                                    </i:EventTrigger>
+                                    <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                        <i:InvokeCommandAction Command="{Binding DressDownReleaseCommand}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </controls:PaintedArrowLedButton>
+                            <Button
+                                Width="60"
+                                Margin="0,0,0,20"
+                                Background="White"
+                                Command="{Binding MoveToOriginCommand}"
+                                CommandParameter="{Binding Source={x:Static controlcard:AxisType.Dress}}">
+                                <Button.Content>
+                                    <iconPacks:PackIconSimpleIcons
+                                        Width="30"
+                                        Height="30"
+                                        VerticalAlignment="Center"
+                                        Kind="Codacy" />
+                                </Button.Content>
+                            </Button>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Orientation="Vertical">
+                            <TextBlock
+                                Margin="0,0,0,-5"
+                                Style="{StaticResource OperationHeaderStyle}"
+                                Text="OMM Z" />
+                            <controls:PaintedArrowLedButton LedEnabled="False" Style="{StaticResource PaintedArrowLedButtonStyle}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                        <i:InvokeCommandAction Command="{Binding OMMUpPressCommand}" />
+                                    </i:EventTrigger>
+                                    <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                        <i:InvokeCommandAction Command="{Binding OMMUpReleaseCommand}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </controls:PaintedArrowLedButton>
+                            <TextBlock
+                                Width="60"
+                                Height="30"
+                                Background="#6CA6CD"
+                                FontSize="20"
+                                Text="{Binding ControlCard.ServoDatas[5].DisplayPosition, Mode=OneWay, FallbackValue='0', StringFormat={}{0:F0}}"
+                                TextAlignment="Center" />
+                            <controls:PaintedArrowLedButton
+                                ArrowDirection="Down"
+                                LedEnabled="False"
+                                Style="{StaticResource PaintedArrowLedButtonStyle}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                        <i:InvokeCommandAction Command="{Binding OMMDownPressCommand}" />
+                                    </i:EventTrigger>
+                                    <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                        <i:InvokeCommandAction Command="{Binding OMMDownReleaseCommand}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </controls:PaintedArrowLedButton>
+                            <Button
+                                Width="60"
+                                Margin="0,0,0,20"
+                                Background="White"
+                                Command="{Binding MoveToOriginCommand}"
+                                CommandParameter="{Binding Source={x:Static controlcard:AxisType.OMM}}">
+                                <Button.Content>
+                                    <iconPacks:PackIconSimpleIcons
+                                        Width="30"
+                                        Height="30"
+                                        VerticalAlignment="Center"
+                                        Kind="Codacy" />
+                                </Button.Content>
+                            </Button>
+                        </StackPanel>
+
+                        <StackPanel
+                            Grid.Row="0"
+                            Grid.Column="3"
+                            Orientation="Vertical">
+                            <RadioButton
+                                Margin="0,30,0,5"
+                                Command="{Binding SetJogLowSpeedCommand}"
+                                Content="Low"
+                                GroupName="SpeedLevel"
+                                IsChecked="True"
+                                Style="{StaticResource JogSpeedRadioButtonStyle}" />
+
+                            <RadioButton
+                                Margin="0,10,0,5"
+                                Command="{Binding SetJogMiddleSpeedCommand}"
+                                Content="Middle"
+                                GroupName="SpeedLevel"
+                                Style="{StaticResource JogSpeedRadioButtonStyle}" />
+
+                            <RadioButton
+                                Margin="0,10,0,5"
+                                Command="{Binding SetJogHighSpeedCommand}"
+                                Content="High"
+                                GroupName="SpeedLevel"
+                                Style="{StaticResource JogSpeedRadioButtonStyle}" />
+
+                            <TextBlock
+                                Width="55"
+                                Margin="0,20,0,0"
+                                FontWeight="Bold"
+                                Foreground="Black"
+                                Text="Origin Move"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+                <StackPanel Grid.Row="1" Orientation="Vertical">
+                    <Border
+                        Grid.Row="0"
+                        Margin="10,0,0,10"
+                        Background="#4682B4"
+                        CornerRadius="3">
+                        <TextBlock
+                            Width="200"
+                            Padding="5"
+                            HorizontalAlignment="Center"
+                            FontWeight="Bold"
+                            Foreground="White"
+                            Text="Machine Status" />
+                    </Border>
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel Margin="10,-20,0,0" Orientation="Vertical">
+                            <controls:SectorMotorDisplay
+                                Width="220"
+                                Height="350"
+                                Margin="0,-50,0,10"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Top"
+                                Load="{Binding SpindleLoad}"
+                                MaxRpm="4000"
+                                RedRpm="3500"
+                                Rpm="{Binding SpindleRpm}" />
+                            <Button
+                                Width="190"
+                                Height="40"
+                                Margin="0,-100,0,0"
+                                Background="Black"
+                                Foreground="White">
+                                <Button.Content>
+                                    <TextBlock
+                                        Height="30"
+                                        VerticalAlignment="Center"
+                                        FontSize="21"
+                                        Foreground="White"
+                                        Text="Wheel"
+                                        TextAlignment="Center" />
+                                </Button.Content>
+                            </Button>
+
+                        </StackPanel>
+
+                        <StackPanel Margin="50,-20,0,0" Orientation="Vertical">
+                            <controls:SectorMotorDisplay
+                                Width="220"
+                                Height="350"
+                                Margin="0,-50,0,10"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Top"
+                                Load="{Binding DressTurnLoad}"
+                                Rpm="{Binding DressTurnRpm}" />
+                            <Button
+                                Width="190"
+                                Height="40"
+                                Margin="0,-100,0,0"
+                                Background="Black"
+                                Foreground="White">
+                                <Button.Content>
+                                    <TextBlock
+                                        Height="30"
+                                        VerticalAlignment="Center"
+                                        FontSize="21"
+                                        Foreground="White"
+                                        Text="Dress"
+                                        TextAlignment="Center" />
+                                </Button.Content>
+                            </Button>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel
+                    Grid.Row="2"
+                    Margin="0,-30,0,0"
+                    Orientation="Horizontal">
+                    <Button
+                        Width="130"
+                        Height="40"
+                        Margin="30,0,0,10"
+                        Background="White"
+                        Command="{Binding ShowDressDialogCommand}"
+                        FontSize="13"
+                        Foreground="Black">
+                        <Button.Content>
+                            <StackPanel Orientation="Horizontal">
+                                <iconPacks:PackIconEntypo
+                                    Width="20"
+                                    Height="20"
+                                    Margin="0,0,30,0"
+                                    Kind="Picasa" />
+                                <TextBlock Margin="0,3,0,0" Text="Dressing" />
+                            </StackPanel>
+                        </Button.Content>
+                    </Button>
+
+                    <Button
+                        Width="130"
+                        Height="40"
+                        Margin="30,0,0,10"
+                        Background="White"
+                        Command="{Binding ReLoadCommand}"
+                        FontSize="13"
+                        Foreground="Black">
+                        <Button.Content>
+                            <StackPanel Orientation="Horizontal">
+                                <iconPacks:PackIconMaterial
+                                    Width="20"
+                                    Height="20"
+                                    Margin="0,0,30,0"
+                                    Kind="ArrowLeftBoldCircle" />
+                                <TextBlock Margin="0,3,0,0" Text="ReLoad" />
+                            </StackPanel>
+                        </Button.Content>
+                    </Button>
+
+                    <Button
+                        Width="130"
+                        Height="40"
+                        Margin="30,0,0,10"
+                        Background="White"
+                        Command="{Binding SaveConfigCommand}"
+                        FontSize="13"
+                        Foreground="Black">
+                        <Button.Content>
+                            <StackPanel Orientation="Horizontal">
+                                <iconPacks:PackIconModern
+                                    Width="20"
+                                    Height="20"
+                                    Margin="0,0,30,0"
+                                    Kind="Save" />
+                                <TextBlock Margin="0,3,0,0" Text="Save" />
+                            </StackPanel>
+                        </Button.Content>
+                    </Button>
+
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </GroupBox>
+</UserControl>

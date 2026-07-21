@@ -1,0 +1,504 @@
+﻿<UserControl
+    x:Class="Application.Main.Views.MachineMotionSpeedView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:Application.Share.Controls;assembly=Application.Share"
+    xmlns:coremodel="clr-namespace:Core.Models;assembly=Core"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:Application.Main.Views"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:prism="http://prismlibrary.com/"
+    xmlns:vm="clr-namespace:Application.Main.ViewModels"
+    d:DesignHeight="900"
+    d:DesignWidth="1800"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="#F2F2F2"
+    FontSize="16"
+    mc:Ignorable="d">
+
+    <Grid Margin="0" Background="#F2F2F2">
+        <Viewbox
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            Stretch="Uniform"
+            StretchDirection="Both">
+            <Grid
+                Width="1044"
+                Height="780"
+                Background="#F2F2F2">
+                <!--  Speed内容区  -->
+                <Grid x:Name="Speed" Margin="8,10,8,8">
+                    <!--  7列：Item | Table R | Wheel R | Wheel Z | Dress R | Dress Z | OMM  -->
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!--  16行：表头 + 分组行 + 数据 + 底部操作区  -->
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="46" />
+                        <!--  主表头  -->
+                        <RowDefinition Height="44" />
+                        <!--  Position Move 分组  -->
+                        <RowDefinition Height="44" />
+                        <!--  Acceleration  -->
+                        <RowDefinition Height="44" />
+                        <!--  Deceleration  -->
+                        <RowDefinition Height="44" />
+                        <!--  Move Speed  -->
+                        <RowDefinition Height="44" />
+                        <!--  Jog Move 分组  -->
+                        <RowDefinition Height="44" />
+                        <!--  Jog High Accel  -->
+                        <RowDefinition Height="44" />
+                        <!--  Jog High Speed  -->
+                        <RowDefinition Height="44" />
+                        <!--  Jog Middle Accel  -->
+                        <RowDefinition Height="44" />
+                        <!--  Jog Middle Speed  -->
+                        <RowDefinition Height="44" />
+                        <!--  Jog Low Accel  -->
+                        <RowDefinition Height="44" />
+                        <!--  Jog Low Speed  -->
+                        <RowDefinition Height="44" />
+                        <!--  Common Move 分组  -->
+                        <RowDefinition Height="44" />
+                        <!--  Max Limit Speed  -->
+                        <RowDefinition Height="0" />
+                        <RowDefinition Height="44" />
+                    </Grid.RowDefinitions>
+
+                    <Grid.Resources>
+                        <!--  通用单元格样式  -->
+                        <Style TargetType="Border">
+                            <Setter Property="Background" Value="#4A4A4A" />
+                            <Setter Property="BorderBrush" Value="#666666" />
+                            <Setter Property="BorderThickness" Value="1" />
+                        </Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="HorizontalAlignment" Value="Center" />
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                            <Setter Property="FontSize" Value="16" />
+                            <Setter Property="Foreground" Value="White" />
+                            <Setter Property="Padding" Value="6,0" />
+                            <Setter Property="TextAlignment" Value="Center" />
+                            <Setter Property="TextWrapping" Value="Wrap" />
+                        </Style>
+
+                        <Style TargetType="TextBox">
+                            <Setter Property="FontSize" Value="16" />
+                            <Setter Property="Foreground" Value="White" />
+                            <Setter Property="Background" Value="#4A4A4A" />
+                            <Setter Property="TextAlignment" Value="Center" />
+                            <Setter Property="BorderBrush" Value="#FF4A4A4A" />
+                            <Setter Property="Margin" Value="3" />
+                            <Setter Property="VerticalContentAlignment" Value="Center" />
+                            <Setter Property="HorizontalAlignment" Value="Stretch" />
+                            <Setter Property="VerticalAlignment" Value="Stretch" />
+                        </Style>
+                        <!--  主表头样式  -->
+                        <Style x:Key="MainHeader" TargetType="Border">
+                            <Setter Property="Background" Value="#444444" />
+                            <Setter Property="BorderBrush" Value="#666666" />
+                            <Setter Property="BorderThickness" Value="1" />
+                        </Style>
+                        <Style
+                            x:Key="MainHeaderText"
+                            BasedOn="{StaticResource {x:Type TextBlock}}"
+                            TargetType="TextBlock">
+                            <Setter Property="FontWeight" Value="Bold" />
+                            <Setter Property="FontSize" Value="17" />
+                        </Style>
+                        <Style x:Key="GroupRow" TargetType="Border">
+                            <Setter Property="Background" Value="#444444" />
+                            <Setter Property="BorderBrush" Value="#666666" />
+                            <Setter Property="BorderThickness" Value="1" />
+                        </Style>
+                        <Style
+                            x:Key="GroupText"
+                            BasedOn="{StaticResource {x:Type TextBlock}}"
+                            TargetType="TextBlock">
+                            <Setter Property="FontWeight" Value="SemiBold" />
+                        </Style>
+                    </Grid.Resources>
+
+                    <!--  ===================== 主表头 =====================  -->
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Style="{StaticResource MainHeader}">
+                        <TextBlock Style="{StaticResource MainHeaderText}" Text="Item" />
+                    </Border>
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Style="{StaticResource MainHeader}">
+                        <TextBlock Style="{StaticResource MainHeaderText}" Text="Table R" />
+                    </Border>
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="2"
+                        Style="{StaticResource MainHeader}">
+                        <TextBlock Style="{StaticResource MainHeaderText}" Text="Wheel R" />
+                    </Border>
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="3"
+                        Style="{StaticResource MainHeader}">
+                        <TextBlock Style="{StaticResource MainHeaderText}" Text="Wheel Z" />
+                    </Border>
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="4"
+                        Style="{StaticResource MainHeader}">
+                        <TextBlock Style="{StaticResource MainHeaderText}" Text="Dress R" />
+                    </Border>
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="5"
+                        Style="{StaticResource MainHeader}">
+                        <TextBlock Style="{StaticResource MainHeaderText}" Text="Dress Z" />
+                    </Border>
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="6"
+                        Style="{StaticResource MainHeader}">
+                        <TextBlock Style="{StaticResource MainHeaderText}" Text="OMM" />
+                    </Border>
+
+                    <!--  ===================== Position Move 分组 =====================  -->
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="7"
+                        Style="{StaticResource GroupRow}">
+                        <TextBlock
+                            Margin="15,0,0,0"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource GroupText}"
+                            Text="Position Move" />
+                    </Border>
+
+                    <!--  Acceleration (ms)  -->
+                    <Border Grid.Row="2" Grid.Column="0">
+                        <TextBlock Text="Acceleration (ms)" />
+                    </Border>
+                    <Border Grid.Row="2" Grid.Column="1">
+                        <TextBox x:Name="TableR_PosMoveAcc" Text="500" />
+                    </Border>
+                    <Border Grid.Row="2" Grid.Column="2">
+                        <TextBox x:Name="WheelR_PosMoveAcc" Text="500" />
+                    </Border>
+                    <Border Grid.Row="2" Grid.Column="3">
+                        <TextBox x:Name="WheelZ_PosMoveAcc" Text="250" />
+                    </Border>
+                    <Border Grid.Row="2" Grid.Column="4">
+                        <TextBox x:Name="DressR_PosMoveAcc" Text="500" />
+                    </Border>
+                    <Border Grid.Row="2" Grid.Column="5">
+                        <TextBox x:Name="DressZ_PosMoveAcc" Text="250" />
+                    </Border>
+                    <Border Grid.Row="2" Grid.Column="6">
+                        <TextBox x:Name="OMM_PosMoveAcc" Text="250" />
+                    </Border>
+
+                    <!--  Deceleration (ms)  -->
+                    <Border Grid.Row="3" Grid.Column="0">
+                        <TextBlock Text="Deceleration (ms)" />
+                    </Border>
+                    <Border Grid.Row="3" Grid.Column="1">
+                        <TextBox x:Name="TableR_PosMoveDec" Text="500" />
+                    </Border>
+                    <Border Grid.Row="3" Grid.Column="2">
+                        <TextBox x:Name="WheelR_PosMoveDec" Text="500" />
+                    </Border>
+                    <Border Grid.Row="3" Grid.Column="3">
+                        <TextBox x:Name="WheelZ_PosMoveDec" Text="250" />
+                    </Border>
+                    <Border Grid.Row="3" Grid.Column="4">
+                        <TextBox x:Name="DressR_PosMoveDec" Text="500" />
+                    </Border>
+                    <Border Grid.Row="3" Grid.Column="5">
+                        <TextBox x:Name="DressZ_PosMoveDec" Text="250" />
+                    </Border>
+                    <Border Grid.Row="3" Grid.Column="6">
+                        <TextBox x:Name="OMM_PosMoveDec" Text="250" />
+                    </Border>
+
+                    <!--  Move Speed (mm/s)  -->
+                    <Border Grid.Row="4" Grid.Column="0">
+                        <TextBlock Text="Move Speed (mm/s)" />
+                    </Border>
+                    <Border Grid.Row="4" Grid.Column="1">
+                        <TextBox x:Name="TableR_MoveSpeed" Text="95.2380" />
+                    </Border>
+                    <Border Grid.Row="4" Grid.Column="2">
+                        <TextBox x:Name="WheelR_MoveSpeed" Text="6000.0000" />
+                    </Border>
+                    <Border Grid.Row="4" Grid.Column="3">
+                        <TextBox x:Name="WheelZ_MoveSpeed" Text="20.0000" />
+                    </Border>
+                    <Border Grid.Row="4" Grid.Column="4">
+                        <TextBox x:Name="DressR_MoveSpeed" Text="238.0000" />
+                    </Border>
+                    <Border Grid.Row="4" Grid.Column="5">
+                        <TextBox x:Name="DressZ_MoveSpeed" Text="25.0000" />
+                    </Border>
+                    <Border Grid.Row="4" Grid.Column="6">
+                        <TextBox x:Name="OMM_MoveSpeed" Text="25.0000" />
+                    </Border>
+
+                    <!--  ===================== Jog Move 分组 =====================  -->
+                    <Border
+                        Grid.Row="5"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="7"
+                        Style="{StaticResource GroupRow}">
+                        <TextBlock
+                            Margin="15,0,0,0"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource GroupText}"
+                            Text="Jog Move" />
+                    </Border>
+
+                    <!--  Jog High Accel (ms)  -->
+                    <Border Grid.Row="6" Grid.Column="0">
+                        <TextBlock Text="Jog High Accel (ms)" />
+                    </Border>
+                    <Border Grid.Row="6" Grid.Column="1">
+                        <TextBox x:Name="TableR_JogHighAcc" Text="2000" />
+                    </Border>
+                    <Border Grid.Row="6" Grid.Column="2">
+                        <TextBox x:Name="WheelR_JogHighAcc" Text="2000" />
+                    </Border>
+                    <Border Grid.Row="6" Grid.Column="3">
+                        <TextBox x:Name="WheelZ_JogHighAcc" Text="100" />
+                    </Border>
+                    <Border Grid.Row="6" Grid.Column="4">
+                        <TextBox x:Name="DressR_JogHighAcc" Text="2000" />
+                    </Border>
+                    <Border Grid.Row="6" Grid.Column="5">
+                        <TextBox x:Name="DressZ_JogHighAcc" Text="250" />
+                    </Border>
+                    <Border Grid.Row="6" Grid.Column="6">
+                        <TextBox x:Name="OMM_JogHighAcc" Text="250" />
+                    </Border>
+
+                    <!--  Jog High Speed (mm/s)  -->
+                    <Border Grid.Row="7" Grid.Column="0">
+                        <TextBlock Text="Jog High Speed (mm/s)" />
+                    </Border>
+                    <Border Grid.Row="7" Grid.Column="1">
+                        <TextBox x:Name="TableR_JogHighSpeed" Text="158.7300" />
+                    </Border>
+                    <Border Grid.Row="7" Grid.Column="2">
+                        <TextBox x:Name="WheelR_JogHighSpeed" Text="6000.0000" />
+                    </Border>
+                    <Border Grid.Row="7" Grid.Column="3">
+                        <TextBox x:Name="WheelZ_JogHighSpeed" Text="20.0000" />
+                    </Border>
+                    <Border Grid.Row="7" Grid.Column="4">
+                        <TextBox x:Name="DressR_JogHighSpeed" Text="238.0000" />
+                    </Border>
+                    <Border Grid.Row="7" Grid.Column="5">
+                        <TextBox x:Name="DressZ_JogHighSpeed" Text="20.0000" />
+                    </Border>
+                    <Border Grid.Row="7" Grid.Column="6">
+                        <TextBox x:Name="OMM_JogHighSpeed" Text="20.0000" />
+                    </Border>
+
+                    <!--  Jog Middle Accel (ms)  -->
+                    <Border Grid.Row="8" Grid.Column="0">
+                        <TextBlock Text="Jog Middle Accel (ms)" />
+                    </Border>
+                    <Border Grid.Row="8" Grid.Column="1">
+                        <TextBox x:Name="TableR_JogMidAcc" Text="2000" />
+                    </Border>
+                    <Border Grid.Row="8" Grid.Column="2">
+                        <TextBox x:Name="WheelR_JogMidAcc" Text="500" />
+                    </Border>
+                    <Border Grid.Row="8" Grid.Column="3">
+                        <TextBox x:Name="WheelZ_JogMidAcc" Text="10" />
+                    </Border>
+                    <Border Grid.Row="8" Grid.Column="4">
+                        <TextBox x:Name="DressR_JogMidAcc" Text="500" />
+                    </Border>
+                    <Border Grid.Row="8" Grid.Column="5">
+                        <TextBox x:Name="DressZ_JogMidAcc" Text="200" />
+                    </Border>
+                    <Border Grid.Row="8" Grid.Column="6">
+                        <TextBox x:Name="OMM_JogMidAcc" Text="200" />
+                    </Border>
+
+                    <!--  Jog Middle Speed (mm/s)  -->
+                    <Border Grid.Row="9" Grid.Column="0">
+                        <TextBlock Text="Jog Middle Speed (mm/s)" />
+                    </Border>
+                    <Border Grid.Row="9" Grid.Column="1">
+                        <TextBox x:Name="TableR_JogMidSpeed" Text="79.3650" />
+                    </Border>
+                    <Border Grid.Row="9" Grid.Column="2">
+                        <TextBox x:Name="WheelR_JogMidSpeed" Text="3000.0000" />
+                    </Border>
+                    <Border Grid.Row="9" Grid.Column="3">
+                        <TextBox x:Name="WheelZ_JogMidSpeed" Text="0.0010" />
+                    </Border>
+                    <Border Grid.Row="9" Grid.Column="4">
+                        <TextBox x:Name="DressR_JogMidSpeed" Text="48.0000" />
+                    </Border>
+                    <Border Grid.Row="9" Grid.Column="5">
+                        <TextBox x:Name="DressZ_JogMidSpeed" Text="5.0000" />
+                    </Border>
+                    <Border Grid.Row="9" Grid.Column="6">
+                        <TextBox x:Name="OMM_JogMidSpeed" Text="5.0000" />
+                    </Border>
+
+                    <!--  Jog Low Accel (ms)  -->
+                    <Border Grid.Row="10" Grid.Column="0">
+                        <TextBlock Text="Jog Low Accel (ms)" />
+                    </Border>
+                    <Border Grid.Row="10" Grid.Column="1">
+                        <TextBox x:Name="TableR_JogLowAcc" Text="500" />
+                    </Border>
+                    <Border Grid.Row="10" Grid.Column="2">
+                        <TextBox x:Name="WheelR_JogLowAcc" Text="500" />
+                    </Border>
+                    <Border Grid.Row="10" Grid.Column="3">
+                        <TextBox x:Name="WheelZ_JogLowAcc" Text="10" />
+                    </Border>
+                    <Border Grid.Row="10" Grid.Column="4">
+                        <TextBox x:Name="DressR_JogLowAcc" Text="500" />
+                    </Border>
+                    <Border Grid.Row="10" Grid.Column="5">
+                        <TextBox x:Name="DressZ_JogLowAcc" Text="50" />
+                    </Border>
+                    <Border Grid.Row="10" Grid.Column="6">
+                        <TextBox x:Name="OMM_JogLowAcc" Text="50" />
+                    </Border>
+
+                    <!--  Jog Low Speed (mm/s)  -->
+                    <Border Grid.Row="11" Grid.Column="0">
+                        <TextBlock Text="Jog Low Speed (mm/s)" />
+                    </Border>
+                    <Border Grid.Row="11" Grid.Column="1">
+                        <TextBox x:Name="TableR_JogLowSpeed" Text="7.9365" />
+                    </Border>
+                    <Border Grid.Row="11" Grid.Column="2">
+                        <TextBox x:Name="WheelR_JogLowSpeed" Text="120.0000" />
+                    </Border>
+                    <Border Grid.Row="11" Grid.Column="3">
+                        <TextBox x:Name="WheelZ_JogLowSpeed" Text="0.0005" />
+                    </Border>
+                    <Border Grid.Row="11" Grid.Column="4">
+                        <TextBox x:Name="DressR_JogLowSpeed" Text="12.0000" />
+                    </Border>
+                    <Border Grid.Row="11" Grid.Column="5">
+                        <TextBox x:Name="DressZ_JogLowSpeed" Text="0.1000" />
+                    </Border>
+                    <Border Grid.Row="11" Grid.Column="6">
+                        <TextBox x:Name="OMM_JogLowSpeed" Text="0.1000" />
+                    </Border>
+
+                    <!--  ===================== Common Move 分组 =====================  -->
+                    <Border
+                        Grid.Row="12"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="7"
+                        Style="{StaticResource GroupRow}">
+                        <TextBlock
+                            Margin="15,0,0,0"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource GroupText}"
+                            Text="Common Move" />
+                    </Border>
+
+                    <!--  Max Limit Speed (mm/s)  -->
+                    <Border Grid.Row="13" Grid.Column="0">
+                        <TextBlock Text="Max Limit Speed (mm/s)" />
+                    </Border>
+                    <Border Grid.Row="13" Grid.Column="1">
+                        <TextBox x:Name="TableR_MaxSpeed" Text="1537.3000" />
+                    </Border>
+                    <Border Grid.Row="13" Grid.Column="2">
+                        <TextBox x:Name="WheelR_MaxSpeed" Text="12000.0000" />
+                    </Border>
+                    <Border Grid.Row="13" Grid.Column="3">
+                        <TextBox x:Name="WheelZ_MaxSpeed" Text="100.0000" />
+                    </Border>
+                    <Border Grid.Row="13" Grid.Column="4">
+                        <TextBox x:Name="DressR_MaxSpeed" Text="4800.0000" />
+                    </Border>
+                    <Border Grid.Row="13" Grid.Column="5">
+                        <TextBox x:Name="DressZ_MaxSpeed" Text="100.0000" />
+                    </Border>
+                    <Border Grid.Row="13" Grid.Column="6">
+                        <TextBox x:Name="OMM_MaxSpeed" Text="100.0000" />
+                    </Border>
+
+                    <!--  单位选择  -->
+                    <Grid Grid.Row="15" Grid.Column="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <!--  单选  -->
+                        <StackPanel
+                            Grid.Column="0"
+                            Width="150"
+                            HorizontalAlignment="Center"
+                            Orientation="Horizontal">
+                            <RadioButton
+                                x:Name="R_Rpm"
+                                Grid.Row="13"
+                                Grid.ColumnSpan="2"
+                                Width="53"
+                                Margin="5"
+                                Background="Transparent"
+                                Content="rpm"
+                                FontSize="16"
+                                Foreground="Black"
+                                GroupName="SpeedUnit" />
+                            <RadioButton
+                                x:Name="R_MmPerSec"
+                                Grid.Row="13"
+                                Width="77"
+                                Margin="5"
+                                Background="Transparent"
+                                Content="mm/s"
+                                FontSize="16"
+                                Foreground="Black"
+                                GroupName="SpeedUnit"
+                                IsChecked="True" />
+                        </StackPanel>
+                    </Grid>
+                    <!--  右下角按钮（保存）  -->
+                    <Button
+                        x:Name="B_Save"
+                        Grid.Row="15"
+                        Grid.Column="6"
+                        Width="80"
+                        Height="34"
+                        Margin="0,4,2,0"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        BorderBrush="#555555"
+                        Content="SAVE"
+                        FontSize="14"
+                        Foreground="Black" />
+                </Grid>
+            </Grid>
+        </Viewbox>
+
+    </Grid>
+
+
+</UserControl>
+

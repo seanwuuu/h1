@@ -1,0 +1,203 @@
+﻿<UserControl
+    x:Class="Application.Main.Views.MachineConfigView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:Application.Share.Controls;assembly=Application.Share"
+    xmlns:coremodel="clr-namespace:Core.Models;assembly=Core"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:Application.Main.Views"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:prism="http://prismlibrary.com/"
+    xmlns:vm="clr-namespace:Application.Main.ViewModels"
+    d:DesignHeight="900"
+    d:DesignWidth="1280"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="#B8D8FF"
+    FontSize="16"
+    mc:Ignorable="d">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <i:InvokeCommandAction Command="{Binding LoadedCommand}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+    <Grid Margin="12">
+        <!-- 整体三栏布局 -->
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="4*"/>
+            <ColumnDefinition Width="6*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <Grid.Resources>
+            <!-- 输入框样式 -->
+            <Style TargetType="TextBox">
+                <Setter Property="TextAlignment" Value="Center"/>
+                <Setter Property="Margin" Value="0"/>
+                <Setter Property="Padding" Value="4"/>
+                <Setter Property="FontSize" Value="12"/>
+            </Style>
+        </Grid.Resources>
+
+
+        <!-- 左侧 四个分组区域 -->
+        <StackPanel Grid.Column="0" Margin="0,0,8,0">
+
+            <!-- 1. Device Option -->
+            <Border BorderBrush="#999" BorderThickness="1" Margin="0,0,0,8">
+                <StackPanel Height="76">
+                    <Border Background="#4682B4" Height="28">
+                        <TextBlock Text="Device Option" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" FontSize="15"/>
+                    </Border>
+                    <StackPanel Margin="12,8">
+                        <CheckBox Content="Use Handler" IsChecked="False" Height="28" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- 2. Compensation Setup -->
+            <Border BorderBrush="#999" BorderThickness="1" Margin="0,0,0,8">
+                <StackPanel>
+                    <Border Background="#4682B4" Height="28">
+                        <TextBlock Text="Compensation Setup" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" FontSize="15"/>
+                    </Border>
+                    <Grid Margin="12,8">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="100"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Auto Compensation Min Limit (um)" VerticalAlignment="Center" FontSize="12"/>
+                        <TextBox Grid.Row="0" Grid.Column="1" Text="-100" Width="90" Height="28" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Auto Compensation Max Limit (um)" VerticalAlignment="Center" FontSize="12"/>
+                        <TextBox Grid.Row="1" Grid.Column="1" Text="100" Width="90" Height="28" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5"/>
+
+                        <CheckBox Grid.Row="2" Grid.ColumnSpan="2" Content="Use Check Auto Comp. Limit" IsChecked="False" Margin="0,8,0,0"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- 3. Warm-Up Setup -->
+            <Border BorderBrush="#999" BorderThickness="1" Margin="0,0,0,8">
+                <StackPanel>
+                    <Border Background="#4682B4" Height="28">
+                        <TextBlock Text="Warm-Up Setup" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" FontSize="1"/>
+                    </Border>
+                    <Grid Margin="12,8">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="100"/>
+                        </Grid.ColumnDefinitions>
+
+                        <CheckBox Grid.Row="0" Grid.ColumnSpan="2" Content="Use Warm-Up Function" IsChecked="False"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Warm-Up Checking Time (hour)" VerticalAlignment="Center" Margin="0,8,0,0" FontSize="12"/>
+                        <TextBox Grid.Row="1" Grid.Column="1" Text="2" Width="90" Height="28" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5,6,5,0"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Warm-Up Grinding Count" VerticalAlignment="Center" Margin="0,8,0,0" FontSize="12"/>
+                        <TextBox Grid.Row="2" Grid.Column="1" Text="3" Width="90" Height="28" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5,6,5,0"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- 4. Spindle Setup -->
+            <Border BorderBrush="#999" BorderThickness="1">
+                <StackPanel>
+                    <Border Background="#4682B4" Height="28">
+                        <TextBlock Text="Spindle Setup" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" FontSize="15"/>
+                    </Border>
+                    <Grid Margin="5,2" >
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="40"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="120"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="Spindle Direction" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" FontSize="12"/>
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="Max Accel Time (ms)" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" FontSize="12"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Wheel R Axis" VerticalAlignment="Center" Height="16" Margin="0" FontSize="12"/>
+                        <ComboBox Grid.Row="1" Grid.Column="1" Height="24" VerticalAlignment="Center" Margin="5,0,26,0">
+                            <ComboBoxItem Content="CW" IsSelected="True"/>
+                            <ComboBoxItem Content="CCW"/>
+                        </ComboBox>
+                        <TextBox Grid.Row="1" Grid.Column="2" Text="8000" Width="90" Height="28" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5,0"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Table R Axis" VerticalAlignment="Center" Height="16" FontSize="12"/>
+                        <ComboBox Grid.Row="2" Grid.Column="1" Height="24" VerticalAlignment="Center" Margin="5,0,26,0">
+                            <ComboBoxItem Content="CW" IsSelected="True"/>
+                            <ComboBoxItem Content="CCW"/>
+                        </ComboBox>
+                        <TextBox Grid.Row="2" Grid.Column="2" Text="8000" Width="90" Height="28" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5,0,5,0"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Dress R Axis" VerticalAlignment="Center"  Height="16" FontSize="12"/>
+                        <ComboBox Grid.Row="3" Grid.Column="1" Height="24" VerticalAlignment="Center" Margin="5,0,26,0">
+                            <ComboBoxItem Content="CW" IsSelected="True"/>
+                            <ComboBoxItem Content="CCW"/>
+                        </ComboBox>
+                        <TextBox Grid.Row="3" Grid.Column="2" Text="8000" Width="90" Height="28" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5,0,5,0"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 中间区域由 Option 1/2/3 子视图负责内容及标题 -->
+        <ContentControl
+            Grid.Column="1"
+            Margin="0,0,8,0"
+            prism:RegionManager.RegionName="{x:Static coremodel:Names.MachineConfigRegion}" />
+
+        <!-- 最右侧按钮栏 -->
+        <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+            <Button Content="User" Width="90" Height="38" Margin="0,0,0,8"/>
+            <Button Content="Recipe Notice" Width="90" Height="38" Margin="0,0,0,8"/>
+            <Button
+                Width="90"
+                Height="38"
+                Margin="0,0,0,8"
+                Command="{Binding NavigatonToViewCommand}"
+                CommandParameter="{x:Static coremodel:Names.MachineConfigOption1View}"
+                Content="Option 1"/>
+            <Button
+                Width="90"
+                Height="38"
+                Margin="0,0,0,8"
+                Command="{Binding NavigatonToViewCommand}"
+                CommandParameter="{x:Static coremodel:Names.MachineConfigOption2View}"
+                Content="Option 2"/>
+            <Button
+                Width="90"
+                Height="38"
+                Margin="0,0,0,24"
+                Command="{Binding NavigatonToViewCommand}"
+                CommandParameter="{x:Static coremodel:Names.MachineConfigOption3View}"
+                Content="Option 3"/>
+            <Button Width="90" Height="46" VerticalAlignment="Bottom" Margin="0,24,0,0">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="💾" FontSize="20"/>
+                    <TextBlock Text="Save" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                </StackPanel>
+            </Button>
+        </StackPanel>
+
+    </Grid>
+
+</UserControl>

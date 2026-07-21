@@ -1,0 +1,1056 @@
+﻿<UserControl
+    x:Class="Application.Run.Views.OMMView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:Application.Share.Controls;assembly=Application.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:iconpacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:Application.Run.Views"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:prism="http://prismlibrary.com/"
+    xmlns:vm="clr-namespace:Application.Run.ViewModels"
+    d:DesignHeight="1024"
+    d:DesignWidth="1280"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="#D8D8D8"
+    FontFamily="Segoe UI"
+    FontSize="14"
+    UseLayoutRounding="True"
+    mc:Ignorable="d">
+
+    <Grid Margin="2">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock
+            Grid.Row="0"
+            Style="{StaticResource OmmPageTitle}"
+            Text="OMM" />
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3.8*" />
+                <ColumnDefinition Width="2.6*" />
+                <ColumnDefinition Width="3.6*" />
+            </Grid.ColumnDefinitions>
+
+            <!--  ========== 左列 ==========  -->
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Border
+                    Grid.Row="0"
+                    VerticalAlignment="Top"
+                    Style="{StaticResource OmmSectionBorder}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock
+                            Grid.Row="0"
+                            Style="{StaticResource OmmSectionTitle}"
+                            Text="Measure Parameter" />
+                        <DockPanel
+                            Grid.Row="1"
+                            Margin="2"
+                            LastChildFill="True">
+                            <Grid Margin="0,4,0,2" DockPanel.Dock="Bottom">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="1.4*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,4,0">
+                                    <Button
+                                        Command="{Binding ProbeActionCommand}"
+                                        CommandParameter="Up"
+                                        Style="{StaticResource OmmProbeActionButton}">
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                            <iconpacks:PackIconMaterial
+                                                Width="22"
+                                                Height="22"
+                                                Margin="0,0,6,0"
+                                                Kind="ArrowUpBold" />
+                                            <TextBlock FontSize="14" Text="Probe Up" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button
+                                        Margin="2,4,2,0"
+                                        Command="{Binding ProbeActionCommand}"
+                                        CommandParameter="Down"
+                                        Style="{StaticResource OmmProbeActionButton}">
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                            <iconpacks:PackIconMaterial
+                                                Width="22"
+                                                Height="22"
+                                                Margin="0,0,6,0"
+                                                Kind="ArrowDownBold" />
+                                            <TextBlock FontSize="14" Text="Probe Dn" />
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                                <UniformGrid Grid.Column="1" Columns="2">
+                                    <Button Style="{StaticResource OmmTouchButton}">
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                            <iconpacks:PackIconMaterial
+                                                Width="20"
+                                                Height="20"
+                                                Margin="0,0,6,0"
+                                                Kind="Wifi" />
+                                            <TextBlock FontSize="14" Text="Blowing" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Content="Check Probe" Style="{StaticResource OmmTouchButton}" />
+                                </UniformGrid>
+                            </Grid>
+
+                            <Grid VerticalAlignment="Top">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="120" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="58" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock
+                                    Grid.Row="0"
+                                    Style="{StaticResource OmmFieldLabel}"
+                                    Text="Measure Position" />
+                                <StackPanel
+                                    Grid.Row="0"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    Orientation="Horizontal">
+                                    <TextBox Style="{StaticResource OmmParamTextBox}" Text="{Binding MeasurePosition, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Style="{StaticResource OmmUnitLabel}" Text="um" />
+                                </StackPanel>
+                                <Button
+                                    Grid.Row="0"
+                                    Grid.Column="2"
+                                    HorizontalAlignment="Right"
+                                    Content="Set"
+                                    Style="{StaticResource OmmParamActionButton}" />
+
+                                <TextBlock
+                                    Grid.Row="1"
+                                    Style="{StaticResource OmmFieldLabel}"
+                                    Text="Z Up Offset" />
+                                <StackPanel
+                                    Grid.Row="1"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    Orientation="Horizontal">
+                                    <TextBox Style="{StaticResource OmmParamTextBox}" Text="{Binding ZUpOffset, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Style="{StaticResource OmmUnitLabel}" Text="um" />
+                                </StackPanel>
+                                <Button
+                                    Grid.Row="1"
+                                    Grid.Column="2"
+                                    HorizontalAlignment="Right"
+                                    Content="Move"
+                                    Style="{StaticResource OmmParamActionButton}" />
+
+                                <TextBlock
+                                    Grid.Row="2"
+                                    Style="{StaticResource OmmFieldLabel}"
+                                    Text="Blow Time" />
+                                <StackPanel
+                                    Grid.Row="2"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    Orientation="Horizontal">
+                                    <TextBox Style="{StaticResource OmmParamTextBox}" Text="{Binding BlowTimeMs, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Style="{StaticResource OmmUnitLabel}" Text="ms" />
+                                </StackPanel>
+
+                                <TextBlock
+                                    Grid.Row="3"
+                                    Style="{StaticResource OmmFieldLabel}"
+                                    Text="Blow Gap Time" />
+                                <StackPanel
+                                    Grid.Row="3"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    Orientation="Horizontal">
+                                    <TextBox Style="{StaticResource OmmParamTextBox}" Text="{Binding BlowGapTimeMs, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Style="{StaticResource OmmUnitLabel}" Text="ms" />
+                                </StackPanel>
+
+                                <TextBlock
+                                    Grid.Row="4"
+                                    Style="{StaticResource OmmFieldLabel}"
+                                    Text="Blow Count" />
+                                <StackPanel
+                                    Grid.Row="4"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    Orientation="Horizontal">
+                                    <TextBox Style="{StaticResource OmmParamTextBox}" Text="{Binding BlowCount, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock
+                                        Style="{StaticResource OmmUnitLabel}"
+                                        Text="um"
+                                        Visibility="Hidden" />
+                                </StackPanel>
+
+                                <TextBlock
+                                    Grid.Row="5"
+                                    Style="{StaticResource OmmFieldLabel}"
+                                    Text="Measure Time" />
+                                <StackPanel
+                                    Grid.Row="5"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    Orientation="Horizontal">
+                                    <TextBox Style="{StaticResource OmmParamTextBox}" Text="{Binding MeasureTimeMs, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Style="{StaticResource OmmUnitLabel}" Text="ms" />
+                                </StackPanel>
+                            </Grid>
+                        </DockPanel>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="1" Style="{StaticResource OmmSectionBorder}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <TextBlock
+                            Grid.Row="0"
+                            Style="{StaticResource OmmSectionTitle}"
+                            Text="Grinding with OMM Parameter" />
+                        <DataGrid
+                            Grid.Row="1"
+                            Margin="2"
+                            ItemsSource="{Binding GrindingRows}"
+                            Style="{StaticResource OmmGrindingDataGrid}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn
+                                    Width="1.2*"
+                                    Binding="{Binding Item}"
+                                    Header="Item" />
+                                <DataGridTextColumn
+                                    Width="*"
+                                    Binding="{Binding P11}"
+                                    Header="P1.1" />
+                                <DataGridTextColumn
+                                    Width="*"
+                                    Binding="{Binding P12}"
+                                    Header="P1.2" />
+                                <DataGridTextColumn
+                                    Width="*"
+                                    Binding="{Binding P21}"
+                                    Header="P2.1" />
+                                <DataGridTextColumn
+                                    Width="*"
+                                    Binding="{Binding P22}"
+                                    Header="P2.2" />
+                                <DataGridTextColumn
+                                    Width="*"
+                                    Binding="{Binding P31}"
+                                    Header="P3.1" />
+                                <DataGridTextColumn
+                                    Width="*"
+                                    Binding="{Binding P32}"
+                                    Header="P3.2" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+
+                <Border
+                    Grid.Row="2"
+                    VerticalAlignment="Top"
+                    Style="{StaticResource OmmSectionBorder}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock
+                            Grid.Row="0"
+                            Style="{StaticResource OmmSectionTitle}"
+                            Text="OMM Zero Set Parameter" />
+                        <Grid
+                            Grid.Row="1"
+                            Margin="2,6,2,8"
+                            Grid.IsSharedSizeScope="True">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="Lbl" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Style="{StaticResource OmmFieldLabel}" Text="Zero Set Tolerance" />
+                            <TextBox
+                                Grid.Column="1"
+                                Style="{StaticResource OmmParamTextBox}"
+                                Text="{Binding ZeroSetTolerance, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock
+                                Grid.Column="2"
+                                Style="{StaticResource OmmUnitLabel}"
+                                Text="um" />
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!--  ========== 中列 ==========  -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Style="{StaticResource OmmSectionBorder}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock
+                            Grid.Row="0"
+                            Style="{StaticResource OmmSectionTitle}"
+                            Text="Measure Result" />
+                        <Grid Grid.Row="1" Margin="2,1,2,2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <Grid Grid.Row="0" Grid.IsSharedSizeScope="True">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="RLbl" />
+                                    <ColumnDefinition Width="108" SharedSizeGroup="RVal" />
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="RUnit" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock
+                                    Grid.Row="0"
+                                    Style="{StaticResource OmmFieldLabelRed}"
+                                    Text="Probe 0 - Base" />
+                                <TextBox
+                                    Grid.Row="0"
+                                    Grid.Column="1"
+                                    Style="{StaticResource OmmResultValueBox}"
+                                    Text="{Binding Probe0Value, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock
+                                    Grid.Row="0"
+                                    Grid.Column="2"
+                                    Style="{StaticResource OmmUnitLabelRed}"
+                                    Text="um" />
+
+                                <TextBlock
+                                    Grid.Row="1"
+                                    Style="{StaticResource OmmFieldLabel}"
+                                    Text="Probe 1" />
+                                <TextBox
+                                    Grid.Row="1"
+                                    Grid.Column="1"
+                                    Style="{StaticResource OmmResultValueBox}"
+                                    Text="{Binding Probe1Value, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock
+                                    Grid.Row="1"
+                                    Grid.Column="2"
+                                    Style="{StaticResource OmmUnitLabel}"
+                                    Text="um" />
+
+                                <TextBlock
+                                    Grid.Row="2"
+                                    Style="{StaticResource OmmFieldLabel}"
+                                    Text="Probe 2" />
+                                <TextBox
+                                    Grid.Row="2"
+                                    Grid.Column="1"
+                                    Style="{StaticResource OmmResultValueBox}"
+                                    Text="{Binding Probe2Value, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock
+                                    Grid.Row="2"
+                                    Grid.Column="2"
+                                    Style="{StaticResource OmmUnitLabel}"
+                                    Text="um" />
+
+                                <TextBlock
+                                    Grid.Row="3"
+                                    Style="{StaticResource OmmFieldLabel}"
+                                    Text="Probe 3" />
+                                <TextBox
+                                    Grid.Row="3"
+                                    Grid.Column="1"
+                                    Style="{StaticResource OmmResultValueBox}"
+                                    Text="{Binding Probe3Value, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock
+                                    Grid.Row="3"
+                                    Grid.Column="2"
+                                    Style="{StaticResource OmmUnitLabel}"
+                                    Text="um" />
+
+                                <TextBlock
+                                    Grid.Row="4"
+                                    Style="{StaticResource OmmFieldLabel}"
+                                    Text="Total Gap" />
+                                <TextBox
+                                    Grid.Row="4"
+                                    Grid.Column="1"
+                                    Style="{StaticResource OmmResultValueBox}"
+                                    Text="{Binding TotalGapValue, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock
+                                    Grid.Row="4"
+                                    Grid.Column="2"
+                                    Style="{StaticResource OmmUnitLabel}"
+                                    Text="um" />
+
+                                <CheckBox
+                                    Grid.Row="5"
+                                    Grid.Column="1"
+                                    Margin="2,2,0,2"
+                                    Content="Live Value"
+                                    IsChecked="{Binding IsLiveValue}"
+                                    Style="{StaticResource OmmTouchCheckBox}" />
+
+                                <TextBlock
+                                    Grid.Row="6"
+                                    Style="{StaticResource OmmFieldLabel}"
+                                    Text="Minimum :" />
+                                <TextBox
+                                    Grid.Row="6"
+                                    Grid.Column="1"
+                                    Style="{StaticResource OmmResultStatBox}"
+                                    Text="{Binding MinimumValue, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock
+                                    Grid.Row="6"
+                                    Grid.Column="2"
+                                    Style="{StaticResource OmmUnitLabel}"
+                                    Text="um" />
+
+                                <TextBlock
+                                    Grid.Row="7"
+                                    Style="{StaticResource OmmFieldLabel}"
+                                    Text="Maximum :" />
+                                <TextBox
+                                    Grid.Row="7"
+                                    Grid.Column="1"
+                                    Style="{StaticResource OmmResultStatBox}"
+                                    Text="{Binding MaximumValue, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock
+                                    Grid.Row="7"
+                                    Grid.Column="2"
+                                    Style="{StaticResource OmmUnitLabel}"
+                                    Text="um" />
+
+                                <TextBlock
+                                    Grid.Row="8"
+                                    Style="{StaticResource OmmFieldLabel}"
+                                    Text="Average :" />
+                                <TextBox
+                                    Grid.Row="8"
+                                    Grid.Column="1"
+                                    Style="{StaticResource OmmResultStatBox}"
+                                    Text="{Binding AverageValue, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock
+                                    Grid.Row="8"
+                                    Grid.Column="2"
+                                    Style="{StaticResource OmmUnitLabel}"
+                                    Text="um" />
+                            </Grid>
+
+                            <UniformGrid
+                                Grid.Row="1"
+                                Margin="0,4,0,0"
+                                Columns="2">
+                                <Button Command="{Binding ExecuteAllMeasuresCommand}" Style="{StaticResource OmmTouchButton}">
+                                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                        <iconpacks:PackIconMaterial
+                                            Width="18"
+                                            Height="18"
+                                            Margin="0,0,6,0"
+                                            Kind="Pencil" />
+                                        <TextBlock FontSize="14" Text="Measure" />
+                                    </StackPanel>
+                                </Button>
+                                <Button
+                                    Command="{Binding ZeroAllChannelsCommand}"
+                                    IsEnabled="{Binding ProbeService.IsInitialized}"
+                                    Style="{StaticResource OmmTouchButton}">
+                                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                        <iconpacks:PackIconMaterial
+                                            Width="18"
+                                            Height="18"
+                                            Margin="0,0,6,0"
+                                            Kind="Pencil" />
+                                        <TextBlock FontSize="14" Text="Set Zero" />
+                                    </StackPanel>
+                                </Button>
+                            </UniformGrid>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="1" Style="{StaticResource OmmSectionBorder}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <TextBlock
+                            Grid.Row="0"
+                            Style="{StaticResource OmmSectionTitle}"
+                            Text="System Parameter" />
+                        <Grid
+                            Grid.Row="1"
+                            Margin="2,2,2,8"
+                            VerticalAlignment="Top"
+                            Grid.IsSharedSizeScope="True">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="SLbl" />
+                                <ColumnDefinition Width="*" MinWidth="80" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock
+                                Grid.Row="0"
+                                Style="{StaticResource OmmFieldLabel}"
+                                Text="Wheel-Z Safety Offset" />
+                            <TextBox
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                Style="{StaticResource OmmTouchTextBox}"
+                                Text="{Binding WheelZSafetyOffset, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock
+                                Grid.Row="0"
+                                Grid.Column="2"
+                                Style="{StaticResource OmmUnitLabel}"
+                                Text="um" />
+
+                            <TextBlock
+                                Grid.Row="1"
+                                Style="{StaticResource OmmFieldLabel}"
+                                Text="Wheel-Z Move Speed" />
+                            <TextBox
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                Style="{StaticResource OmmTouchTextBox}"
+                                Text="{Binding WheelZMoveSpeed, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock
+                                Grid.Row="1"
+                                Grid.Column="2"
+                                Style="{StaticResource OmmUnitLabel}"
+                                Text="um/s" />
+
+                            <CheckBox
+                                Grid.Row="2"
+                                Grid.ColumnSpan="3"
+                                MinHeight="30"
+                                Margin="4,4,0,6"
+                                Content="Stop wheel spindle in measuring"
+                                IsChecked="{Binding StopWheelSpindleInMeasuring}"
+                                Style="{StaticResource OmmTouchCheckBox}" />
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+            <!--  ========== 右列 ==========  -->
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Border
+                    Grid.Row="0"
+                    VerticalAlignment="Top"
+                    Style="{StaticResource OmmSectionBorder}">
+                    <StackPanel Grid.Row="0" Orientation="Vertical">
+                        <TextBlock
+                            MinWidth="520"
+                            Padding="5"
+                            HorizontalAlignment="Center"
+                            Background="#4682B4"
+                            FontWeight="Bold"
+                            Foreground="White"
+                            Text="Jog Move"
+                            TextAlignment="Center" />
+
+                        <Grid Margin="10,5,0,0" Cursor="">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <!--  表头  -->
+                            <StackPanel Grid.Column="0" Orientation="Vertical">
+                                <TextBlock
+                                    Margin="0,0,0,-5"
+                                    Style="{StaticResource OperationHeaderStyle}"
+                                    Text="Wheel" />
+                                <controls:PaintedArrowLedButton LedEnabled="False" Style="{StaticResource PaintedArrowLedButtonStyle}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                            <i:InvokeCommandAction Command="{Binding WheelUpPressCommand}" />
+                                        </i:EventTrigger>
+                                        <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                            <i:InvokeCommandAction Command="{Binding WheelUpReleaseCommand}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </controls:PaintedArrowLedButton>
+                                <TextBlock
+                                    Width="70"
+                                    Height="25"
+                                    Background="#6CA6CD"
+                                    FontSize="18"
+                                    Text="{Binding ControlCard.ServoDatas[0].DisplayPosition, Mode=OneWay, FallbackValue='0', StringFormat={}{0:F0}}"
+                                    TextAlignment="Center" />
+                                <controls:PaintedArrowLedButton
+                                    ArrowDirection="Down"
+                                    LedEnabled="False"
+                                    Style="{StaticResource PaintedArrowLedButtonStyle}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                            <i:InvokeCommandAction Command="{Binding WheelDownPressCommand}" />
+                                        </i:EventTrigger>
+                                        <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                            <i:InvokeCommandAction Command="{Binding WheelDownReleaseCommand}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </controls:PaintedArrowLedButton>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Orientation="Vertical">
+                                <TextBlock
+                                    Margin="0,0,0,-5"
+                                    Style="{StaticResource OperationHeaderStyle}"
+                                    Text="Dress" />
+                                <controls:PaintedArrowLedButton LedEnabled="False" Style="{StaticResource PaintedArrowLedButtonStyle}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                            <i:InvokeCommandAction Command="{Binding DressUpPressCommand}" />
+                                        </i:EventTrigger>
+                                        <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                            <i:InvokeCommandAction Command="{Binding DressUpReleaseCommand}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </controls:PaintedArrowLedButton>
+                                <TextBlock
+                                    Width="70"
+                                    Height="25"
+                                    Background="#6CA6CD"
+                                    FontSize="18"
+                                    Text="{Binding ControlCard.ServoDatas[3].DisplayPosition, Mode=OneWay, FallbackValue='0', StringFormat={}{0:F0}}"
+                                    TextAlignment="Center" />
+                                <controls:PaintedArrowLedButton
+                                    ArrowDirection="Down"
+                                    LedEnabled="False"
+                                    Style="{StaticResource PaintedArrowLedButtonStyle}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                            <i:InvokeCommandAction Command="{Binding DressDownPressCommand}" />
+                                        </i:EventTrigger>
+                                        <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                            <i:InvokeCommandAction Command="{Binding DressDownReleaseCommand}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </controls:PaintedArrowLedButton>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Orientation="Vertical">
+                                <TextBlock
+                                    Margin="0,0,0,-5"
+                                    Style="{StaticResource OperationHeaderStyle}"
+                                    Text="OMM Z" />
+                                <controls:PaintedArrowLedButton LedEnabled="False" Style="{StaticResource PaintedArrowLedButtonStyle}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                            <i:InvokeCommandAction Command="{Binding OMMUpPressCommand}" />
+                                        </i:EventTrigger>
+                                        <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                            <i:InvokeCommandAction Command="{Binding OMMUpReleaseCommand}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </controls:PaintedArrowLedButton>
+                                <TextBlock
+                                    Width="70"
+                                    Height="25"
+                                    Background="#6CA6CD"
+                                    FontSize="18"
+                                    Text="{Binding ControlCard.ServoDatas[5].DisplayPosition, Mode=OneWay, FallbackValue='0', StringFormat={}{0:F0}}"
+                                    TextAlignment="Center" />
+                                <controls:PaintedArrowLedButton
+                                    ArrowDirection="Down"
+                                    LedEnabled="False"
+                                    Style="{StaticResource PaintedArrowLedButtonStyle}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
+                                            <i:InvokeCommandAction Command="{Binding OMMDownPressCommand}" />
+                                        </i:EventTrigger>
+                                        <i:EventTrigger EventName="PreviewMouseLeftButtonUp">
+                                            <i:InvokeCommandAction Command="{Binding OMMDownReleaseCommand}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </controls:PaintedArrowLedButton>
+                            </StackPanel>
+
+                            <StackPanel
+                                Grid.Row="0"
+                                Grid.Column="3"
+                                Margin="20,0,0,0"
+                                Orientation="Vertical">
+                                <RadioButton
+                                    Margin="0,30,0,5"
+                                    Content="Low"
+                                    GroupName="SpeedLevel"
+                                    IsChecked="True"
+                                    Style="{StaticResource JogSpeedRadioButtonStyle}" />
+
+                                <RadioButton
+                                    Margin="0,10,0,5"
+                                    Content="Middle"
+                                    GroupName="SpeedLevel"
+                                    Style="{StaticResource JogSpeedRadioButtonStyle}" />
+
+                                <RadioButton
+                                    Margin="0,10,0,5"
+                                    Content="High"
+                                    GroupName="SpeedLevel"
+                                    Style="{StaticResource JogSpeedRadioButtonStyle}" />
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border
+                    Grid.Row="1"
+                    VerticalAlignment="Top"
+                    Style="{StaticResource OmmSectionBorder}">
+                    <StackPanel Grid.Row="1" Orientation="Vertical">
+                        <TextBlock
+                            MinWidth="520"
+                            Padding="5"
+                            HorizontalAlignment="Center"
+                            Background="#4682B4"
+                            FontWeight="Bold"
+                            Foreground="White"
+                            Text="Work Condition"
+                            TextAlignment="Center" />
+
+                        <StackPanel Orientation="Horizontal">
+
+                            <RadioButton
+                                Width="100"
+                                Margin="10,0,0,0"
+                                HorizontalAlignment="Left"
+                                Command="{Binding TableHomeTurnCommand}"
+                                Style="{StaticResource RadioButton.Manual.Style}">
+                                <RadioButton.Tag>
+                                    <iconpacks:PackIconBoxIcons
+                                        Width="24"
+                                        Height="24"
+                                        Margin="25,0,0,0"
+                                        Kind="RegularHomeAlt" />
+                                </RadioButton.Tag>
+                                <TextBlock
+                                    Width="100"
+                                    Margin="-20,0,0,0"
+                                    FontSize="13"
+                                    FontWeight="Bold"
+                                    Text="Home"
+                                    TextAlignment="Center" />
+                            </RadioButton>
+
+                            <StackPanel Margin="20,10,0,10" Orientation="Vertical">
+                                <StackPanel Orientation="Horizontal">
+                                    <Border
+                                        Margin="0,0,10,5"
+                                        Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+                                        Style="{StaticResource StatusLightStyle}" />
+                                    <TextBlock
+                                        Width="70"
+                                        Height="30"
+                                        FontSize="13"
+                                        FontWeight="Bold"
+                                        Foreground="Black"
+                                        Text="Homed" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border
+                                        Margin="0,10,10,5"
+                                        Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+                                        Style="{StaticResource StatusLightStyle}" />
+
+                                    <TextBlock
+                                        Width="70"
+                                        Height="30"
+                                        Margin="0,0,0,-10"
+                                        FontSize="13"
+                                        FontWeight="Bold"
+                                        Foreground="Black"
+                                        Text="Fault" />
+                                </StackPanel>
+
+                            </StackPanel>
+                            <RadioButton
+                                Width="90"
+                                Margin="10,0,0,0"
+                                HorizontalAlignment="Left"
+                                Command="{Binding TablePrevTurnCommand}"
+                                Style="{StaticResource RadioButton.Manual.Style}">
+                                <RadioButton.Tag>
+                                    <iconpacks:PackIconFeatherIcons
+                                        Width="16"
+                                        Height="16"
+                                        Margin="30,0,0,0"
+                                        Kind="CornerDownLeft" />
+                                </RadioButton.Tag>
+                                <TextBlock
+                                    Width="100"
+                                    Margin="-15,0,0,0"
+                                    FontSize="12"
+                                    FontWeight="Bold"
+                                    Text="Prev Turn"
+                                    TextAlignment="Center" />
+                            </RadioButton>
+
+                            <RadioButton
+                                Width="90"
+                                Margin="20,0,0,0"
+                                HorizontalAlignment="Left"
+                                Command="{Binding TableNextTurnCommand}"
+                                Style="{StaticResource RadioButton.Manual.Style}">
+                                <RadioButton.Tag>
+                                    <iconpacks:PackIconFeatherIcons
+                                        Width="16"
+                                        Height="16"
+                                        Margin="30,0,0,0"
+                                        Kind="CornerDownRight" />
+                                </RadioButton.Tag>
+                                <TextBlock
+                                    Width="100"
+                                    Margin="-15,0,0,0"
+                                    FontSize="12"
+                                    FontWeight="Bold"
+                                    Text="Next Turn"
+                                    TextAlignment="Center" />
+                            </RadioButton>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="2" Style="{StaticResource OmmSectionBorder}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <TextBlock
+                            Grid.Row="0"
+                            Style="{StaticResource OmmSectionTitle}"
+                            Text="Origin Config" />
+                        <DockPanel
+                            Grid.Row="1"
+                            Margin="2,1,2,2"
+                            LastChildFill="True">
+                            <Grid Margin="0,2,0,2" DockPanel.Dock="Bottom">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <RadioButton
+                                    Grid.Column="0"
+                                    Command="{Binding SelectOriginTabCommand}"
+                                    Content="Origin"
+                                    GroupName="OmmOriginConfigTab">
+                                    <RadioButton.Style>
+                                        <Style BasedOn="{StaticResource OmmSectionTabButton}" TargetType="RadioButton">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsDoorView}" Value="False">
+                                                    <Setter Property="IsChecked" Value="True" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </RadioButton.Style>
+                                </RadioButton>
+                                <RadioButton
+                                    Grid.Column="1"
+                                    Command="{Binding SelectDoorTabCommand}"
+                                    Content="Door"
+                                    GroupName="OmmOriginConfigTab"
+                                    IsChecked="{Binding IsDoorView}"
+                                    Style="{StaticResource OmmSectionTabButton}" />
+                                <Button Grid.Column="3" Style="{StaticResource OmmTouchButton}">
+                                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                        <iconpacks:PackIconMaterial
+                                            Width="16"
+                                            Height="16"
+                                            Margin="0,0,4,0"
+                                            Kind="Refresh" />
+                                        <TextBlock Text="Reload" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Grid.Column="4" Style="{StaticResource OmmTouchButton}">
+                                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                        <iconpacks:PackIconMaterial
+                                            Width="16"
+                                            Height="16"
+                                            Margin="0,0,4,0"
+                                            Kind="ContentSave" />
+                                        <TextBlock Text="Save" />
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+
+                            <Grid
+                                Margin="0,6,0,4"
+                                DockPanel.Dock="Bottom"
+                                Visibility="{Binding IsDoorView, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Button
+                                    Grid.Column="0"
+                                    HorizontalAlignment="Left"
+                                    Content="Detail"
+                                    Style="{StaticResource OmmTouchButton}" />
+                                <Button
+                                    Grid.Column="2"
+                                    Content="Add"
+                                    Style="{StaticResource OmmTouchButton}" />
+                                <Button
+                                    Grid.Column="3"
+                                    Content="Delete"
+                                    Style="{StaticResource OmmTouchButton}" />
+                            </Grid>
+
+                            <DataGrid
+                                ItemsSource="{Binding OriginEntries}"
+                                Style="{StaticResource OmmDataGrid}"
+                                Visibility="{Binding IsDoorView, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn
+                                        Width="40"
+                                        Binding="{Binding No}"
+                                        Header="No" />
+                                    <DataGridTextColumn
+                                        Width="*"
+                                        Binding="{Binding Angle, StringFormat=F1}"
+                                        Header="Angle" />
+                                    <DataGridTemplateColumn Width="64" Header="Move">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Button
+                                                    HorizontalAlignment="Center"
+                                                    Content="Move"
+                                                    Style="{StaticResource OmmSmallButton}" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTextColumn
+                                        Width="*"
+                                        Binding="{Binding Probe1, StringFormat=F3}"
+                                        Header="#1" />
+                                    <DataGridTextColumn
+                                        Width="*"
+                                        Binding="{Binding Probe2, StringFormat=F3}"
+                                        Header="#2" />
+                                    <DataGridTextColumn
+                                        Width="*"
+                                        Binding="{Binding Probe3, StringFormat=F3}"
+                                        Header="#3" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+
+                            <Grid Visibility="{Binding IsDoorView, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="4,2,2,2">
+                                    <TextBlock
+                                        Margin="0,0,0,2"
+                                        FontWeight="Bold"
+                                        Text="OMM Axis Safety Position" />
+                                    <TextBox Style="{StaticResource OmmParamTextBox}" Text="{Binding DoorSafetyPosition, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock
+                                        Margin="2,1,0,2"
+                                        Style="{StaticResource OmmUnitLabel}"
+                                        Text="um" />
+                                    <StackPanel Margin="0,2,0,0" Orientation="Horizontal">
+                                        <Button Content="Set" Style="{StaticResource OmmSmallButton}" />
+                                        <Button Content="Move" Style="{StaticResource OmmSmallButton}" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="4,2,2,2">
+                                    <StackPanel Margin="0,0,0,4" Orientation="Horizontal">
+                                        <TextBlock
+                                            Margin="0,0,8,0"
+                                            VerticalAlignment="Center"
+                                            Text="Door Open" />
+                                        <Ellipse
+                                            Width="18"
+                                            Height="18"
+                                            Fill="#AAAAAA"
+                                            Stroke="#666666"
+                                            StrokeThickness="1" />
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,0,6" Orientation="Horizontal">
+                                        <TextBlock
+                                            Margin="0,0,8,0"
+                                            VerticalAlignment="Center"
+                                            Text="Door Close" />
+                                        <Ellipse
+                                            Width="18"
+                                            Height="18"
+                                            Fill="#44AA44"
+                                            Stroke="#666666"
+                                            StrokeThickness="1" />
+                                    </StackPanel>
+                                    <Button
+                                        Margin="0,0,0,2"
+                                        Content="Open"
+                                        Style="{StaticResource OmmSmallButton}" />
+                                    <Button Content="Close" Style="{StaticResource OmmSmallButton}" />
+                                </StackPanel>
+                            </Grid>
+                        </DockPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

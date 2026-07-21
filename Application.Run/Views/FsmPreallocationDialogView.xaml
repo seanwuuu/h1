@@ -1,0 +1,125 @@
+<UserControl
+    x:Class="Application.Run.Views.FsmPreallocationDialogView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:prism="http://prismlibrary.com/"
+    Width="640"
+    Height="720"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="#F0F0F0">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock
+            Grid.Row="0"
+            Margin="0,0,0,8"
+            FontSize="16"
+            FontWeight="Bold"
+            Text="FSM 预分配数据（内存）" />
+
+        <TextBlock
+            Grid.Row="1"
+            Margin="0,0,0,12"
+            FontFamily="Consolas"
+            FontSize="12"
+            Text="{Binding CurrentFsmText, StringFormat=当前 FSM：{0}}"
+            TextWrapping="Wrap" />
+
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Margin="0,0,0,8" Text="{Binding StatusText}" TextWrapping="Wrap" />
+
+                <GroupBox Header="测厚 / 去除量" Margin="0,0,0,8" Padding="8">
+                    <StackPanel>
+                        <TextBlock Margin="0,2" Text="{Binding T0Text}" />
+                        <TextBlock Margin="0,2" Text="{Binding TargetThickText}" />
+                        <TextBlock Margin="0,2" Text="{Binding TableThickText}" />
+                        <TextBlock Margin="0,2" Text="{Binding TouchZText}" />
+                        <TextBlock Margin="0,2" Text="{Binding A1Text}" />
+                        <TextBlock Margin="0,2" Text="{Binding A2Text}" />
+                        <TextBlock Margin="0,2" Text="{Binding A3Text}" />
+                        <TextBlock Margin="0,2" Text="{Binding SampleCountText}" />
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="Wear 闭环（测高2/3 后）" Margin="0,0,0,8" Padding="8">
+                    <StackPanel>
+                        <TextBlock Margin="0,2" Text="{Binding T2Text}" />
+                        <TextBlock Margin="0,2" Text="{Binding T3Text}" />
+                        <TextBlock Margin="0,2" Text="{Binding Wear2Text}" />
+                        <TextBlock Margin="0,2" Text="{Binding Wear3Text}" />
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="各阶段 Wheel 目标位与速度（含移动预估用时）" Padding="8">
+                    <ItemsControl ItemsSource="{Binding StageRows}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="20" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="72" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock
+                                        Grid.Column="0"
+                                        VerticalAlignment="Center"
+                                        FontSize="12"
+                                        FontWeight="Bold"
+                                        Foreground="Red"
+                                        Text="▶">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsCurrent}" Value="True">
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                    <TextBlock
+                                        Grid.Column="1"
+                                        FontFamily="Consolas"
+                                        FontSize="12"
+                                        Text="{Binding DetailLine}"
+                                        TextWrapping="Wrap" />
+                                    <TextBlock
+                                        Grid.Column="2"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        FontFamily="Consolas"
+                                        FontSize="12"
+                                        Text="{Binding EstimateText}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </GroupBox>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel
+            Grid.Row="3"
+            Margin="0,12,0,0"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal">
+            <Button
+                Width="80"
+                Margin="0,0,8,0"
+                Command="{Binding RefreshCommand}"
+                Content="刷新" />
+            <Button
+                Width="80"
+                Command="{Binding CloseCommand}"
+                Content="关闭"
+                IsDefault="True" />
+        </StackPanel>
+    </Grid>
+</UserControl>

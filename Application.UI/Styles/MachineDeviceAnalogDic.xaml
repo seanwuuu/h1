@@ -1,0 +1,53 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--  白底黑框单元格样式  -->
+    <Style x:Key="MachineDeviceAnalogTableCellStyle" TargetType="Border">
+        <Setter Property="Background" Value="White" />
+        <Setter Property="BorderBrush" Value="Black" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Margin" Value="10,2,10,2" />
+        <Setter Property="CornerRadius" Value="0" />
+    </Style>
+
+
+    <!--  单元格内文字样式  -->
+    <Style x:Key="MachineDeviceAnalogTableCellTextStyle" TargetType="TextBox">
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="Black" />
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+
+
+    <Style x:Key="MachineDeviceAnalogVacuumBorder" TargetType="Border">
+        <Setter Property="Background" Value="#333333" />
+        <Setter Property="BorderBrush" Value="#CCCCCC" />
+        <Setter Property="Margin" Value="0,2,0,2" />
+        <Setter Property="BorderThickness" Value="0,0,1,1" />
+    </Style>
+
+    <!--  基础居中白色文本样式  -->
+    <Style x:Key="MachineDeviceAnalogVacuumText" TargetType="TextBlock">
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+
+    <!--  基础ComboBox样式  -->
+    <Style x:Key="MachineDeviceAnalogComboBox" TargetType="ComboBox">
+        <Setter Property="Width" Value="100" />
+        <Setter Property="Height" Value="25" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="BorderBrush" Value="White" />
+        <Setter Property="BorderThickness" Value="1" />
+        <!--<Setter Property="Padding" Value="3,0"/>-->
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Background" Value="White" />
+    </Style>
+
+
+
+
+
+</ResourceDictionary>

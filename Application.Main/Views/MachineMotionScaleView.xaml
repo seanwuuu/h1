@@ -1,0 +1,202 @@
+﻿<UserControl
+    x:Class="Application.Main.Views.MachineMotionScaleView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:Application.Share.Controls;assembly=Application.Share"
+    xmlns:coremodel="clr-namespace:Core.Models;assembly=Core"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:Application.Main.Views"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:prism="http://prismlibrary.com/"
+    xmlns:vm="clr-namespace:Application.Main.ViewModels"
+    d:DesignHeight="900"
+    d:DesignWidth="1800"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="#F2F2F2"
+    FontSize="16"
+    mc:Ignorable="d">
+
+    <Grid Margin="0" Background="#F2F2F2">
+        <Viewbox
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            Stretch="Uniform"
+            StretchDirection="Both">
+            <Grid
+                Width="1044"
+                Height="780"
+                Margin="8,10,8,8"
+                VerticalAlignment="Top"
+                Background="#F2F2F2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="499" />
+                    <RowDefinition Height="76" />
+                </Grid.RowDefinitions>
+
+                <Grid
+                    x:Name="MotorParam"
+                    Grid.Row="0"
+                    VerticalAlignment="Top">
+                    <!--  行定义：表头 + Software Unit + 5行数据  -->
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" MinHeight="130" />
+                        <RowDefinition Height="Auto" MinHeight="130" />
+                        <RowDefinition Height="Auto" MinHeight="130" />
+                        <RowDefinition Height="Auto" MinHeight="130" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="179*" />
+                        <ColumnDefinition Width="211*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.Resources>
+                        <Style TargetType="TextBox">
+                            <Setter Property="FontSize" Value="14" />
+                            <Setter Property="Foreground" Value="White" />
+                            <Setter Property="Background" Value="#4A4A4A" />
+                            <Setter Property="TextAlignment" Value="Center" />
+                            <Setter Property="BorderBrush" Value="#FF4A4A4A" />
+                            <Setter Property="Margin" Value="2" />
+                            <Setter Property="VerticalContentAlignment" Value="Center" />
+                            <Setter Property="HorizontalAlignment" Value="Stretch" />
+                            <Setter Property="VerticalAlignment" Value="Stretch" />
+                        </Style>
+                    </Grid.Resources>
+                    <!--  1. 顶部标题行  -->
+
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Margin="1"
+                        Background="#444444">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontSize="18"
+                            FontWeight="Medium"
+                            Foreground="White"
+                            Text="Bom" />
+                    </Border>
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="1"
+                        Background="#444444">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontSize="18"
+                            FontWeight="Medium"
+                            Foreground="White"
+                            Text="Wheel Z" />
+                    </Border>
+
+
+
+                    <!--  2. X1  -->
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Background="#4A4A4A"
+                        BorderThickness="0,0,1,1">
+                        <TextBlock
+                            Margin="10,0,0,0"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontSize="18"
+                            Foreground="White"
+                            Text="X1"
+                            TextAlignment="Center" />
+                    </Border>
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Background="#4A4A4A"
+                        BorderThickness="0,0,1,1">
+                        <TextBox
+                            x:Name="T_WheelX1"
+                            FontSize="18"
+                            Text="3" />
+                    </Border>
+
+
+                    <!--  4. X10  -->
+                    <Border
+                        Grid.Row="2"
+                        Grid.Column="0"
+                        Background="#4A4A4A"
+                        BorderThickness="0,0,1,1">
+                        <TextBlock
+                            Margin="10,0,0,0"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontSize="18"
+                            Foreground="White"
+                            Text="X10" />
+                    </Border>
+                    <Border
+                        Grid.Row="2"
+                        Grid.Column="1"
+                        Background="#4A4A4A"
+                        BorderThickness="0,0,1,1">
+                        <TextBox
+                            x:Name="T_WheelX10"
+                            FontSize="18"
+                            Text="25" />
+                    </Border>
+
+                    <!--  5. X100  -->
+
+                    <Border
+                        Grid.Row="3"
+                        Grid.Column="0"
+                        Margin="0"
+                        Background="#4A4A4A"
+                        BorderThickness="0,0,1,1">
+                        <TextBlock
+                            Margin="10,0,0,0"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontSize="18"
+                            Foreground="White"
+                            Text="X100" />
+                    </Border>
+                    <Border
+                        Grid.Row="3"
+                        Grid.Column="1"
+                        Margin="0"
+                        Background="#4A4A4A"
+                        BorderThickness="0,0,1,1">
+                        <TextBox
+                            x:Name="T_WheelX100"
+                            FontSize="18"
+                            Text="32" />
+                    </Border>
+
+
+
+                </Grid>
+
+                <!--  右下角 SAVE 按钮  -->
+                <Button
+                    x:Name="SettingButton"
+                    Grid.Row="1"
+                    Width="80"
+                    Height="34"
+                    Margin="0,-20,2,0"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    BorderBrush="#555555"
+                    Content="SAVE"
+                    FontSize="14"
+                    Foreground="Black" />
+            </Grid>
+        </Viewbox>
+    </Grid>
+
+
+</UserControl>
+

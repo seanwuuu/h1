@@ -1,0 +1,358 @@
+{
+  "ServerUrl": "opc.tcp://192.168.0.10:4840",
+  "Username": "",
+  "Password": "",
+  "SamplingInterval": 500,
+  "Variables": [
+    {
+      "Name": "TestReal1",
+      "NodeId": "ns=4;s=TestReal1",
+      "DataType": "Float",
+      "Description": "浮点数测试变量 - 32位浮点数",
+      "Enabled": true
+    },
+    {
+      "Name": "TestUint",
+      "NodeId": "ns=4;s=TestUint",
+      "DataType": "UShort",
+      "Description": "无符号整数测试变量 - 16位无符号整数 (WORD)",
+      "Enabled": true
+    },
+    {
+      "Name": "TestArrReal0",
+      "NodeId": "ns=4;s=TestArrReal[0]",
+      "DataType": "Float",
+      "Description": "数组元素 [0] - 32位浮点数",
+      "Enabled": true
+    },
+    {
+      "Name": "TestArrReal1",
+      "NodeId": "ns=4;s=TestArrReal[1]",
+      "DataType": "Float",
+      "Description": "数组元素 [1] - 32位浮点数",
+      "Enabled": true
+    },
+    {
+      "Name": "TestArrReal2",
+      "NodeId": "ns=4;s=TestArrReal[2]",
+      "DataType": "Float",
+      "Description": "数组元素 [2] - 32位浮点数",
+      "Enabled": true
+    },
+    {
+      "Name": "TestInt",
+      "NodeId": "ns=4;s=TestInt",
+      "DataType": "Short",
+      "Description": "有符号整数测试变量 - 32位有符号整数",
+      "Enabled": true
+    },
+    {
+      "Name": "TestString50",
+      "NodeId": "ns=4;s=TestString50",
+      "DataType": "String",
+      "Description": "String变量 50",
+      "Enabled": true
+    },
+    {
+      "Name": "TestBool",
+      "NodeId": "ns=4;s=TestBool",
+      "DataType": "Bool",
+      "Description": "Bool变量",
+      "Enabled": true
+    },
+    {
+      "Name": "TestDint",
+      "NodeId": "ns=4;s=TestDint",
+      "DataType": "Int",
+      "Description": "Int变量",
+      "Enabled": true
+    },
+    {
+      "Name": "TestArrBool0",
+      "NodeId": "ns=4;s=TestArrBool[0]",
+      "DataType": "Bool",
+      "Description": "Bool数组变量0元素",
+      "Enabled": true
+    },
+    {
+      "Name": "TestArrBool1",
+      "NodeId": "ns=4;s=TestArrBool[1]",
+      "DataType": "Bool",
+      "Description": "Bool数组变量1元素",
+      "Enabled": true
+    },
+    {
+      "Name": "TestArrBool2",
+      "NodeId": "ns=4;s=TestArrBool[2]",
+      "DataType": "Bool",
+      "Description": "Bool数组变量2元素",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcIn_RequestVacuum1On",
+      "NodeId": "ns=4;s=PlcIn_RequestVacuum1On",
+      "DataType": "Bool",
+      "Description": "占位 IN0：请求真空1开（真 NodeId 到位后改 Enabled）",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcIn_RequestVacuum2On",
+      "NodeId": "ns=4;s=PlcIn_RequestVacuum2On",
+      "DataType": "Bool",
+      "Description": "占位 IN1：请求真空2开",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcIn_RequestVacuum3On",
+      "NodeId": "ns=4;s=PlcIn_RequestVacuum3On",
+      "DataType": "Bool",
+      "Description": "占位 IN2：请求真空3开",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcIn_RequestVacuum1Off",
+      "NodeId": "ns=4;s=PlcIn_RequestVacuum1Off",
+      "DataType": "Bool",
+      "Description": "占位 IN3：请求真空1关",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcIn_RequestVacuum2Off",
+      "NodeId": "ns=4;s=PlcIn_RequestVacuum2Off",
+      "DataType": "Bool",
+      "Description": "占位 IN4：请求真空2关",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcIn_RequestVacuum3Off",
+      "NodeId": "ns=4;s=PlcIn_RequestVacuum3Off",
+      "DataType": "Bool",
+      "Description": "占位 IN5：请求真空3关",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcIn_LoadingComplete",
+      "NodeId": "ns=4;s=PlcIn_LoadingComplete",
+      "DataType": "Bool",
+      "Description": "占位 IN6：上料完成",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcIn_UnloadingComplete",
+      "NodeId": "ns=4;s=PlcIn_UnloadingComplete",
+      "DataType": "Bool",
+      "Description": "占位 IN7：下料完成",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcIn_Safety",
+      "NodeId": "ns=4;s=PlcIn_Safety",
+      "DataType": "Bool",
+      "Description": "占位 IN8：Safety",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcIn_Error",
+      "NodeId": "ns=4;s=PlcIn_Error",
+      "DataType": "Bool",
+      "Description": "占位 IN9：Error",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcIn_EmgStop",
+      "NodeId": "ns=4;s=PlcIn_EmgStop",
+      "DataType": "Bool",
+      "Description": "占位 IN10：EMG Stop",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcIn_ErrorCancel",
+      "NodeId": "ns=4;s=PlcIn_ErrorCancel",
+      "DataType": "Bool",
+      "Description": "占位 IN11：Error Cancel",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcIn_Workpiece1",
+      "NodeId": "ns=4;s=PlcIn_Workpiece1",
+      "DataType": "Bool",
+      "Description": "占位 IN12：Work piece1",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcIn_Workpiece2",
+      "NodeId": "ns=4;s=PlcIn_Workpiece2",
+      "DataType": "Bool",
+      "Description": "占位 IN13：Work piece2",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcIn_Workpiece3",
+      "NodeId": "ns=4;s=PlcIn_Workpiece3",
+      "DataType": "Bool",
+      "Description": "占位 IN14：Work piece3",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcIn_LotEnd",
+      "NodeId": "ns=4;s=PlcIn_LotEnd",
+      "DataType": "Bool",
+      "Description": "占位 IN15：Lot end",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcIn_LoadingReady",
+      "NodeId": "ns=4;s=PlcIn_LoadingReady",
+      "DataType": "Bool",
+      "Description": "占位 IN16：上料就绪（转台上料角）",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcIn_UnloadingReady",
+      "NodeId": "ns=4;s=PlcIn_UnloadingReady",
+      "DataType": "Bool",
+      "Description": "占位 IN17：下料就绪（转台下料角）",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcIn_SpinTableRequest",
+      "NodeId": "ns=4;s=PlcIn_SpinTableRequest",
+      "DataType": "Bool",
+      "Description": "占位 IN18：请求转台旋转",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcIn_RequestBottomAir",
+      "NodeId": "ns=4;s=PlcIn_RequestBottomAir",
+      "DataType": "Bool",
+      "Description": "占位 IN19：请求底部空气（暂不实现）",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcOut_Vacuum1OnFinished",
+      "NodeId": "ns=4;s=PlcOut_Vacuum1OnFinished",
+      "DataType": "Bool",
+      "Description": "占位 OUT0：真空1开完成",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcOut_Vacuum2OnFinished",
+      "NodeId": "ns=4;s=PlcOut_Vacuum2OnFinished",
+      "DataType": "Bool",
+      "Description": "占位 OUT1：真空2开完成",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcOut_Vacuum3OnFinished",
+      "NodeId": "ns=4;s=PlcOut_Vacuum3OnFinished",
+      "DataType": "Bool",
+      "Description": "占位 OUT2：真空3开完成",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcOut_Vacuum1OffFinished",
+      "NodeId": "ns=4;s=PlcOut_Vacuum1OffFinished",
+      "DataType": "Bool",
+      "Description": "占位 OUT3：真空1关完成",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcOut_Vacuum2OffFinished",
+      "NodeId": "ns=4;s=PlcOut_Vacuum2OffFinished",
+      "DataType": "Bool",
+      "Description": "占位 OUT4：真空2关完成",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcOut_Vacuum3OffFinished",
+      "NodeId": "ns=4;s=PlcOut_Vacuum3OffFinished",
+      "DataType": "Bool",
+      "Description": "占位 OUT5：真空3关完成",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcOut_LoadingRequest",
+      "NodeId": "ns=4;s=PlcOut_LoadingRequest",
+      "DataType": "Bool",
+      "Description": "占位 OUT6：上料请求",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcOut_UnloadingRequest",
+      "NodeId": "ns=4;s=PlcOut_UnloadingRequest",
+      "DataType": "Bool",
+      "Description": "占位 OUT7：下料请求",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcOut_InnerDoorOpen",
+      "NodeId": "ns=4;s=PlcOut_InnerDoorOpen",
+      "DataType": "Bool",
+      "Description": "占位 OUT8：Inner Door Open",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcOut_Error",
+      "NodeId": "ns=4;s=PlcOut_Error",
+      "DataType": "Bool",
+      "Description": "占位 OUT9：Error",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcOut_EmgStop",
+      "NodeId": "ns=4;s=PlcOut_EmgStop",
+      "DataType": "Bool",
+      "Description": "占位 OUT10：EMG Stop",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcOut_ErrorCancel",
+      "NodeId": "ns=4;s=PlcOut_ErrorCancel",
+      "DataType": "Bool",
+      "Description": "占位 OUT11：Error Cancel",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcOut_Workpiece1",
+      "NodeId": "ns=4;s=PlcOut_Workpiece1",
+      "DataType": "Bool",
+      "Description": "占位 OUT12：Work piece1",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcOut_Workpiece2",
+      "NodeId": "ns=4;s=PlcOut_Workpiece2",
+      "DataType": "Bool",
+      "Description": "占位 OUT13：Work piece2",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcOut_Workpiece3",
+      "NodeId": "ns=4;s=PlcOut_Workpiece3",
+      "DataType": "Bool",
+      "Description": "占位 OUT14：Work piece3",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcOut_CycleStop",
+      "NodeId": "ns=4;s=PlcOut_CycleStop",
+      "DataType": "Bool",
+      "Description": "占位 OUT15：Cycle Stop",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcOut_SpinTable",
+      "NodeId": "ns=4;s=PlcOut_SpinTable",
+      "DataType": "Bool",
+      "Description": "占位 OUT16：转台已旋转通知",
+      "Enabled": true
+    },
+    {
+      "Name": "PlcOut_TableReady",
+      "NodeId": "ns=4;s=PlcOut_TableReady",
+      "DataType": "Bool",
+      "Description": "占位 OUT17：转台到位就绪",
+      "Enabled": true
+    }
+  ]
+}

@@ -1,0 +1,1457 @@
+﻿<UserControl
+    x:Class="Application.Run.Views.OperationView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:Application.Share.Controls;assembly=Application.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:iconpacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:prism="http://prismlibrary.com/"
+    xmlns:vm="clr-namespace:Application.Run.ViewModels"
+    d:DataContext="{d:DesignInstance vm:OperationViewModel}"
+    d:DesignHeight="900"
+    d:DesignWidth="1280"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="#B8D8FF"
+    FontSize="16"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/Application.UI;component/Styles/Converters.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <GroupBox
+        Background="Transparent"
+        BorderBrush="#888888"
+        BorderThickness="2">
+        <GroupBox.Header>
+            <TextBlock Text="Operation" />
+        </GroupBox.Header>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.5* " />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="0" Margin="5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+
+                </Grid.RowDefinitions>
+                <Grid Grid.Row=" 0 ">
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel Orientation="Vertical">
+                            <Label
+                                Width="160"
+                                Height="50"
+                                Margin="0,0,5,10"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                HorizontalContentAlignment="Center"
+                                VerticalContentAlignment="Center"
+                                FontSize="18"
+                                FontWeight="Bold">
+                                <Label.Style>
+                                    <Style TargetType="Label">
+                                        <!--  默认背景（Idle）  -->
+                                        <Setter Property="Content" Value="IDLE" />
+                                        <Setter Property="Background" Value="Yellow" />
+                                        <Setter Property="Foreground" Value="Black" />
+                                        <Style.Triggers>
+                                            <!--  Running 时绿色  -->
+                                            <DataTrigger Binding="{Binding CarChain.State}" Value="Running">
+                                                <Setter Property="Content" Value="{Binding CurrentCompositeStepName, FallbackValue='IDLE'}" />
+                                                <Setter Property="Background" Value="Green" />
+                                                <Setter Property="Foreground" Value="white" />
+                                            </DataTrigger>
+                                            <!--  Error 时红色  -->
+                                            <DataTrigger Binding="{Binding CarChain.State}" Value="Error">
+                                                <Setter Property="Background" Value="Red" />
+                                            </DataTrigger>
+
+                                        </Style.Triggers>
+                                    </Style>
+                                </Label.Style>
+                            </Label>
+                            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+
+                                <!--  Text="Cycle Time"  -->
+                                <TextBlock
+                                    Margin="0,0,5,0"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding TimerText, StringFormat=Cycle Time:  {0}, FallbackValue='Cycle Time: 00:00:00'}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Vertical">
+                            <StackPanel Margin="0,0,5,15" Orientation="Horizontal">
+                            <StackPanel.Visibility>
+                                <Binding Converter="{StaticResource BooleanToVisibilityConverter}" Path="ShowLegacyFsmStartControls" />
+                            </StackPanel.Visibility>
+                            <RadioButton
+                                Margin="10,0,5,0"
+                                Command="{Binding ButtonCommand}"
+                                    Style="{StaticResource RadioButton.Operation.Style}">
+                                    <RadioButton.Tag>
+                                        <iconpacks:PackIconBoxIcons
+                                            Width="30"
+                                            Height="30"
+                                            Margin="10,0,0,0"
+                                            Kind="RegularCaretRightCircle" />
+                                    </RadioButton.Tag>
+                                    <TextBlock
+                                        Width="80"
+                                        Text="{Binding ButtonText}"
+                                        TextAlignment="Center" />
+                                </RadioButton>
+
+                                <RadioButton
+                                    Margin="10,0,5,0"
+                                    Command="{Binding PauseCommand}"
+                                    IsEnabled="{Binding CanPause}"
+                                    Style="{StaticResource RadioButton.Operation.Style}">
+                                    <RadioButton.Tag>
+                                        <iconpacks:PackIconBoxIcons
+                                            Width="30"
+                                            Height="30"
+                                            Margin="10,0,0,0"
+                                            Kind="RegularPause" />
+                                    </RadioButton.Tag>
+                                    <TextBlock
+                                        Width="80"
+                                        Text="{Binding PauseButtonText}"
+                                        TextAlignment="Center" />
+                                </RadioButton>
+
+                            </StackPanel>
+                            <StackPanel Margin="15,0,0,0" Orientation="Horizontal">
+
+                                <StackPanel Margin="0,0,10,0" Orientation="Vertical">
+                                    <TextBlock
+                                        Height="25"
+                                        Style="{StaticResource OperationProdStyle}"
+                                        Text="Prod1" />
+                                    <TextBlock
+                                        Width="100"
+                                        Height="25"
+                                        Style="{StaticResource OperationBlackStyle}"
+                                        Text="{Binding FirstValue, FallbackValue='--', StringFormat={}{0:F0}}" />
+                                </StackPanel>
+
+                                <StackPanel Margin="0,0,10,0" Orientation="Vertical">
+                                    <TextBlock
+                                        Height="25"
+                                        Style="{StaticResource OperationProdStyle}"
+                                        Text="Prod2" />
+                                    <TextBlock
+                                        Width="100"
+                                        Height="25"
+                                        Style="{StaticResource OperationBlackStyle}"
+                                        Text="{Binding SecondValue, FallbackValue='--', StringFormat={}{0:F0}}" />
+                                </StackPanel>
+
+                                <StackPanel Margin="0,0,10,0" Orientation="Vertical">
+                                    <TextBlock
+                                        Height="25"
+                                        Style="{StaticResource OperationProdStyle}"
+                                        Text="Prod3" />
+                                    <TextBlock
+                                        Width="100"
+                                        Height="25"
+                                        Style="{StaticResource OperationBlackStyle}"
+                                        Text="{Binding ThirdValue, FallbackValue='--', StringFormat={}{0:F0}}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,0" Orientation="Vertical">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                Foreground="Black"
+                                Text="Product Count" />
+                            <TextBox
+                                Width="100"
+                                Style="{StaticResource OperationBlcakTextBoxStyle}"
+                                Text="19" />
+                        </StackPanel>
+
+                        <StackPanel Margin="5,0,0,0" Orientation="Vertical">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                Foreground="Black"
+                                Text="Work Count" />
+                            <TextBox
+                                Width="100"
+                                Style="{StaticResource OperationBlcakTextBoxStyle}"
+                                Text="37" />
+                            <StackPanel Margin="0,10,20,10" Orientation="Horizontal">
+                                <Border
+                                    Margin="20,0,10,0"
+                                    Background="{Binding FirstProductExits, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+                                    Style="{StaticResource StatusLightStyle}">
+                                    <TextBlock Style="{StaticResource OperationBallTextStyle}" Text="1" />
+                                </Border>
+
+                                <Border
+                                    Margin="10,0,10,0"
+                                    Background="{Binding SecondProductExits, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+                                    Style="{StaticResource StatusLightStyle}">
+                                    <TextBlock Style="{StaticResource OperationBallTextStyle}" Text="2" />
+                                </Border>
+                            </StackPanel>
+                            <StackPanel>
+                                <Border
+                                    Margin="10,0,10,0"
+                                    Background="{Binding ThirdProductExits, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+                                    Style="{StaticResource StatusLightStyle}">
+                                    <TextBlock Style="{StaticResource OperationBallTextStyle}" Text="3" />
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+                <Grid Grid.Row="1">
+                    <StackPanel Background="#B8D8FF" Orientation="Horizontal">
+                        <StackPanel
+                            Margin="0,20,0,0"
+                            Background="#B8D8FF"
+                            Orientation="Vertical">
+                            <Image
+                                Width="80"
+                                Height=" 200"
+                                Source="/Application.Run;component/Images/OMM.png" />
+                            <StackPanel Margin="-20,0,0,0" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="70"
+                                    Margin="20,10"
+                                    VerticalAlignment="Center"
+                                    Text="OMM_Z"
+                                    TextAlignment="Right" />
+                                <TextBlock
+                                    Width="70"
+                                    Style="{StaticResource OperationBlackStyle}"
+                                    Text="{Binding ControlCard.ServoDatas[5].DisplayPosition, Mode=OneWay, StringFormat=F0}" />
+                            </StackPanel>
+
+                            <StackPanel Margin="-20,0,0,0" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="70"
+                                    Margin="20,10"
+                                    VerticalAlignment="Center"
+                                    Text="Table"
+                                    TextAlignment="Right" />
+                                <TextBlock
+                                    Width="70"
+                                    Style="{StaticResource OperationBlackStyle}"
+                                    Text="{Binding ControlCard.ServoDatas[1].DisplayPosition, Mode=OneWay, StringFormat=F2}" />
+                            </StackPanel>
+
+                        </StackPanel>
+                        <StackPanel
+                            Margin="0,20,0,0"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Panel.ZIndex="2"
+                            Orientation="Vertical">
+                            <controls:SectorMotorDisplay
+                                Width="220"
+                                Height="320"
+                                Margin="0,-50,0,10"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Top"
+                                Load="{Binding Load}"
+                                MaxRpm="2000"
+                                RedRpm="1800"
+                                Rpm="{Binding WheelRpm}" />
+                            <TextBlock
+                                Height="30"
+                                Margin="-30,-120,0,0"
+                                Foreground="Black"
+                                Text="Max Load: 4%"
+                                TextAlignment="Center" />
+                        </StackPanel>
+                        <StackPanel Panel.ZIndex="1">
+                            <Image
+                                Width="220"
+                                Height="350"
+                                Margin="-130,0,0,0"
+                                Source="/Application.Run;component/Images/wheel.png" />
+                        </StackPanel>
+                        <StackPanel Margin="0,20,0,0" Orientation="Vertical">
+                            <StackPanel Margin="-30,0,0,0" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="140"
+                                    Margin="0,0,5,0"
+                                    VerticalAlignment="Center"
+                                    FontSize="13"
+                                    Text="Reference Position"
+                                    TextAlignment="Right" />
+                                <TextBlock
+                                    Width="90"
+                                    Margin="0,0,0,10"
+                                    Style="{StaticResource OperationBlackStyle}"
+                                    Text="{Binding ReferencePos, Mode=OneWay, FallbackValue='121592', StringFormat={}{0:F0}}"
+                                    TextAlignment="Center" />
+                                <TextBlock
+                                    Width="30"
+                                    Margin="10,0,0,5"
+                                    VerticalAlignment="Bottom"
+                                    Foreground="Black"
+                                    Text="um" />
+                            </StackPanel>
+                            <StackPanel Margin="-30,0,0,0" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="140"
+                                    Margin="0,0,5,0"
+                                    VerticalAlignment="Center"
+                                    FontSize="13"
+                                    Text="Final Position"
+                                    TextAlignment="Right" />
+                                <TextBlock
+                                    Width="90"
+                                    Style="{StaticResource OperationBlackStyle}"
+                                    Text="{Binding FinalPos, Mode=OneWay, FallbackValue='121592', StringFormat={}{0:F0}}" />
+                                <TextBlock
+                                    Width="30"
+                                    Margin="10,0,0,5"
+                                    VerticalAlignment="Bottom"
+                                    Foreground="Black"
+                                    Text="um" />
+                            </StackPanel>
+                            <StackPanel Margin="-20,10,0,0" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="130"
+                                    Margin="0,0,5,0"
+                                    VerticalAlignment="Center"
+                                    FontSize="13"
+                                    Text="Work Amount"
+                                    TextAlignment="Right" />
+                                <TextBlock
+                                    Width="90"
+                                    Style="{StaticResource OperationBlackStyle}"
+                                    Text="{Binding WorkAmount, FallbackValue='0', StringFormat={}{0:F0}}" />
+                                <TextBlock
+                                    Width="30"
+                                    Margin="10,0,0,5"
+                                    VerticalAlignment="Bottom"
+                                    Foreground="Black"
+                                    Text="um" />
+                            </StackPanel>
+                            <StackPanel Margin="90,50,0,0" Orientation="Horizontal">
+                                <StackPanel Orientation="Vertical">
+                                    <TextBlock
+                                        Margin="0,0,0,10"
+                                        VerticalAlignment="Center"
+                                        Text="Wheel CurrentPos"
+                                        TextAlignment="Center" />
+                                    <TextBlock
+                                        Width="90"
+                                        Height="25"
+                                        FontSize="18"
+                                        Style="{StaticResource OperationBlackStyle}"
+                                        Text="{Binding ControlCard.ServoDatas[0].DisplayPosition, Mode=OneWay, FallbackValue='0', StringFormat={}{0:F0}}"
+                                        TextAlignment="Center" />
+                                </StackPanel>
+                                <TextBlock
+                                    Width="30"
+                                    Margin="-10,0,0,0"
+                                    VerticalAlignment="Bottom"
+                                    Foreground="Black"
+                                    Text="um" />
+
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+                <Grid Grid.Row=" 2" Margin="-10,-60,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel Orientation="Horizontal">
+                            <StackPanel
+                                Margin="0,20,0,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Panel.ZIndex="2"
+                                Orientation="Vertical">
+                                <controls:SectorMotorDisplay
+                                    Width="220"
+                                    Height="320"
+                                    Margin="0,-60,0,10"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Top"
+                                    Load="{Binding Load}"
+                                    MaxRpm="800"
+                                    RedRpm="600"
+                                    Rpm="{Binding TableRpm}" />
+
+                            </StackPanel>
+                            <StackPanel Panel.ZIndex="1">
+                                <Image
+                                    Width="200"
+                                    Height="320"
+                                    Margin="-130,-20,0,0"
+                                    Source="/Application.Run;component/Images/table.png" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal">
+                            <StackPanel
+                                Margin="0,20,0,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Panel.ZIndex="2"
+                                Orientation="Vertical">
+                                <controls:SectorMotorDisplay
+                                    Width="220"
+                                    Height="320"
+                                    Margin="0,-60,0,10"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Top"
+                                    Load="{Binding Load}"
+                                    Rpm="{Binding DressRpm}" />
+                            </StackPanel>
+                            <StackPanel Panel.ZIndex="1">
+                                <Image
+                                    Width="200"
+                                    Height="320"
+                                    Margin="-130,-20,0,0"
+                                    Source="/Application.Run;component/Images/Operationdress.png" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,-50,0,0" Orientation="Vertical">
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel Orientation="Vertical">
+                                    <TextBlock
+                                        Width="150"
+                                        Margin="0,0,0,10"
+                                        VerticalAlignment="Center"
+                                        Text="Dresss CurrentPos"
+                                        TextAlignment="Center" />
+                                    <TextBlock
+                                        Width="90"
+                                        Height="25"
+                                        Margin="-30,0,0,0"
+                                        FontSize="18"
+                                        Style="{StaticResource OperationBlackStyle}"
+                                        Text="{Binding ControlCard.ServoDatas[2].DisplayPosition, Mode=OneWay, FallbackValue='0', StringFormat={}{0:F0}}"
+                                        TextAlignment="Center" />
+                                </StackPanel>
+                                <TextBlock
+                                    Width="50"
+                                    Margin="-35,0,0,0"
+                                    VerticalAlignment="Bottom"
+                                    Foreground="Black"
+                                    Text="um" />
+                            </StackPanel>
+
+                            <StackPanel
+                                Margin="0,30,0,0"
+                                HorizontalAlignment="Left"
+                                Orientation="Vertical">
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Margin="30,20,10,0">
+                                        <Border.Style>
+                                            <Style BasedOn="{StaticResource StatusLightStyle}" TargetType="Border">
+                                                <!--  默认背景灰色  -->
+                                                <Setter Property="Background" Value="Gray" />
+                                                <Style.Triggers>
+                                                    <!--  闪烁阶段  -->
+                                                    <DataTrigger Binding="{Binding IsFirstDressActive}" Value="True">
+                                                        <DataTrigger.EnterActions>
+                                                            <BeginStoryboard x:Name="BorderBlinkBegin">
+                                                                <Storyboard AutoReverse="True" RepeatBehavior="Forever">
+                                                                    <ColorAnimation
+                                                                        Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                                                        From="Red"
+                                                                        To="Yellow"
+                                                                        Duration="0:0:1" />
+                                                                </Storyboard>
+                                                            </BeginStoryboard>
+                                                        </DataTrigger.EnterActions>
+                                                        <DataTrigger.ExitActions>
+                                                            <StopStoryboard BeginStoryboardName="BorderBlinkBegin" />
+                                                        </DataTrigger.ExitActions>
+                                                    </DataTrigger>
+                                                    <!--  常亮阶段  -->
+                                                    <DataTrigger Binding="{Binding IsFirstDressCompleted}" Value="True">
+                                                        <Setter Property="Background" Value="Green" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                    </Border>
+                                    <TextBlock Text="1st Dress">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="VerticalAlignment" Value="Bottom" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding UsingRecipeParameter.AutoDress1stGrindUse}" Value="True">
+                                                        <Setter Property="Foreground" Value="Green" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding UsingRecipeParameter.AutoDress1stGrindUse}" Value="False">
+                                                        <Setter Property="Foreground" Value="Gray" />
+                                                    </DataTrigger>
+
+                                                    <DataTrigger Binding="{Binding IsFirstDressActive}" Value="True">
+                                                        <DataTrigger.EnterActions>
+                                                            <BeginStoryboard x:Name="TextBlinkBegin">
+                                                                <Storyboard AutoReverse="True" RepeatBehavior="Forever">
+                                                                    <ColorAnimation
+                                                                        Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)"
+                                                                        From="Red"
+                                                                        To="Yellow"
+                                                                        Duration="0:0:1" />
+                                                                </Storyboard>
+                                                            </BeginStoryboard>
+                                                        </DataTrigger.EnterActions>
+                                                        <DataTrigger.ExitActions>
+                                                            <StopStoryboard BeginStoryboardName="TextBlinkBegin" />
+                                                        </DataTrigger.ExitActions>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding IsFirstDressCompleted}" Value="True">
+                                                        <Setter Property="Foreground" Value="Green" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Margin="30,20,10,0">
+                                        <Border.Style>
+                                            <Style BasedOn="{StaticResource StatusLightStyle}" TargetType="Border">
+                                                <!--  默认背景灰色  -->
+                                                <Setter Property="Background" Value="Gray" />
+                                                <Style.Triggers>
+                                                    <!--  闪烁阶段  -->
+                                                    <DataTrigger Binding="{Binding IsSecondDressActive}" Value="True">
+                                                        <DataTrigger.EnterActions>
+                                                            <BeginStoryboard x:Name="BorderBlinkBegin">
+                                                                <Storyboard AutoReverse="True" RepeatBehavior="Forever">
+                                                                    <ColorAnimation
+                                                                        Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                                                        From="Red"
+                                                                        To="Yellow"
+                                                                        Duration="0:0:1" />
+                                                                </Storyboard>
+                                                            </BeginStoryboard>
+                                                        </DataTrigger.EnterActions>
+                                                        <DataTrigger.ExitActions>
+                                                            <StopStoryboard BeginStoryboardName="BorderBlinkBegin" />
+                                                        </DataTrigger.ExitActions>
+                                                    </DataTrigger>
+                                                    <!--  常亮阶段  -->
+                                                    <DataTrigger Binding="{Binding IsSecondDressCompleted}" Value="True">
+                                                        <Setter Property="Background" Value="Green" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                    </Border>
+                                    <TextBlock Text="2nd Dress">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+
+                                                <Setter Property="VerticalAlignment" Value="Bottom" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding UsingRecipeParameter.AutoDress2ndGrindUse}" Value="True">
+                                                        <Setter Property="Foreground" Value="Green" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding UsingRecipeParameter.AutoDress2ndGrindUse}" Value="False">
+                                                        <Setter Property="Foreground" Value="Gray" />
+                                                    </DataTrigger>
+
+                                                    <DataTrigger Binding="{Binding IsSecondDressActive}" Value="True">
+                                                        <DataTrigger.EnterActions>
+                                                            <BeginStoryboard x:Name="TextBlinkBegin">
+                                                                <Storyboard AutoReverse="True" RepeatBehavior="Forever">
+                                                                    <ColorAnimation
+                                                                        Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)"
+                                                                        From="Red"
+                                                                        To="Yellow"
+                                                                        Duration="0:0:1" />
+                                                                </Storyboard>
+                                                            </BeginStoryboard>
+                                                        </DataTrigger.EnterActions>
+                                                        <DataTrigger.ExitActions>
+                                                            <StopStoryboard BeginStoryboardName="TextBlinkBegin" />
+                                                        </DataTrigger.ExitActions>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding IsSecondDressCompleted}" Value="True">
+                                                        <Setter Property="Foreground" Value="Green" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Margin="30,20,10,0">
+                                        <Border.Style>
+                                            <Style BasedOn="{StaticResource StatusLightStyle}" TargetType="Border">
+                                                <!--  默认背景灰色  -->
+                                                <Setter Property="Background" Value="Gray" />
+                                                <Style.Triggers>
+                                                    <!--  闪烁阶段  -->
+                                                    <DataTrigger Binding="{Binding IsThirdDressActive}" Value="True">
+                                                        <DataTrigger.EnterActions>
+                                                            <BeginStoryboard x:Name="BorderBlinkBegin">
+                                                                <Storyboard AutoReverse="True" RepeatBehavior="Forever">
+                                                                    <ColorAnimation
+                                                                        Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                                                        From="Red"
+                                                                        To="Yellow"
+                                                                        Duration="0:0:1" />
+                                                                </Storyboard>
+                                                            </BeginStoryboard>
+                                                        </DataTrigger.EnterActions>
+                                                        <DataTrigger.ExitActions>
+                                                            <StopStoryboard BeginStoryboardName="BorderBlinkBegin" />
+                                                        </DataTrigger.ExitActions>
+                                                    </DataTrigger>
+                                                    <!--  常亮阶段  -->
+                                                    <DataTrigger Binding="{Binding IsThirdDressCompleted}" Value="True">
+                                                        <Setter Property="Background" Value="Green" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                    </Border>
+
+                                    <TextBlock Text="3rd Dress">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+
+                                                <Setter Property="VerticalAlignment" Value="Bottom" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding UsingRecipeParameter.AutoDress3rdGrindUse}" Value="True">
+                                                        <Setter Property="Foreground" Value="Green" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding UsingRecipeParameter.AutoDress3rdGrindUse}" Value="False">
+                                                        <Setter Property="Foreground" Value="Gray" />
+                                                    </DataTrigger>
+
+                                                    <DataTrigger Binding="{Binding IsThirdDressActive}" Value="True">
+                                                        <DataTrigger.EnterActions>
+                                                            <BeginStoryboard x:Name="TextBlinkBegin">
+                                                                <Storyboard AutoReverse="True" RepeatBehavior="Forever">
+                                                                    <ColorAnimation
+                                                                        Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)"
+                                                                        From="Red"
+                                                                        To="Yellow"
+                                                                        Duration="0:0:1" />
+                                                                </Storyboard>
+                                                            </BeginStoryboard>
+                                                        </DataTrigger.EnterActions>
+                                                        <DataTrigger.ExitActions>
+                                                            <StopStoryboard BeginStoryboardName="TextBlinkBegin" />
+                                                        </DataTrigger.ExitActions>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding IsThirdDressCompleted}" Value="True">
+                                                        <Setter Property="Foreground" Value="Green" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+                <Grid Grid.Row="3" Margin="0,-70,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <!--  Origin  -->
+                    <StackPanel
+                        Grid.Column="0"
+                        Margin="0,0,5,0"
+                        Orientation="Vertical">
+                        <TextBlock
+                            MinWidth="80"
+                            Padding="5"
+                            Background="#9370DB"
+                            FontWeight="Bold"
+                            Foreground="White"
+                            Style="{StaticResource OperationOriginBlinkTextStyle}"
+                            Text="Origin"
+                            TextAlignment="Center" />
+                    </StackPanel>
+
+                    <!--  Rapid  -->
+                    <StackPanel Grid.Column="1" Style="{StaticResource OperationRapidStackPanel}">
+                        <TextBlock Style="{StaticResource OperationRapidBlinkTextStyle}" Text="Rapid" />
+                        <ProgressBar
+                            Height="8"
+                            Margin="0,5,0,0"
+                            Background="LightGray"
+                            Foreground="Green"
+                            Maximum="{Binding RapidWheelPos}"
+                            Minimum="0"
+                            Value="{Binding ControlCard.ServoDatas[0].DisplayPosition, Mode=OneWay}">
+                            <ProgressBar.Style>
+                                <Style TargetType="ProgressBar">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding CurrentCompositeStepName}" Value="Rapid">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ProgressBar.Style>
+                        </ProgressBar>
+                        <TextBlock Style="{StaticResource OperationRapidPosStyle}" Text="{Binding RapidWheelPos, FallbackValue='121567 um', StringFormat={}{0:F0} um}" />
+                        <TextBlock Style="{StaticResource OperationRapidSpeeddStyle}" Text="{Binding UsingRecipeParameter.RapidMoveSpeed, FallbackValue='1250 um/s', UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:F0} um/s}" />
+                    </StackPanel>
+
+                    <!--  Safety  -->
+                    <StackPanel Grid.Column="2" Style="{StaticResource OperationRapidStackPanel}">
+                        <TextBlock Style="{StaticResource OperationSafetyBlinkTextStyle}" Text="Safety" />
+                        <ProgressBar
+                            Height="8"
+                            Margin="0,5,0,0"
+                            Background="LightGray"
+                            Foreground="Green"
+                            Maximum="{Binding SafetyWheelPos}"
+                            Minimum="{Binding RapidWheelPos}"
+                            Value="{Binding ControlCard.ServoDatas[0].DisplayPosition, Mode=OneWay}">
+                            <ProgressBar.Style>
+                                <Style TargetType="ProgressBar">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding CurrentCompositeStepName}" Value="Safety">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ProgressBar.Style>
+                        </ProgressBar>
+                        <TextBlock Style="{StaticResource OperationRapidPosStyle}" Text="{Binding SafetyWheelPos, FallbackValue='121567 um', StringFormat={}{0:F0} um}" />
+                        <TextBlock Style="{StaticResource OperationRapidSpeeddStyle}" Text="{Binding UsingRecipeParameter.FirstSafetyGapSpeed, FallbackValue='0.1 um/s', UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:F1} um/s}" />
+                    </StackPanel>
+
+                    <!--  1st Grind  -->
+                    <StackPanel Grid.Column="3" Style="{StaticResource OperationRapidStackPanel}">
+                        <TextBlock Style="{StaticResource Operation1st GrindBlinkTextStyle}" Text="1st Grind" />
+                        <ProgressBar
+                            Height="8"
+                            Margin="0,5,0,0"
+                            Background="LightGray"
+                            Foreground="Green"
+                            Maximum="{Binding FirstGrindWheelPos}"
+                            Minimum="{Binding SafetyWheelPos}"
+                            Value="{Binding ControlCard.ServoDatas[0].DisplayPosition, Mode=OneWay}">
+                            <ProgressBar.Style>
+                                <Style TargetType="ProgressBar">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding CurrentCompositeStepName}" Value="1st Grind">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ProgressBar.Style>
+                        </ProgressBar>
+                        <TextBlock Style="{StaticResource OperationRapidPosStyle}" Text="{Binding FirstGrindWheelPos, FallbackValue='121567 um', StringFormat={}{0:F0} um}" />
+                        <TextBlock Style="{StaticResource OperationRapidSpeeddStyle}" Text="{Binding UsingRecipeParameter.FirstFeedSpeed, FallbackValue='0.1 um/s', UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:F1} um/s}" />
+                    </StackPanel>
+
+                    <!--  2nd Grind  -->
+                    <StackPanel Grid.Column="4" Style="{StaticResource OperationRapidStackPanel}">
+                        <TextBlock Style="{StaticResource Operation2nd GrindBlinkTextStyle}" Text="2nd Grind" />
+                        <ProgressBar
+                            Height="8"
+                            Margin="0,5,0,0"
+                            Background="LightGray"
+                            Foreground="Green"
+                            Maximum="{Binding SecondGrindWheelPos}"
+                            Minimum="{Binding BeforeOMMWheelCurentPos}"
+                            Value="{Binding ControlCard.ServoDatas[0].DisplayPosition, Mode=OneWay}">
+                            <ProgressBar.Style>
+                                <Style TargetType="ProgressBar">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding CurrentCompositeStepName}" Value="2nd Grind">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ProgressBar.Style>
+                        </ProgressBar>
+                        <TextBlock Style="{StaticResource OperationRapidPosStyle}" Text="{Binding SecondGrindWheelPos, FallbackValue='121567 um', StringFormat={}{0:F0} um}" />
+                        <TextBlock Style="{StaticResource OperationRapidSpeeddStyle}" Text="{Binding UsingRecipeParameter.SecondFeedSpeed, FallbackValue='0.1 um/s', UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:F1} um/s}" />
+                    </StackPanel>
+
+                    <!--  3rd Grind  -->
+                    <StackPanel Grid.Column="5" Style="{StaticResource OperationRapidStackPanel}">
+                        <TextBlock Style="{StaticResource Operation3rd GrindBlinkTextStyle}" Text="3rd Grind" />
+                        <ProgressBar
+                            Height="8"
+                            Margin="0,5,0,0"
+                            Background="LightGray"
+                            Foreground="Green"
+                            Maximum="{Binding ThirdGrindWheelPos}"
+                            Minimum="{Binding BeforeOMMWheelCurentPos}"
+                            Value="{Binding ControlCard.ServoDatas[0].DisplayPosition, Mode=OneWay}">
+                            <ProgressBar.Style>
+                                <Style TargetType="ProgressBar">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding CurrentCompositeStepName}" Value="3rd Grind">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ProgressBar.Style>
+                        </ProgressBar>
+                        <TextBlock Style="{StaticResource OperationRapidPosStyle}" Text="{Binding ThirdGrindWheelPos, FallbackValue='121567 um', StringFormat={}{0:F0} um}" />
+                        <TextBlock Style="{StaticResource OperationRapidSpeeddStyle}" Text="{Binding UsingRecipeParameter.ThirdFeedSpeed, FallbackValue='0.1 um/s', UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:F1} um/s}" />
+                    </StackPanel>
+
+                    <!--  Spark Out  -->
+                    <StackPanel Grid.Column="6" Style="{StaticResource OperationRapidStackPanel}">
+                        <TextBlock Style="{StaticResource OperationSparkOutBlinkTextStyle}" Text="Spark Out" />
+                        <ProgressBar
+                            Height="8"
+                            Margin="0,5,0,0"
+                            Background="LightGray"
+                            Foreground="Green"
+                            Maximum="{Binding SparkOutTotal}"
+                            Minimum="0"
+                            Value="{Binding SparkOutElapsed}">
+                            <ProgressBar.Style>
+                                <Style TargetType="ProgressBar">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding CurrentCompositeStepName}" Value="1st SparkOut">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding CurrentCompositeStepName}" Value="2nd SparkOut">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding CurrentCompositeStepName}" Value="3rd SparkOut">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ProgressBar.Style>
+                        </ProgressBar>
+                        <TextBlock Style="{StaticResource OperationRapidPosStyle}">
+                            <TextBlock.Text>
+                                <MultiBinding StringFormat="{}{0:F0}/{1:F0}">
+                                    <Binding FallbackValue="0" Path="SparkOutElapsed" />
+                                    <Binding FallbackValue="0" Path="SparkOutTotal" />
+                                </MultiBinding>
+                            </TextBlock.Text>
+                        </TextBlock>
+
+                    </StackPanel>
+
+                    <!--  Escape  -->
+                    <StackPanel Grid.Column="7" Style="{StaticResource OperationRapidStackPanel}">
+                        <TextBlock Style="{StaticResource OperationEscapeBlinkTextStyle}" Text="Escape" />
+                        <ProgressBar
+                            Height="8"
+                            Margin="0,5,0,0"
+                            Background="LightGray"
+                            Foreground="Green"
+                            Maximum="{Binding UsingRecipeParameter.EscapeCutDis, Mode=OneWay}"
+                            Minimum="0"
+                            Value="{Binding EscapeDisplay, Mode=OneWay}">
+                            <ProgressBar.Style>
+                                <Style TargetType="ProgressBar">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding CurrentCompositeStepName}" Value="Escape">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ProgressBar.Style>
+                        </ProgressBar>
+                        <TextBlock Style="{StaticResource OperationRapidPosStyle}" Text="{Binding EscapeWheelPos, FallbackValue='121567 um', StringFormat={}{0:F0} um}" />
+                        <TextBlock Style="{StaticResource OperationRapidSpeeddStyle}" Text="{Binding UsingRecipeParameter.EscapeCutSpeed, FallbackValue='0.1 um/s', UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:F1} um/s}" />
+
+                    </StackPanel>
+                </Grid>
+            </Grid>
+
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <!--  Grinding Condition  -->
+                    <RowDefinition Height="Auto" />
+                    <!--  阶段指示器  -->
+                    <RowDefinition Height="Auto" />
+                    <!--  仪表盘区  -->
+                    <RowDefinition Height="Auto" />
+                    <!--  Product Info  -->
+                </Grid.RowDefinitions>
+
+                <!--  Grinding Condition  -->
+                <StackPanel Grid.Row="0" Orientation="Vertical">
+                    <TextBlock
+                        MinWidth="520"
+                        Padding="5"
+                        HorizontalAlignment="Center"
+                        Background="#4682B4"
+                        FontWeight="Bold"
+                        Foreground="White"
+                        Text="Grinding Condition"
+                        TextAlignment="Center" />
+                    <!--  Grinding Condition 表格  -->
+                    <Grid Margin="10,5,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <!--  表头  -->
+                            <RowDefinition Height="Auto" />
+                            <!--  Wheel RPM  -->
+                            <RowDefinition Height="Auto" />
+                            <!--  WorkTable RPM  -->
+                            <RowDefinition Height="Auto" />
+                            <!--  Feed Speed  -->
+                            <RowDefinition Height="Auto" />
+                            <!--  Work Wear  -->
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <!--  表头  -->
+                        <TextBlock
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            Style="{StaticResource OperationTargetStyle}"
+                            Text="Target" />
+                        <TextBlock
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource OperationHeaderStyle}"
+                            Text="1st Grind" />
+                        <TextBlock
+                            Grid.Row="0"
+                            Grid.Column="2"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource OperationHeaderStyle}"
+                            Text="2nd Grind" />
+                        <TextBlock
+                            Grid.Row="0"
+                            Grid.Column="3"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource OperationHeaderStyle}"
+                            Text="3rd Grind" />
+
+                        <!--  Wheel RPM  -->
+                        <TextBlock
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            Style="{StaticResource OperationHeaderStyle}"
+                            Text="Wheel RPM" />
+                        <TextBlock
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Style="{StaticResource OperationBlackStyle}"
+                            Text="{Binding UsingRecipeParameter.FirstWheelSpeed, FallbackValue='1500', UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock
+                            Grid.Row="1"
+                            Grid.Column="2"
+                            Style="{StaticResource OperationBlackStyle}"
+                            Text="{Binding UsingRecipeParameter.SecondWheelSpeed, FallbackValue='1500', UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock
+                            Grid.Row="1"
+                            Grid.Column="3"
+                            Style="{StaticResource OperationBlackStyle}"
+                            Text="{Binding UsingRecipeParameter.ThirdWheelSpeed, FallbackValue='1500', UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock
+                            Grid.Row="1"
+                            Grid.Column="4"
+                            Margin="5,5,0,10"
+                            VerticalAlignment="Bottom"
+                            FontSize="14"
+                            Foreground="Black"
+                            Text="rpm" />
+
+                        <!--  WorkTable RPM  -->
+                        <TextBlock
+                            Grid.Row="2"
+                            Grid.Column="0"
+                            Style="{StaticResource OperationHeaderStyle}"
+                            Text="WorkTable RPM" />
+                        <TextBlock
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            Style="{StaticResource OperationBlackStyle}"
+                            Text="{Binding UsingRecipeParameter.FirstTableSpeed, FallbackValue='300', UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock
+                            Grid.Row="2"
+                            Grid.Column="2"
+                            Style="{StaticResource OperationBlackStyle}"
+                            Text="{Binding UsingRecipeParameter.SecondTableSpeed, FallbackValue='300', UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock
+                            Grid.Row="2"
+                            Grid.Column="3"
+                            Style="{StaticResource OperationBlackStyle}"
+                            Text="{Binding UsingRecipeParameter.ThirdTableSpeed, FallbackValue='300', UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock
+                            Grid.Row="2"
+                            Grid.Column="4"
+                            Margin="5,5,0,10"
+                            VerticalAlignment="Bottom"
+                            FontSize="14"
+                            Foreground="Black"
+                            Text="rpm" />
+
+                        <!--  Feed Speed  -->
+                        <TextBlock
+                            Grid.Row="3"
+                            Grid.Column="0"
+                            Style="{StaticResource OperationHeaderStyle}"
+                            Text="Feed Speed" />
+                        <TextBlock
+                            Grid.Row="3"
+                            Grid.Column="1"
+                            Style="{StaticResource OperationBlackStyle}"
+                            Text="{Binding UsingRecipeParameter.FirstFeedSpeed, StringFormat={}{0:F1}, FallbackValue='1.0', UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock
+                            Grid.Row="3"
+                            Grid.Column="2"
+                            Style="{StaticResource OperationBlackStyle}"
+                            Text="{Binding UsingRecipeParameter.SecondFeedSpeed, StringFormat={}{0:F1}, FallbackValue='0.5', UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock
+                            Grid.Row="3"
+                            Grid.Column="3"
+                            Style="{StaticResource OperationBlackStyle}"
+                            Text="{Binding UsingRecipeParameter.ThirdFeedSpeed, FallbackValue='0.1', UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock
+                            Grid.Row="3"
+                            Grid.Column="4"
+                            Margin="5,5,0,10"
+                            VerticalAlignment="Bottom"
+                            FontSize="14"
+                            Foreground="Black"
+                            Text="um/s" />
+
+                        <!--  Work Wear  -->
+                        <TextBlock
+                            Grid.Row="4"
+                            Grid.Column="0"
+                            Style="{StaticResource OperationHeaderStyle}"
+                            Text="Work Wear" />
+                        <TextBlock
+                            Grid.Row="4"
+                            Grid.Column="1"
+                            Style="{StaticResource OperationBlackStyle}"
+                            Text="{Binding UsingRecipeParameter.FirstWorkWear, FallbackValue='210', UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock
+                            Grid.Row="4"
+                            Grid.Column="2"
+                            Style="{StaticResource OperationBlackStyle}"
+                            Text="{Binding UsingRecipeParameter.SecondWorkWear, FallbackValue='90', UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock
+                            Grid.Row="4"
+                            Grid.Column="3"
+                            Style="{StaticResource OperationBlackStyle}"
+                            Text="{Binding UsingRecipeParameter.ThirdWorkWear, FallbackValue='10', UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock
+                            Grid.Row="4"
+                            Grid.Column="4"
+                            Margin="5,5,0,10"
+                            VerticalAlignment="Bottom"
+                            FontSize="14"
+                            Foreground="Black"
+                            Text="um" />
+                    </Grid>
+                </StackPanel>
+                <StackPanel Grid.Row="1" Orientation="Vertical">
+                    <TextBlock
+                        MinWidth="520"
+                        Padding="5"
+                        HorizontalAlignment="Center"
+                        Background="#4682B4"
+                        FontWeight="Bold"
+                        Foreground="White"
+                        Text="Work Condition"
+                        TextAlignment="Center" />
+
+                    <StackPanel Orientation="Vertical">
+
+                        <StackPanel Orientation="Horizontal">
+                            <CheckBox
+                                Width="220"
+                                Margin="50,20,50,20"
+                                Content="Grinding With Dress"
+                                IsEnabled="False" />
+                            <CheckBox
+                                Width="150"
+                                Margin="30,20,50,20"
+                                Content="Grinding With OMM"
+                                IsChecked="True" />
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal">
+
+                            <TextBlock
+                                Width="200"
+                                Margin="30,0,70,20"
+                                Style="{StaticResource OperationHeaderStyle}"
+                                Text="Grind Count for Auto Dress" />
+
+                            <TextBlock
+                                Width="180"
+                                Margin="0,0,70,20"
+                                Style="{StaticResource OperationBlackStyle}"
+                                Text="1/5" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+                <Grid Grid.Row="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel
+                        Grid.Column="0"
+                        Margin="0,0,0,0"
+                        HorizontalAlignment="Center"
+                        Orientation="Vertical">
+                        <TextBlock
+                            Margin="0,0,0,0"
+                            Style="{StaticResource ProductInfoTextBlockStyle}"
+                            Text="Product Information"
+                            TextAlignment="Center" />
+                        <Button
+                            Width="160"
+                            Margin="10,8,10,0"
+                            HorizontalAlignment="Center"
+                            Command="{Binding OpenOperationFsmRunDialogCommand}"
+                            Content="主流程" />
+                        <Button
+                            Width="160"
+                            Margin="10,8,10,0"
+                            HorizontalAlignment="Center"
+                            Command="{Binding OpenFsmPreallocationDialogCommand}"
+                            Content="预分配数据" />
+                        <Button
+                            Width="160"
+                            Margin="10,8,10,0"
+                            HorizontalAlignment="Center"
+                            Command="{Binding OpenFsmStatusWindowCommand}"
+                            Content="FSM 状态" />
+                        <Button
+                            Width="160"
+                            Margin="10,8,10,0"
+                            HorizontalAlignment="Center"
+                            Command="{Binding DressOnlyTrialCommand}"
+                            Content="试跑2nd+3rdDress" />
+                        <StackPanel Orientation="Vertical">
+
+                            <StackPanel Margin="10,20,20,10" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="90"
+                                    Margin="0,0,10,0"
+                                    VerticalAlignment="Center"
+                                    FontSize="14"
+                                    Text="Max Thick"
+                                    TextAlignment="Right" />
+                                <TextBlock
+                                    Width="90"
+                                    Style="{StaticResource OperationBlackStyle}"
+                                    Text="{Binding MaxThick, FallbackValue='915', StringFormat={}{0:F0}, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock
+                                    Width="30"
+                                    Margin="5,0,0,5"
+                                    VerticalAlignment="Bottom"
+                                    Foreground="Black"
+                                    Text="um" />
+                            </StackPanel>
+
+                            <StackPanel Margin="10,0,20,10" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="90"
+                                    Margin="0,0,10,0"
+                                    VerticalAlignment="Center"
+                                    FontSize="14"
+                                    Text="Target"
+                                    TextAlignment="Right" />
+                                <TextBlock
+                                    Width="90"
+                                    Style="{StaticResource OperationBlackStyle}"
+                                    Text="{Binding TargetThick, FallbackValue='0', StringFormat={}{0:F0}, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock
+                                    Width="30"
+                                    Margin="5,0,0,5"
+                                    VerticalAlignment="Bottom"
+                                    Foreground="Black"
+                                    Text="um" />
+                            </StackPanel>
+
+                            <StackPanel Margin="10,0,20,10" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="90"
+                                    Margin="0,0,10,0"
+                                    VerticalAlignment="Center"
+                                    FontSize="14"
+                                    Text="Total Amount"
+                                    TextAlignment="Right" />
+                                <TextBlock
+                                    Width="90"
+                                    Style="{StaticResource OperationBlackStyle}"
+                                    Text="{Binding UsingRecipeParameter.TotalGrindAmount, FallbackValue='0', StringFormat={}{0:F0}, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock
+                                    Width="30"
+                                    Margin="5,0,0,5"
+                                    VerticalAlignment="Bottom"
+                                    Foreground="Black"
+                                    Text="um" />
+                            </StackPanel>
+
+                            <StackPanel Margin="10,0,20,20" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="90"
+                                    Margin="0,0,10,0"
+                                    VerticalAlignment="Center"
+                                    FontSize="14"
+                                    Text="OMM Value"
+                                    TextAlignment="Right" />
+                                <TextBlock
+                                    Width="90"
+                                    Style="{StaticResource OperationBlackStyle}"
+                                    Text="{Binding AverageOf18, FallbackValue='0', StringFormat={}{0:F0}}" />
+                                <TextBlock
+                                    Width="30"
+                                    Margin="5,0,0,5"
+                                    VerticalAlignment="Bottom"
+                                    Foreground="Black"
+                                    Text="um" />
+                            </StackPanel>
+
+                        </StackPanel>
+
+                    </StackPanel>
+
+                    <StackPanel
+                        Grid.Column="1"
+                        Margin="15,0,0,0"
+                        HorizontalAlignment="Center"
+                        Orientation="Vertical">
+                        <TextBlock
+                            Style="{StaticResource ProductInfoTextBlockStyle}"
+                            Text="Daily Information"
+                            TextAlignment="Center" />
+
+                        <StackPanel Margin="20,20,20,10" Orientation="Horizontal">
+                            <TextBlock
+                                Width="100"
+                                Margin="0,0,10,0"
+                                VerticalAlignment="Center"
+                                FontSize="14"
+                                Text="Run Time"
+                                TextAlignment="Right" />
+                            <TextBlock
+                                Width=" 90"
+                                Style="{StaticResource OperationBlackStyle}"
+                                Text="{Binding TotalRunTimeDisplay, FallbackValue='00:00:00'}" />
+
+                        </StackPanel>
+
+                        <StackPanel Margin="20,0,20,10" Orientation="Horizontal">
+                            <TextBlock
+                                Width="100"
+                                Margin="0,0,10,0"
+                                VerticalAlignment="Center"
+                                FontSize="14"
+                                Text="Idle Time"
+                                TextAlignment="Right" />
+                            <TextBlock
+                                Width=" 90"
+                                Style="{StaticResource OperationBlackStyle}"
+                                Text="{Binding TotalIdleTimeDisplay, FallbackValue='00:00:00'}" />
+
+                        </StackPanel>
+
+                        <StackPanel Margin="20,0,20,10" Orientation="Horizontal">
+                            <TextBlock
+                                Width="100"
+                                Margin="0,0,10,0"
+                                VerticalAlignment="Center"
+                                FontSize="14"
+                                Text="Stop Time"
+                                TextAlignment="Right" />
+                            <TextBlock
+                                Width="90"
+                                Style="{StaticResource OperationBlackStyle}"
+                                Text="04:10:28" />
+
+                        </StackPanel>
+                        <StackPanel Margin="20,0,20,20" Orientation="Horizontal">
+                            <TextBlock
+                                Width="100"
+                                Margin="0,0,10,0"
+                                VerticalAlignment="Center"
+                                FontSize="14"
+                                Text="Product SPH"
+                                TextAlignment="Right" />
+                            <TextBox
+                                Height="20"
+                                FontSize="16"
+                                Style="{StaticResource OperationMaxThickBlackTextBoxStyle}"
+                                Text="{Binding InventerService.SimulatedOutputTorque, UpdateSourceTrigger=PropertyChanged, FallbackValue='10'}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="GotFocus">
+                                        <i:InvokeCommandAction Command="{Binding ShowKeyboardCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=TextBox}}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </TextBox>
+
+                        </StackPanel>
+
+
+
+                    </StackPanel>
+
+
+                </Grid>
+                <StackPanel Grid.Row="3">
+
+                    <TextBlock
+                        MinWidth="520"
+                        Padding="5"
+                        HorizontalAlignment="Center"
+                        Background="#4682B4"
+                        FontWeight="Bold"
+                        Foreground="White"
+                        Text="Handler"
+                        TextAlignment="Center" />
+                    <Border
+                        Width="520"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        BorderBrush="#B0B0B0"
+                        BorderThickness="1">
+                        <Grid Margin="18,28,18,10">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="220" />
+                                <ColumnDefinition Width="180" />
+                                <ColumnDefinition Width="180" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                Height="60"
+                                VerticalAlignment="Bottom">
+                                <CheckBox
+                                    Margin="0,0,0,8"
+                                    VerticalAlignment="Center"
+                                    Content="Use Handler"
+                                    FontSize="14"
+                                    IsChecked="True" />
+                                <StackPanel Orientation="Horizontal">
+                                    <Border
+                                        Margin="0,0,14,0"
+                                        Background="#F04B23"
+                                        Style="{StaticResource StatusLightStyle}" />
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        FontSize="14"
+                                        Text="Handler Status" />
+                                </StackPanel>
+                            </StackPanel>
+
+                            <Button
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                Width="130"
+                                Height="60"
+                                Margin="-60,0,10,0"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Top">
+                                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                    <iconpacks:PackIconMaterial
+                                        Width="26"
+                                        Height="26"
+                                        Margin="0,0,10,0"
+                                        VerticalAlignment="Center"
+                                        Kind="Login" />
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        FontSize="14"
+                                        Text="Loading" />
+                                </StackPanel>
+                            </Button>
+
+                            <Button
+                                Grid.Row="0"
+                                Grid.Column="2"
+                                Width="130"
+                                Height="60"
+                                Margin="-70,0,10,0"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Top">
+                                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                    <iconpacks:PackIconMaterial
+                                        Width="26"
+                                        Height="26"
+                                        Margin="0,0,10,0"
+                                        VerticalAlignment="Center"
+                                        Kind="Logout" />
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        FontSize="14"
+                                        Text="Unloading" />
+                                </StackPanel>
+                            </Button>
+
+                            <CheckBox
+                                Grid.Row="1"
+                                Grid.Column="0"
+                                Margin="22,12,0,0"
+                                VerticalAlignment="Center"
+                                Content="No Grinding"
+                                FontSize="14" />
+                            <CheckBox
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                Margin="-50,12,0,0"
+                                VerticalAlignment="Center"
+                                Content="No Loading"
+                                FontSize="14" />
+                            <CheckBox
+                                Grid.Row="1"
+                                Grid.Column="2"
+                                Margin="-50,12,0,0"
+                                VerticalAlignment="Center"
+                                Content="No Unloading"
+                                FontSize="14" />
+                        </Grid>
+                    </Border>
+
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </GroupBox>
+</UserControl>

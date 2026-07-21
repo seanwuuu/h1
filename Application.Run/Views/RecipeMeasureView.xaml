@@ -1,0 +1,580 @@
+﻿<UserControl
+    x:Class="Application.Run.Views.RecipeMeasureView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:Application.Share.Controls;assembly=Application.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:Application.Run.Views"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:prism="http://prismlibrary.com/"
+    xmlns:vm="clr-namespace:Application.Run.ViewModels"
+    d:DesignHeight="600"
+    d:DesignWidth="570"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="#B8D8FF"
+    DataContext="{Binding RelativeSource={RelativeSource AncestorType=TabControl}, Path=DataContext.UsingRecipeParameter}"
+    FontSize="16"
+    mc:Ignorable="d">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="280" />
+            <RowDefinition Height="20" />
+            <RowDefinition Height="280" />
+        </Grid.RowDefinitions>
+        <Grid.Resources>
+            <!--  输入框样式  -->
+            <Style TargetType="TextBox">
+                <Setter Property="Background" Value="#FF555555" />
+                <Setter Property="Foreground" Value="#FFFFFF" />
+                <Setter Property="BorderBrush" Value="#555555" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Margin" Value="4,2" />
+                <Setter Property="Padding" Value="4" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="TextAlignment" Value="Center" />
+            </Style>
+        </Grid.Resources>
+        <!--  顶部表格  -->
+        <Grid
+            Grid.Row="0"
+            HorizontalAlignment="Left"
+            Background="#FF444444">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="80" />
+                <ColumnDefinition Width="80" />
+                <ColumnDefinition Width="80" />
+                <ColumnDefinition Width="80" />
+                <ColumnDefinition Width="80" />
+                <ColumnDefinition Width="120" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <!--  表头  -->
+            <TextBlock
+                Grid.Column="0"
+                Margin="1"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Background="#444"
+                FontSize="16"
+                Foreground="White"
+                TextAlignment="Center"
+                TextWrapping="Wrap">
+                Prod No.
+            </TextBlock>
+            <TextBlock
+                Grid.Column="1"
+                Margin="1"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Background="#444"
+                FontSize="14"
+                Foreground="White"
+                TextAlignment="Center"
+                TextWrapping="Wrap">
+                Before&#x0a;1st Grind
+            </TextBlock>
+            <TextBlock
+                Grid.Column="2"
+                Margin="1"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Background="#444"
+                FontSize="14"
+                Foreground="White"
+                TextAlignment="Center"
+                TextWrapping="Wrap">
+                Before&#x0a;2nd Grind
+            </TextBlock>
+            <TextBlock
+                Grid.Column="3"
+                Margin="1"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Background="#444"
+                FontSize="14"
+                Foreground="White"
+                TextAlignment="Center"
+                TextWrapping="Wrap">
+                Before&#x0a;3rd Grind
+            </TextBlock>
+            <TextBlock
+                Grid.Column="4"
+                Margin="1"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Background="#444"
+                FontSize="16"
+                Foreground="White"
+                TextAlignment="Center"
+                TextWrapping="Wrap">
+                Final
+            </TextBlock>
+            <TextBlock
+                Grid.Column="5"
+                Margin="1"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Background="#444"
+                FontSize="16"
+                Foreground="White"
+                TextAlignment="Center"
+                TextWrapping="Wrap">
+                Angle
+            </TextBlock>
+
+            <!--  行 1：All  -->
+            <Border
+                Grid.Row="1"
+                Grid.Column="0"
+                Margin="1"
+                Background="#FFD6D6DF">
+                <TextBlock
+                    VerticalAlignment="Center"
+                    FontSize="16"
+                    Foreground="Black"
+                    Text="All"
+                    TextAlignment="Center" />
+            </Border>
+            <Border
+                Grid.Row="1"
+                Grid.Column="1"
+                Margin="1"
+                Background="#FF555555"
+                BorderBrush="#888"
+                BorderThickness="1">
+                <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <Border
+                Grid.Row="1"
+                Grid.Column="2"
+                Margin="1"
+                Background="#FF555555"
+                BorderBrush="#888"
+                BorderThickness="1">
+                <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <Border
+                Grid.Row="1"
+                Grid.Column="3"
+                Margin="1"
+                Background="#FF555555"
+                BorderBrush="#888"
+                BorderThickness="1">
+                <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <Border
+                Grid.Row="1"
+                Grid.Column="4"
+                Margin="1"
+                Background="#FF555555"
+                BorderBrush="#888"
+                BorderThickness="1">
+                <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <Button
+                Grid.Row="1"
+                Grid.Column="5"
+                Background="#FFD6D6DF"
+                Content="Auto"
+                FontSize="14" />
+
+            <!--  行 2：1  -->
+            <Border
+                Grid.Row="2"
+                Grid.Column="0"
+                Margin="1"
+                Background="#FFD6D6DF">
+                <TextBlock
+                    VerticalAlignment="Center"
+                    FontSize="16"
+                    Foreground="Black"
+                    Text="1"
+                    TextAlignment="Center" />
+            </Border>
+            <Border
+                Grid.Row="2"
+                Grid.Column="1"
+                Margin="1"
+                BorderBrush="#888"
+                BorderThickness="1">
+                <CheckBox
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    IsChecked="True" />
+            </Border>
+            <Border
+                Grid.Row="2"
+                Grid.Column="2"
+                Margin="1"
+                BorderBrush="#888"
+                BorderThickness="1">
+                <CheckBox
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    IsChecked="True" />
+            </Border>
+            <Border
+                Grid.Row="2"
+                Grid.Column="3"
+                Margin="1"
+                BorderBrush="#888"
+                BorderThickness="1">
+                <CheckBox
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    IsChecked="True" />
+            </Border>
+            <Border
+                Grid.Row="2"
+                Grid.Column="4"
+                Margin="1"
+                BorderBrush="#888"
+                BorderThickness="1">
+                <CheckBox
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    IsChecked="True" />
+            </Border>
+            <Border
+                Grid.Row="2"
+                Grid.Column="5"
+                Margin="1"
+                Background="#FFD6D6DF">
+                <TextBox
+                    VerticalAlignment="Center"
+                    Background="#FFD6D6DF"
+                    BorderBrush="{x:Null}"
+                    FontSize="16"
+                    Foreground="Black"
+                    Text="-1.4" />
+            </Border>
+
+            <!--  行 3：2  -->
+            <Border
+                Grid.Row="3"
+                Grid.Column="0"
+                Margin="1"
+                Background="#FFD6D6DF">
+                <TextBlock
+                    VerticalAlignment="Center"
+                    FontSize="16"
+                    Foreground="Black"
+                    Text="2"
+                    TextAlignment="Center" />
+            </Border>
+            <Border
+                Grid.Row="3"
+                Grid.Column="1"
+                Margin="1"
+                BorderBrush="#888"
+                BorderThickness="1">
+                <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <Border
+                Grid.Row="3"
+                Grid.Column="2"
+                Margin="1"
+                BorderBrush="#888"
+                BorderThickness="1">
+                <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <Border
+                Grid.Row="3"
+                Grid.Column="3"
+                Margin="1"
+                BorderBrush="#888"
+                BorderThickness="1">
+                <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <Border
+                Grid.Row="3"
+                Grid.Column="4"
+                Margin="1"
+                BorderBrush="#888"
+                BorderThickness="1">
+                <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <Border
+                Grid.Row="3"
+                Grid.Column="5"
+                Margin="1"
+                Background="#FFD6D6DF">
+                <TextBox
+                    VerticalAlignment="Center"
+                    Background="#FFD6D6DF"
+                    BorderBrush="{x:Null}"
+                    FontSize="16"
+                    Foreground="Black"
+                    Text="120.8" />
+            </Border>
+
+            <!--  行 4：3  -->
+            <Border
+                Grid.Row="4"
+                Grid.Column="0"
+                Margin="1"
+                Background="#FFD6D6DF">
+                <TextBlock
+                    VerticalAlignment="Center"
+                    FontSize="16"
+                    Foreground="Black"
+                    Text="3"
+                    TextAlignment="Center" />
+            </Border>
+            <Border
+                Grid.Row="4"
+                Grid.Column="1"
+                Margin="1"
+                BorderBrush="#888"
+                BorderThickness="1">
+                <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <Border
+                Grid.Row="4"
+                Grid.Column="2"
+                Margin="1"
+                BorderBrush="#888"
+                BorderThickness="1">
+                <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <Border
+                Grid.Row="4"
+                Grid.Column="3"
+                Margin="1"
+                BorderBrush="#888"
+                BorderThickness="1">
+                <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <Border
+                Grid.Row="4"
+                Grid.Column="4"
+                Margin="1"
+                BorderBrush="#888"
+                BorderThickness="1">
+                <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <Border
+                Grid.Row="4"
+                Grid.Column="5"
+                Margin="1"
+                Background="#FFD6D6DF">
+                <TextBox
+                    VerticalAlignment="Center"
+                    Background="#FFD6D6DF"
+                    BorderBrush="{x:Null}"
+                    FontSize="16"
+                    Foreground="Black"
+                    Text="240.4" />
+            </Border>
+        </Grid>
+
+        <!--  底部区域  -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+                <ColumnDefinition />
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="70" />
+                <RowDefinition Height="40" />
+                <RowDefinition Height="70" />
+                <RowDefinition Height="70" />
+            </Grid.RowDefinitions>
+
+            <!--  表头：使用填满单元格的 Border，保证文字横竖居中  -->
+            <Border
+                Grid.Column="0"
+                Margin="1"
+                Background="#444" />
+            <Border
+                Grid.Column="1"
+                Margin="1"
+                Background="#444">
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontSize="18"
+                    Foreground="White"
+                    Text="Before&#x0a;1st Grind"
+                    TextAlignment="Center"
+                    TextWrapping="Wrap" />
+            </Border>
+            <Border
+                Grid.Column="2"
+                Margin="1"
+                Background="#444">
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontSize="18"
+                    Foreground="White"
+                    Text="Before&#x0a;2nd Grind"
+                    TextAlignment="Center"
+                    TextWrapping="Wrap" />
+            </Border>
+            <Border
+                Grid.Column="3"
+                Margin="1"
+                Background="#444">
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontSize="18"
+                    Foreground="White"
+                    Text="Before&#x0a;3rd Grind"
+                    TextAlignment="Center"
+                    TextWrapping="Wrap" />
+            </Border>
+            <Border
+                Grid.Column="4"
+                Margin="1"
+                Background="#444">
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontSize="18"
+                    Foreground="White"
+                    Text="Final"
+                    TextAlignment="Center" />
+            </Border>
+
+            <!--  Tolerance  -->
+            <Border
+                Grid.Row="1"
+                Grid.Column="0"
+                Margin="1"
+                Background="#444">
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontSize="18"
+                    Foreground="White"
+                    Text="Tolerance"
+                    TextAlignment="Center" />
+            </Border>
+            <Border
+                Grid.Row="1"
+                Grid.Column="1"
+                Margin="1"
+                Background="#555">
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontSize="18"
+                    Foreground="White"
+                    Text="700"
+                    TextAlignment="Center" />
+            </Border>
+            <Border
+                Grid.Row="1"
+                Grid.Column="2"
+                Margin="1"
+                Background="#555">
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontSize="18"
+                    Foreground="White"
+                    Text="±20"
+                    TextAlignment="Center" />
+            </Border>
+            <Border
+                Grid.Row="1"
+                Grid.Column="3"
+                Margin="1"
+                Background="#555">
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontSize="18"
+                    Foreground="White"
+                    Text="±10"
+                    TextAlignment="Center" />
+            </Border>
+            <Border
+                Grid.Row="1"
+                Grid.Column="4"
+                Margin="1"
+                Background="#555">
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontSize="18"
+                    Foreground="White"
+                    Text="±5"
+                    TextAlignment="Center" />
+            </Border>
+
+            <!--  OMM 勾选框  -->
+            <CheckBox
+                Grid.Row="2"
+                Grid.Column="0"
+                Grid.ColumnSpan="4"
+                Height="20"
+                Margin="0"
+                VerticalAlignment="Center"
+                FontSize="18"
+                Foreground="Black">
+                Use OMM Zero Set with Grinding Count
+            </CheckBox>
+            <TextBox
+                Grid.Row="2"
+                Grid.Column="4"
+                Width="70"
+                Margin="29,10"
+                HorizontalAlignment="Center"
+                Background="#555"
+                FontSize="16"
+                Foreground="White"
+                Text="0"
+                TextAlignment="Center" />
+
+            <!--  Probe + OMM 按钮  -->
+            <UniformGrid
+                Grid.Row="3"
+                Grid.Column="0"
+                Grid.ColumnSpan="5"
+                Rows="1">
+                <CheckBox
+                    Margin="0,0,0,0"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Content="Probe 1"
+                    FontSize="18" />
+                <CheckBox
+                    Margin="0,0,0,0"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Content="Probe 2"
+                    FontSize="18" />
+                <CheckBox
+                    Margin="0,0,0,0"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Content="Probe 3"
+                    FontSize="18" />
+                <Button
+                    Height="40"
+                    Margin="8,10"
+                    Padding="8,2"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    Background="#AAA"
+                    Content="OMM"
+                    FontSize="18" />
+            </UniformGrid>
+        </Grid>
+    </Grid>
+</UserControl>

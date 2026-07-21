@@ -1,0 +1,165 @@
+﻿<UserControl
+    x:Class="Application.Main.Views.MachineBottomMenuView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:coremodel="clr-namespace:Core.Models;assembly=Core"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:iconpacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:Application.Main.Views"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:prism="http://prismlibrary.com/"
+    xmlns:vm="clr-namespace:Application.Main.ViewModels"
+    d:DataContext="{d:DesignInstance vm:MainBottomMenuViewModel}"
+    d:DesignHeight="80"
+    d:DesignWidth="1500"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="#B0B0B0"
+    mc:Ignorable="d">
+    <UniformGrid Background="#B0B0B0" Rows="1">
+        <RadioButton
+            Width="90"
+            Margin="15,0,20,0"
+            Command="{Binding NavigationgToVewCommand}"
+            CommandParameter="{x:Static coremodel:Names.MachineMotionView}"
+            Style="{StaticResource RadioButton.Menu.Style}">
+            <RadioButton.Tag>
+                <iconpacks:PackIconBoxIcons
+                    Width="30"
+                    Height="30"
+                    Kind="RegularCaretRightCircle" />
+            </RadioButton.Tag>
+            <TextBlock
+                Width="70"
+                FontSize="13"
+                Text="Motion"
+                TextAlignment="Center" />
+        </RadioButton>
+
+        <RadioButton
+            Width="90"
+            Margin="15,0,20,0"
+            Command="{Binding NavigationgToVewCommand}"
+            CommandParameter="{x:Static coremodel:Names.MachineIOView}"
+            Style="{StaticResource RadioButton.Menu.Style}">
+            <RadioButton.Tag>
+                <iconpacks:PackIconPicolIcons
+                    Width="30"
+                    Height="30"
+                    Kind="DocumentSansEdit" />
+            </RadioButton.Tag>
+            <TextBlock
+                Width="70"
+                FontSize="13"
+                Text="IO"
+                TextAlignment="Center" />
+        </RadioButton>
+
+        <RadioButton
+            Width="90"
+            Margin="15,0,20,0"
+            Command="{Binding NavigationgToVewCommand}"
+            CommandParameter="{x:Static coremodel:Names.MachineDeviceView}"
+            Style="{StaticResource RadioButton.Menu.Style}">
+            <RadioButton.Tag>
+                <iconpacks:PackIconPicolIcons
+                    Width="30"
+                    Height="30"
+                    Kind="DocumentSansEdit" />
+            </RadioButton.Tag>
+            <TextBlock
+                Width="70"
+                FontSize="13"
+                Text="Device"
+                TextAlignment="Center" />
+        </RadioButton>
+
+        <RadioButton
+            Width="90"
+            Margin="15,0,20,0"
+            Command="{Binding NavigationgToVewCommand}"
+            CommandParameter="{x:Static coremodel:Names.MachineCommView}"
+            Style="{StaticResource RadioButton.Menu.Style}">
+            <RadioButton.Tag>
+                <iconpacks:PackIconPicolIcons
+                    Width="30"
+                    Height="30"
+                    Kind="DocumentSansEdit" />
+            </RadioButton.Tag>
+            <TextBlock
+                Width="70"
+                FontSize="13"
+                Text="Comm"
+                TextAlignment="Center" />
+        </RadioButton>
+
+        <RadioButton
+            Width="90"
+            Margin="15,0,20,0"
+            Style="{StaticResource RadioButton.Menu.Style}">
+            <TextBlock
+                Width="70"
+                FontSize="13"
+                Text=""
+                TextAlignment="Center" />
+        </RadioButton>
+
+        <RadioButton
+            Width="90"
+            Margin="15,0,20,0"
+            Command="{Binding NavigationgToVewCommand}"
+            CommandParameter="{x:Static coremodel:Names.MachineHandlerView}"
+            Style="{StaticResource RadioButton.Menu.Style}">
+            <RadioButton.Tag>
+                <iconpacks:PackIconPicolIcons
+                    Width="30"
+                    Height="30"
+                    Kind="DocumentSansEdit" />
+            </RadioButton.Tag>
+            <TextBlock
+                Width="70"
+                FontSize="13"
+                Text="Handler"
+                TextAlignment="Center" />
+        </RadioButton>
+
+        <RadioButton
+            Width="90"
+            Margin="15,0,20,0"
+            Command="{Binding NavigationgToVewCommand}"
+            CommandParameter="{x:Static coremodel:Names.MachineConfigView}"
+            Style="{StaticResource RadioButton.Menu.Style}">
+            <RadioButton.Tag>
+                <iconpacks:PackIconPicolIcons
+                    Width="30"
+                    Height="30"
+                    Kind="DocumentSansEdit" />
+            </RadioButton.Tag>
+            <TextBlock
+                Width="70"
+                FontSize="13"
+                Text="Machine"
+                TextAlignment="Center" />
+        </RadioButton>
+
+        <RadioButton
+            Margin="20,10,20,10"
+            Command="{Binding NavigationgToVewCommand}"
+            CommandParameter="{x:Static coremodel:Names.RunView}"
+            IsChecked="True"
+            Style="{StaticResource RadioButton.Menu.Style}">
+            <TextBlock
+                Width="40"
+                Margin="15,0,0,0"
+                Text="Main Menu"
+                TextWrapping="Wrap" />
+            <RadioButton.Tag>
+                <iconpacks:PackIconBoxIcons
+                    Width="20"
+                    Height="20"
+                    Kind="RegularHome" />
+            </RadioButton.Tag>
+        </RadioButton>
+    </UniformGrid>
+</UserControl>

@@ -1,0 +1,82 @@
+﻿<UserControl
+    x:Class="Application.Run.Views.SelfDressDialogView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controlcard="clr-namespace:Hardware.ControlCard.Base;assembly=Hardware.ControlCard.Base"
+    xmlns:controls="clr-namespace:Application.Share.Controls;assembly=Application.Share"
+    xmlns:coremodel="clr-namespace:Core.Models;assembly=Core"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:Application.Run.Views"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:prism="http://prismlibrary.com/"
+    xmlns:vm="clr-namespace:Application.Run.ViewModels"
+    d:DesignHeight="200"
+    d:DesignWidth="400"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="#B8D8FF"
+    FontSize="16"
+    mc:Ignorable="d">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <!--  进度条  -->
+            <RowDefinition Height="Auto" />
+            <!--  百分比  -->
+            <RowDefinition Height="Auto" />
+            <!--  状态  -->
+            <RowDefinition Height="Auto" />
+            <!--  按钮  -->
+        </Grid.RowDefinitions>
+
+        <!--  进度条  -->
+        <ProgressBar
+            Grid.Row="0"
+            Height="25"
+            Margin="0,0,0,10"
+            Maximum="100"
+            Minimum="0"
+            Value="{Binding ProgressValue}" />
+
+        <!--  进度百分比  -->
+        <TextBlock
+            Grid.Row="1"
+            Margin="0,0,0,5"
+            HorizontalAlignment="Center"
+            FontSize="14"
+            Text="{Binding ProgressText}" />
+
+        <!--  状态文字  -->
+        <TextBlock
+            Grid.Row="2"
+            Margin="0,0,0,15"
+            HorizontalAlignment="Center"
+            FontSize="14"
+            FontWeight="Bold"
+            Text="{Binding StatusText}" />
+
+        <!--  按钮区域  -->
+        <StackPanel
+            Grid.Row="3"
+            HorizontalAlignment="Center"
+            Orientation="Horizontal">
+            <Button
+                Width="70"
+                Margin="5,0"
+                Command="{Binding StartDressCommand}"
+                Content="启动" />
+            <Button
+                Width="70"
+                Margin="5,0"
+                Command="{Binding StopDressCommand}"
+                Content="停止" />
+            <Button
+                Width="70"
+                Margin="5,0"
+                Command="{Binding CloseDialogCommand}"
+                Content="关闭" />
+        </StackPanel>
+    </Grid>
+</UserControl>

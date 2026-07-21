@@ -1,0 +1,403 @@
+﻿<UserControl
+    x:Class="Application.Main.Views.MachineMotionParameterView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:Application.Share.Controls;assembly=Application.Share"
+    xmlns:coremodel="clr-namespace:Core.Models;assembly=Core"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:Application.Main.Views"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:prism="http://prismlibrary.com/"
+    xmlns:vm="clr-namespace:Application.Main.ViewModels"
+    d:DesignHeight="900"
+    d:DesignWidth="1800"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="#F2F2F2"
+    FontSize="16"
+    mc:Ignorable="d">
+
+    <Grid Margin="0" Background="#F2F2F2">
+        <Viewbox
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            Stretch="Uniform"
+            StretchDirection="Both">
+            <Grid
+                Width="1044"
+                Height="780"
+                Background="#F2F2F2">
+                <!--  Parameter内容区  -->
+                <Grid
+                    x:Name="Parameter"
+                    Margin="8,10,8,8"
+                    VerticalAlignment="Top">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="204*" />
+                        <ColumnDefinition Width="99*" />
+                        <ColumnDefinition Width="133*" />
+                        <ColumnDefinition Width="112*" />
+                        <ColumnDefinition Width="137*" />
+                        <ColumnDefinition Width="137*" />
+                        <ColumnDefinition Width="137*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!--  10行：表头 + 9行数据  -->
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="58" />
+                        <RowDefinition Height="58" />
+                        <RowDefinition Height="58" />
+                        <RowDefinition Height="58" />
+                        <RowDefinition Height="58" />
+                        <RowDefinition Height="58" />
+                        <RowDefinition Height="58" />
+                        <RowDefinition Height="58" />
+                        <RowDefinition Height="58" />
+                        <RowDefinition Height="58" />
+                        <RowDefinition Height="64" />
+                    </Grid.RowDefinitions>
+
+                    <!--  通用样式：表格单元格  -->
+                    <Grid.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="Background" Value="#4A4A4A" />
+                            <Setter Property="BorderBrush" Value="#666666" />
+                            <Setter Property="BorderThickness" Value="1" />
+                        </Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="HorizontalAlignment" Value="Center" />
+                            <Setter Property="Foreground" Value="#FFFFFF" />
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                            <Setter Property="FontSize" Value="17" />
+                            <Setter Property="Padding" Value="6,0" />
+                            <Setter Property="TextAlignment" Value="Center" />
+                            <Setter Property="TextWrapping" Value="Wrap" />
+                        </Style>
+                        <!--  黑色禁用块  -->
+                        <Style x:Key="DarkBlock" TargetType="Border">
+                            <Setter Property="Background" Value="#222222" />
+                            <Setter Property="BorderBrush" Value="#666666" />
+                            <Setter Property="BorderThickness" Value="1" />
+                        </Style>
+                        <!--  表头  -->
+                        <Style x:Key="Header" TargetType="Border">
+                            <Setter Property="Background" Value="#444444" />
+                            <Setter Property="BorderBrush" Value="#666666" />
+                            <Setter Property="BorderThickness" Value="1" />
+                            <Setter Property="Margin" Value="0" />
+                        </Style>
+                        <Style TargetType="TextBox">
+                            <Setter Property="FontSize" Value="17" />
+                            <Setter Property="Foreground" Value="White" />
+                            <Setter Property="Background" Value="#4A4A4A" />
+                            <Setter Property="TextAlignment" Value="Center" />
+                            <Setter Property="BorderBrush" Value="#FF4A4A4A" />
+                            <Setter Property="Margin" Value="3" />
+                            <Setter Property="VerticalContentAlignment" Value="Center" />
+                            <Setter Property="HorizontalAlignment" Value="Stretch" />
+                            <Setter Property="VerticalAlignment" Value="Stretch" />
+                        </Style>
+                    </Grid.Resources>
+
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Style="{StaticResource Header}">
+                        <TextBlock Text="Item" />
+                    </Border>
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Style="{StaticResource Header}">
+                        <TextBlock Text="Table R" />
+                    </Border>
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="2"
+                        Style="{StaticResource Header}">
+                        <TextBlock Text="Wheel R" />
+                    </Border>
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="3"
+                        Style="{StaticResource Header}">
+                        <TextBlock Text="Wheel Z" />
+                    </Border>
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="4"
+                        Style="{StaticResource Header}">
+                        <TextBlock Text="Dress R" />
+                    </Border>
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="5"
+                        Style="{StaticResource Header}">
+                        <TextBlock Text="Dress Z" />
+                    </Border>
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="6"
+                        Style="{StaticResource Header}">
+                        <TextBlock Text="OMM" />
+                    </Border>
+
+                    <!--  ===================== 行1：Ball Screw Pitch =====================  -->
+                    <Border Grid.Row="1" Grid.Column="0">
+                        <TextBlock Text="Ball Screw Pitch (mm/rev)" />
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="1">
+                        <TextBox x:Name="TableR_BallScrewPitch" Text="47.6190" />
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="2">
+                        <TextBox x:Name="WheelR_BallScrewPitch" Text="360.0000" />
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="3">
+                        <TextBox x:Name="WheelZ_BallScrewPitch" Text="1.0000" />
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="4">
+                        <TextBox x:Name="DressR_BallScrewPitch" Text="72.0000" />
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="5">
+                        <TextBox x:Name="DressZ_BallScrewPitch" Text="5.0000" />
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="6">
+                        <TextBox x:Name="OMM_BallScrewPitch" Text="10.0000" />
+                    </Border>
+
+                    <!--  ===================== 行2：Motor Resolution =====================  -->
+                    <Border Grid.Row="2" Grid.Column="0">
+                        <TextBlock Text="Motor Resolution (pulse/rev)" />
+                    </Border>
+                    <Border Grid.Row="2" Grid.Column="1">
+                        <TextBox x:Name="TableR_MotorResolution" Text="10000" />
+                    </Border>
+                    <Border Grid.Row="2" Grid.Column="2">
+                        <TextBox x:Name="WheelR_MotorResolution" Text="10000" />
+                    </Border>
+                    <Border Grid.Row="2" Grid.Column="3">
+                        <TextBox x:Name="WheelZ_MotorResolution" Text="10000" />
+                    </Border>
+                    <Border Grid.Row="2" Grid.Column="4">
+                        <TextBox x:Name="DressR_MotorResolution" Text="10000" />
+                    </Border>
+                    <Border Grid.Row="2" Grid.Column="5">
+                        <TextBox x:Name="DressZ_MotorResolution" Text="10000" />
+                    </Border>
+                    <Border Grid.Row="2" Grid.Column="6">
+                        <TextBox x:Name="OMM_MotorResolution" Text="10000" />
+                    </Border>
+
+                    <!--  ===================== 行3：Encoder Direction =====================  -->
+                    <Border Grid.Row="3" Grid.Column="0">
+                        <TextBlock Text="Encoder Position (+) Direction" />
+                    </Border>
+                    <Border Grid.Row="3" Grid.Column="1">
+                        <TextBox x:Name="TableR_EncoderDirection" Text="CCW" />
+                    </Border>
+                    <Border Grid.Row="3" Grid.Column="2">
+                        <TextBox x:Name="WheelR_EncoderDirection" Text="CW" />
+                    </Border>
+                    <Border Grid.Row="3" Grid.Column="3">
+                        <TextBox x:Name="WheelZ_EncoderDirection" Text="CCW" />
+                    </Border>
+                    <Border Grid.Row="3" Grid.Column="4">
+                        <TextBox x:Name="DressR_EncoderDirection" Text="CCW" />
+                    </Border>
+                    <Border Grid.Row="3" Grid.Column="5">
+                        <TextBox x:Name="DressZ_EncoderDirection" Text="CCW" />
+                    </Border>
+                    <Border Grid.Row="3" Grid.Column="6">
+                        <TextBox x:Name="OMM_EncoderDirection" Text="CCW" />
+                    </Border>
+
+                    <!--  ===================== 行4：Home Move Accel =====================  -->
+                    <Border Grid.Row="4" Grid.Column="0">
+                        <TextBlock Text="Home Move Accel Time (ms)" />
+                    </Border>
+                    <Border Grid.Row="4" Grid.Column="1">
+                        <TextBox x:Name="TableR_HomeAccTime" Text="200" />
+                    </Border>
+                    <Border
+                        Grid.Row="4"
+                        Grid.Column="2"
+                        Style="{StaticResource DarkBlock}" />
+                    <!--  null  -->
+                    <Border Grid.Row="4" Grid.Column="3">
+                        <TextBox x:Name="WheelZ_HomeAccTime" Text="200" />
+                    </Border>
+                    <Border
+                        Grid.Row="4"
+                        Grid.Column="4"
+                        Style="{StaticResource DarkBlock}" />
+                    <!--  null  -->
+                    <Border Grid.Row="4" Grid.Column="5">
+                        <TextBox x:Name="DressZ_HomeAccTime" Text="200" />
+                    </Border>
+                    <Border Grid.Row="4" Grid.Column="6">
+                        <TextBox x:Name="OMM_HomeAccTime" Text="200" />
+                    </Border>
+
+                    <!--  ===================== 行5：Home Move Decel =====================  -->
+                    <Border Grid.Row="5" Grid.Column="0">
+                        <TextBlock Text="Home Move Decel Time (ms)" />
+                    </Border>
+                    <Border Grid.Row="5" Grid.Column="1">
+                        <TextBox x:Name="TableR_HomeDecTime" Text="200" />
+                    </Border>
+                    <Border
+                        Grid.Row="5"
+                        Grid.Column="2"
+                        Style="{StaticResource DarkBlock}" />
+                    <Border Grid.Row="5" Grid.Column="3">
+                        <TextBox x:Name="WheelZ_HomeDecTime" Text="200" />
+                    </Border>
+                    <Border
+                        Grid.Row="5"
+                        Grid.Column="4"
+                        Style="{StaticResource DarkBlock}" />
+                    <Border Grid.Row="5" Grid.Column="5">
+                        <TextBox x:Name="DressZ_HomeDecTime" Text="200" />
+                    </Border>
+                    <Border Grid.Row="5" Grid.Column="6">
+                        <TextBox x:Name="OMM_HomeDecTime" Text="200" />
+                    </Border>
+
+                    <!--  ===================== 行6：Home Speed =====================  -->
+                    <Border Grid.Row="6" Grid.Column="0">
+                        <TextBlock Text="Home Speed (mm/s)" />
+                    </Border>
+                    <Border Grid.Row="6" Grid.Column="1">
+                        <TextBox x:Name="TableR_HomeSpeed" Text="50.0000" />
+                    </Border>
+                    <Border
+                        Grid.Row="6"
+                        Grid.RowSpan="2"
+                        Grid.Column="2"
+                        Style="{StaticResource DarkBlock}" />
+                    <Border Grid.Row="6" Grid.Column="3">
+                        <TextBox x:Name="WheelZ_HomeSpeed" Text="20.0000" />
+                    </Border>
+                    <Border
+                        Grid.Row="6"
+                        Grid.RowSpan="2"
+                        Grid.Column="4"
+                        Style="{StaticResource DarkBlock}" />
+                    <Border Grid.Row="6" Grid.Column="5">
+                        <TextBox x:Name="DressZ_HomeSpeed" Text="20.0000" />
+                    </Border>
+                    <Border Grid.Row="6" Grid.Column="6">
+                        <TextBox x:Name="OMM_HomeSpeed" Text="20.0000" />
+                    </Border>
+
+                    <!--  ===================== 行7：Home Search Speed =====================  -->
+                    <Border Grid.Row="7" Grid.Column="0">
+                        <TextBlock Text="Home Search Speed (mm/s)" />
+                    </Border>
+                    <Border Grid.Row="7" Grid.Column="1">
+                        <TextBox x:Name="TableR_HomeSearchSpeed" Text="4.0000" />
+                    </Border>
+                    <Border
+                        Grid.Row="7"
+                        Grid.Column="2"
+                        Style="{StaticResource DarkBlock}" />
+                    <Border
+                        Grid.Row="7"
+                        Grid.Column="3"
+                        Margin="0">
+                        <TextBox x:Name="WheelZ_HomeSearchSpeed" Text="1.0000" />
+                    </Border>
+                    <Border
+                        Grid.Row="7"
+                        Grid.Column="4"
+                        Style="{StaticResource DarkBlock}" />
+                    <Border Grid.Row="7" Grid.Column="5">
+                        <TextBox x:Name="DressZ_HomeSearchSpeed" Text="2.0000" />
+                    </Border>
+                    <Border Grid.Row="7" Grid.Column="6">
+                        <TextBox x:Name="OMM_HomeSearchSpeed" Text="4.0000" />
+                    </Border>
+
+                    <!--  ===================== 行8：Home Delay Time =====================  -->
+                    <Border Grid.Row="8" Grid.Column="0">
+                        <TextBlock Text="Home Delay Time (ms)" />
+                    </Border>
+                    <Border Grid.Row="8" Grid.Column="1">
+                        <TextBox x:Name="TableR_HomeDelaySpeed" Text="300" />
+                    </Border>
+                    <Border
+                        Grid.Row="8"
+                        Grid.Column="2"
+                        Style="{StaticResource DarkBlock}" />
+                    <Border Grid.Row="8" Grid.Column="3">
+                        <TextBox x:Name="WhellZ_HomeDelaySpeed" Text="500" />
+                    </Border>
+                    <Border
+                        Grid.Row="8"
+                        Grid.Column="4"
+                        Style="{StaticResource DarkBlock}" />
+                    <Border Grid.Row="8" Grid.Column="5">
+                        <TextBox x:Name="DressZ_HomeDelaySpeed" Text="500" />
+                    </Border>
+                    <Border Grid.Row="8" Grid.Column="6">
+                        <TextBox x:Name="OMM_HomeDelaySpeed" Text="500" />
+                    </Border>
+
+                    <!--  ===================== 行9：Axis No =====================  -->
+                    <Border Grid.Row="9" Grid.Column="0">
+                        <TextBlock Text="Axis No" />
+                    </Border>
+                    <Border Grid.Row="9" Grid.Column="1">
+                        <TextBlock x:Name="TableR_AxisNo" Text="3" />
+                    </Border>
+                    <Border Grid.Row="9" Grid.Column="2">
+                        <TextBox x:Name="WheelR_AxisNo" Text="2" />
+                    </Border>
+                    <Border
+                        Grid.Row="9"
+                        Grid.Column="3"
+                        Margin="0">
+                        <TextBox x:Name="WheelZ_AxisNo" Text="0" />
+                    </Border>
+                    <Border
+                        Grid.Row="9"
+                        Grid.Column="4"
+                        Margin="0">
+                        <TextBox x:Name="DressR_AxisNo" Text="5" />
+                    </Border>
+                    <Border
+                        Grid.Row="9"
+                        Grid.Column="5"
+                        Margin="0">
+                        <TextBox x:Name="DressZ_AxisNo" Text="4" />
+                    </Border>
+                    <Border Grid.Row="9" Grid.Column="6">
+                        <TextBox x:Name="OMM_AxisNo" Text="1" />
+                    </Border>
+
+                    <!--  右下角按钮（保存）  -->
+                    <Button
+                        x:Name="SaveParameterBtn"
+                        Grid.Row="10"
+                        Grid.Column="6"
+                        Width="80"
+                        Height="34"
+                        Margin="0,-10,2,0"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        BorderBrush="#555555"
+                        Content="SAVE"
+                        FontSize="14"
+                        Foreground="Black" />
+
+                </Grid>
+            </Grid>
+        </Viewbox>
+    </Grid>
+
+
+</UserControl>
+
+

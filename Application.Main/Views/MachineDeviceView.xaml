@@ -1,0 +1,71 @@
+﻿<UserControl
+    x:Class="Application.Main.Views.MachineDeviceView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:Application.Share.Controls;assembly=Application.Share"
+    xmlns:coremodel="clr-namespace:Core.Models;assembly=Core"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:Application.Main.Views"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:prism="http://prismlibrary.com/"
+    xmlns:vm="clr-namespace:Application.Main.ViewModels"
+    d:DesignHeight="900"
+    d:DesignWidth="1800"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="#B8D8FF"
+    FontSize="16"
+    mc:Ignorable="d">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <i:InvokeCommandAction Command="{Binding LoadedCommand}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+    <GroupBox
+        Background="Transparent"
+        BorderBrush="#888888"
+        BorderThickness="2">
+        <GroupBox.Header>
+            <TextBlock Text="Machine Maintenance - Device" />
+        </GroupBox.Header>
+        <StackPanel Orientation="Vertical">
+            <StackPanel Margin="0,0,0,10">
+                <ContentControl Height="740" prism:RegionManager.RegionName="{x:Static coremodel:Names.MachineDeviceRegion}" />
+            </StackPanel>
+
+            <StackPanel Margin="0,-10,0,0" Orientation="Horizontal">
+                <RadioButton
+                    Width="90"
+                    Margin="15,0,20,0"
+                    Command="{Binding NavigationgToVewCommand}"
+                    CommandParameter="{x:Static coremodel:Names.MachineDeviceProbeView}"
+                    Style="{StaticResource RadioButton.Menu.Style}">
+
+                    <TextBlock
+                        Width="70"
+                        FontSize="13"
+                        Text="Peobe"
+                        TextAlignment="Center" />
+                </RadioButton>
+
+                <RadioButton
+                    Width="90"
+                    Margin="15,0,20,0"
+                    Command="{Binding NavigationgToVewCommand}"
+                    CommandParameter="{x:Static coremodel:Names.MachineDeviceAnalogView}"
+                    IsChecked="true"
+                    Style="{StaticResource RadioButton.Menu.Style}">
+
+                    <TextBlock
+                        Width="70"
+                        FontSize="13"
+                        Text="Analog"
+                        TextAlignment="Center" />
+                </RadioButton>
+            </StackPanel>
+        </StackPanel>
+    </GroupBox>
+
+</UserControl>

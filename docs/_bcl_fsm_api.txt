@@ -1,0 +1,1128 @@
+﻿========== SUMMARY ==========
+BCL folder: D:\GithubProject\20260708_branch\docs\BCL库
+TargetFramework: .NETFramework,Version=v4.8.1
+Recommended base class for OperationFsm: HRT.Bcl.StateMachine.Special.StringSeqEventStateMachine2D (hierarchical main/sub; local HierarchicalSeqStateMachine typically wraps this). Alternative 1D: StringSeqEventStateMachine.
+Note: No public type named *Hierarchical* in this DLL.
+Add(string, string, Func): True on 2D as Add(string TMain, string TEvent, Func<object,FsmReturnCode> stateProc, string eventName) (+ overloads). 1D is Add(string, Func, string). Exact Add(string,string,Func) 3-arg not present.
+Run return type: System.Boolean
+FsmReturnCode names: Continue, Next, Previous, Error, Exception, UnKnown
+DLLs loaded OK (42): HRT.Bcl.AutoControls.dll, HRT.Bcl.AutoControls.SplitButton.dll, HRT.Bcl.Common.dll, HRT.Bcl.CompanyLogo.dll, HRT.Bcl.ConfigDB.dll, HRT.Bcl.Converter.dll, HRT.Bcl.DependenceInjection.dll, HRT.Bcl.Effects.dll, HRT.Bcl.Exceptions.dll, HRT.Bcl.FPCPart.dll, HRT.Bcl.FPCPartExts.dll, HRT.Bcl.Geometry.dll, HRT.Bcl.GlobalVarsManager.dll, HRT.Bcl.IO.dll, HRT.Bcl.IOC.dll, HRT.Bcl.LanguageTool.dll, HRT.Bcl.License.dll, HRT.Bcl.Log.dll, HRT.Bcl.MachineConfiguration.dll, HRT.Bcl.MachineDiagnoseTools.dll, HRT.Bcl.MachineService.dll, HRT.Bcl.MainPagePlugs.dll, HRT.Bcl.MHost.dll, HRT.Bcl.MinHook.NET.dll, HRT.Bcl.Misc.dll, HRT.Bcl.Moto.dll, HRT.Bcl.Moto.MotoInovanceAbsMoto.dll, HRT.Bcl.NozzleAxisStepMovePlugsFactory.dll, HRT.Bcl.Nozzles.dll, HRT.Bcl.ProjectManagers.dll, HRT.Bcl.Resources.dll, HRT.Bcl.SamrtFactory.dll, HRT.Bcl.Satellite.dll, HRT.Bcl.SMTStation.dll, HRT.Bcl.SMTStationBase.dll, HRT.Bcl.SMTWarnDB.dll, HRT.Bcl.SoftCompileOptions.dll, HRT.Bcl.StateMachine.dll, HRT.Bcl.StateMachineView.dll, HRT.Bcl.SystemSetting.dll, HRT.Bcl.TaskbarNotification.dll, HRT.Bcl.VersionControl.dll
+DLLs failed (0):
+  (none)
+=============================
+
+========== FULL DUMP ==========
+Assembly: HRT.Bcl.StateMachine, Version=2025.4.16.1, Culture=neutral, PublicKeyToken=null
+Location: D:\GithubProject\20260708_branch\docs\BCL库\HRT.Bcl.StateMachine.dll
+TargetFramework: .NETFramework,Version=v4.8.1
+
+--- Loaded OK ---
+HRT.Bcl.AutoControls.dll
+HRT.Bcl.AutoControls.SplitButton.dll
+HRT.Bcl.Common.dll
+HRT.Bcl.CompanyLogo.dll
+HRT.Bcl.ConfigDB.dll
+HRT.Bcl.Converter.dll
+HRT.Bcl.DependenceInjection.dll
+HRT.Bcl.Effects.dll
+HRT.Bcl.Exceptions.dll
+HRT.Bcl.FPCPart.dll
+HRT.Bcl.FPCPartExts.dll
+HRT.Bcl.Geometry.dll
+HRT.Bcl.GlobalVarsManager.dll
+HRT.Bcl.IO.dll
+HRT.Bcl.IOC.dll
+HRT.Bcl.LanguageTool.dll
+HRT.Bcl.License.dll
+HRT.Bcl.Log.dll
+HRT.Bcl.MachineConfiguration.dll
+HRT.Bcl.MachineDiagnoseTools.dll
+HRT.Bcl.MachineService.dll
+HRT.Bcl.MainPagePlugs.dll
+HRT.Bcl.MHost.dll
+HRT.Bcl.MinHook.NET.dll
+HRT.Bcl.Misc.dll
+HRT.Bcl.Moto.dll
+HRT.Bcl.Moto.MotoInovanceAbsMoto.dll
+HRT.Bcl.NozzleAxisStepMovePlugsFactory.dll
+HRT.Bcl.Nozzles.dll
+HRT.Bcl.ProjectManagers.dll
+HRT.Bcl.Resources.dll
+HRT.Bcl.SamrtFactory.dll
+HRT.Bcl.Satellite.dll
+HRT.Bcl.SMTStation.dll
+HRT.Bcl.SMTStationBase.dll
+HRT.Bcl.SMTWarnDB.dll
+HRT.Bcl.SoftCompileOptions.dll
+HRT.Bcl.StateMachine.dll
+HRT.Bcl.StateMachineView.dll
+HRT.Bcl.SystemSetting.dll
+HRT.Bcl.TaskbarNotification.dll
+HRT.Bcl.VersionControl.dll
+
+--- Loaded FAIL ---
+(none)
+
+--- ALL public type FullNames (58) ---
+HRT.Bcl.StateMachine.Branche2DAttribute
+HRT.Bcl.StateMachine.BrancheAttribute
+HRT.Bcl.StateMachine.EnumBranchOptions
+HRT.Bcl.StateMachine.EventList2D`2
+HRT.Bcl.StateMachine.EventState2DItem`2
+HRT.Bcl.StateMachine.EventState2DItem`2+EventStateBranch
+HRT.Bcl.StateMachine.EventState2DItem`2+EventStateBranchItem
+HRT.Bcl.StateMachine.EventStateItem`1
+HRT.Bcl.StateMachine.EventStateItem`1+EventStateBranch
+HRT.Bcl.StateMachine.EventStateItem`1+EventStateBranchItem
+HRT.Bcl.StateMachine.EventStateMachine`1
+HRT.Bcl.StateMachine.EventTaskBase
+HRT.Bcl.StateMachine.FsmMangerBase`1
+HRT.Bcl.StateMachine.FsmMangerBase`2
+HRT.Bcl.StateMachine.FsmMangerBase`3
+HRT.Bcl.StateMachine.FsmNotifyCode
+HRT.Bcl.StateMachine.FsmNotifyEventArgs
+HRT.Bcl.StateMachine.FsmReturnCode
+HRT.Bcl.StateMachine.FsmStateProcAttribute
+HRT.Bcl.StateMachine.IEmbeddedStateMachine
+HRT.Bcl.StateMachine.IEventTask
+HRT.Bcl.StateMachine.IStateMachine`1
+HRT.Bcl.StateMachine.IStateMachine`2
+HRT.Bcl.StateMachine.IStateMachine2D`2
+HRT.Bcl.StateMachine.IStateMachine2D`3
+HRT.Bcl.StateMachine.IStateMachineVisitItem`1
+HRT.Bcl.StateMachine.IStateMachineVisitItem`2
+HRT.Bcl.StateMachine.MetaData.StateItemMetaData
+HRT.Bcl.StateMachine.SeqEventStateMachine`1
+HRT.Bcl.StateMachine.SeqEventStateMachine`2
+HRT.Bcl.StateMachine.SeqEventStateMachine2D`3
+HRT.Bcl.StateMachine.Special.IntSeqEventStateMachine
+HRT.Bcl.StateMachine.Special.IntSeqEventStateMachine2D
+HRT.Bcl.StateMachine.Special.StringSeqEventStateMachine
+HRT.Bcl.StateMachine.Special.StringSeqEventStateMachine2D
+HRT.Bcl.StateMachine.Special.StringSeqEventStateMachineCollection
+HRT.Bcl.StateMachine.State2DChangedEventArgs`2
+HRT.Bcl.StateMachine.StateChangedEventArgs`1
+HRT.Bcl.StateMachine.StateChangedEventHandler`1
+HRT.Bcl.StateMachine.StateMachineBase`1
+HRT.Bcl.StateMachine.StateMachineBase`2
+HRT.Bcl.StateMachine.StateMachineEventArgs`1
+HRT.Bcl.StateMachine.StateMachineException`1
+HRT.Bcl.StateMachine.StateMachineException`2
+HRT.Bcl.StateMachine.StateMachineException`3
+HRT.Bcl.StateMachine.StateMachineExceptionTCause`2
+HRT.Bcl.StateMachine.StateMachineFsmCommentAttribute
+HRT.Bcl.StateMachine.StateMachineStepDefinition2DAttribute
+HRT.Bcl.StateMachine.StateMachineStepDefinitionAttribute
+HRT.Bcl.StateMachine.StateMachineTaskPriority
+HRT.Bcl.StateMachine.SubEventStateMachine.AbstractSubEventStateMachine
+HRT.Bcl.StateMachine.SubEventStateMachine.ANDSubEventStateMachine
+HRT.Bcl.StateMachine.SubEventStateMachine.EnumSubEventCause
+HRT.Bcl.StateMachine.SubEventStateMachine.ISubEventStateMachine
+HRT.Bcl.StateMachine.SubEventStateMachine.ORSubEventStateMachine
+HRT.Bcl.StateMachine.SubEventStateMachine.SubEventCompletedEventArgs
+HRT.Bcl.StateMachine.SubEventStateMachine.SubEventStateMachineRunStatus
+HRT.Bcl.StateMachine.WorkFlowStateMachine`2
+
+--- Detailed types matching /SeqEvent|StringSeq|FsmReturn|Special|AbstractSub|StateChanged|Hierarchical/ ---
+==== TYPE: HRT.Bcl.StateMachine.FsmReturnCode ====
+  IsClass=False IsAbstract=False IsInterface=False IsEnum=True IsSealed=True
+  BaseType: System.Enum
+  Enum values:
+    Continue = 0
+    Next = 1
+    Previous = 2
+    Error = 3
+    Exception = 4
+    UnKnown = 5
+  Methods (DeclaredOnly):
+  Key methods (incl. inherited):
+  Properties (DeclaredOnly + key inherited):
+  Events:
+
+
+==== TYPE: HRT.Bcl.StateMachine.SeqEventStateMachine`1 ====
+  IsClass=True IsAbstract=False IsInterface=False IsEnum=False IsSealed=False
+  BaseType: 
+  Methods (DeclaredOnly):
+    IStateMachine`1 Add(T TEvent, Func`2 stateProc, String eventName, Int32 timeoutMilliSecond)
+    virtual IStateMachine`1 Add(T TEvent, Func`2 stateProc, String eventName)
+    IStateMachine`1 Add(T TEvent, Func`2 stateProc, String eventName, Func`2 timeoutProc, Int32 timeoutMilliSecond)
+    IStateMachine`1 Add(T TEvent, IEventTask eventTask, String eventName)
+    virtual IStateMachine`1 AddLink(T TEvent, Boolean IsLink)
+    Void CheckDuplicate()
+    virtual IStateMachine`1 Clone()
+    virtual Void DebugFsm()
+    virtual Void Dump()
+    Int64 GetSessionElapsedMilliseconds()
+    virtual Void InitializeFromStepDefinition()
+    Void InitializeState(T state)
+    Boolean IsTimeout(Int32 nTimeoutThresholdMilliseconds)
+    Boolean Remove(T TEvent)
+    IStateMachine`1 Replace(T TEvent, Func`2 stateProc, String eventName, Int32 timeoutMilliSecond)
+    virtual IStateMachine`1 Replace(T TEvent, Func`2 stateProc, String eventName)
+    IStateMachine`1 Replace(T TEvent, Func`2 stateProc, String eventName, Func`2 timeoutProc, Int32 timeoutMilliSecond)
+    virtual Void Reset()
+    Void ResetTranslateTimer()
+    virtual Boolean Run()
+    virtual Void TranslateTo(T newState)
+    virtual Void TranslateTo(String newState)
+    virtual Void Visit(Action`1 visit)
+  Key methods (incl. inherited):
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`1]  Add(T TEvent, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] stateProc, string eventName)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`1]  Add(T TEvent, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] stateProc, string eventName, int timeoutMilliSecond)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`1]  Add(T TEvent, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] stateProc, string eventName, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] timeoutProc, int timeoutMilliSecond)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`1]  Add(T TEvent, HRT.Bcl.StateMachine.IEventTask eventTask, string eventName)
+    []  Add(T TEvent, HRT.Bcl.StateMachine.SubEventStateMachine.ISubEventStateMachine subEventStateMachine, string eventName)
+    []  Add(T TEvent, string eventName)
+    [] HRT.Bcl.StateMachine.FsmReturnCode Goto(T newState)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`1] System.Boolean Run()
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`1] System.Void InitializeState(T state)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`1] System.Void Reset()
+  Properties (DeclaredOnly + key inherited):
+    EventStateItem`1 Current {get}
+    T CurrentState {get}
+    String EventName {get}
+    String NextEventName {get}
+    T NextState {get}
+    T PreviousState {get}
+    DateTime TranslateTime {get/set}
+    [inherited HRT.Bcl.StateMachine.SeqEventStateMachine`1]  CurrentState {get}
+  Events:
+     OnEventStateEnter [decl=HRT.Bcl.StateMachine.SeqEventStateMachine`1]
+     OnEventStateLeave [decl=HRT.Bcl.StateMachine.SeqEventStateMachine`1]
+    System.EventHandler`1[[HRT.Bcl.StateMachine.FsmNotifyEventArgs, HRT.Bcl.StateMachine, Version=2025.4.16.1, Culture=neutral, PublicKeyToken=null]] OnFsmNotify [decl=HRT.Bcl.StateMachine.SeqEventStateMachine`1]
+     OnStateChanged [decl=]
+    System.ComponentModel.PropertyChangedEventHandler PropertyChanged [decl=]
+
+
+==== TYPE: HRT.Bcl.StateMachine.SeqEventStateMachine`2 ====
+  IsClass=True IsAbstract=False IsInterface=False IsEnum=False IsSealed=False
+  BaseType: 
+  Methods (DeclaredOnly):
+    virtual IStateMachine`2 Add(T TEvent, Func`2 stateProc, String eventName)
+    IStateMachine`2 Add(T TEvent, Func`2 stateProc, String eventName, Func`2 timeoutProc, Int32 timeoutMilliSecond)
+    IStateMachine`2 Add(T TEvent, Func`2 stateProc, String eventName, Int32 timeoutMilliSecond)
+    IStateMachine`2 Add(T TEvent, IEventTask eventTask, String eventName)
+    virtual IStateMachine`2 AddLink(T TEvent, Boolean IsLink)
+    Void CheckDuplicate()
+    virtual IStateMachine`2 Clone()
+    virtual Void DebugFsm()
+    virtual Void Dump()
+    Int64 GetSessionElapsedMilliseconds()
+    Void InitializeState(T state)
+    Boolean IsTimeout(Int32 nTimeoutThresholdMilliseconds)
+    Boolean Remove(T TEvent)
+    virtual IStateMachine`2 Replace(T TEvent, Func`2 stateProc, String eventName)
+    IStateMachine`2 Replace(T TEvent, Func`2 stateProc, String eventName, Func`2 timeoutProc, Int32 timeoutMilliSecond)
+    IStateMachine`2 Replace(T TEvent, Func`2 stateProc, String eventName, Int32 timeoutMilliSecond)
+    virtual Void Reset()
+    Void ResetTranslateTimer()
+    virtual Boolean Run()
+    virtual Void TranslateTo(T newState)
+    virtual Void TranslateTo(String newState)
+    Boolean TryGetMetaData(T TEvent, StateItemMetaData& metaData)
+    virtual Void Visit(Action`1 visit)
+  Key methods (incl. inherited):
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`2]  Add(T TEvent, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] stateProc, string eventName)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`2]  Add(T TEvent, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] stateProc, string eventName, int timeoutMilliSecond)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`2]  Add(T TEvent, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] stateProc, string eventName, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] timeoutProc, int timeoutMilliSecond)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`2]  Add(T TEvent, HRT.Bcl.StateMachine.IEventTask eventTask, string eventName)
+    []  Add(T TEvent, HRT.Bcl.StateMachine.SubEventStateMachine.ISubEventStateMachine subEventStateMachine, string eventName)
+    []  Add(T TEvent, string eventName)
+    [] HRT.Bcl.StateMachine.FsmReturnCode Goto(T newState)
+    [] HRT.Bcl.StateMachine.FsmReturnCode Goto(string newState)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`2] System.Boolean Run()
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`2] System.Void InitializeState(T state)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`2] System.Void Reset()
+  Properties (DeclaredOnly + key inherited):
+    EventStateItem`1 Current {get}
+    T CurrentState {get}
+    String EventName {get}
+    String NextEventName {get}
+    T NextState {get}
+    T PreviousState {get}
+    DateTime TranslateTime {get/set}
+    [inherited HRT.Bcl.StateMachine.SeqEventStateMachine`2]  CurrentState {get}
+  Events:
+     OnEventStateEnter [decl=HRT.Bcl.StateMachine.SeqEventStateMachine`2]
+     OnEventStateLeave [decl=HRT.Bcl.StateMachine.SeqEventStateMachine`2]
+    System.EventHandler`1[[HRT.Bcl.StateMachine.FsmNotifyEventArgs, HRT.Bcl.StateMachine, Version=2025.4.16.1, Culture=neutral, PublicKeyToken=null]] OnFsmNotify [decl=HRT.Bcl.StateMachine.SeqEventStateMachine`2]
+    System.ComponentModel.PropertyChangedEventHandler PropertyChanged [decl=]
+     StateChanged [decl=]
+
+
+==== TYPE: HRT.Bcl.StateMachine.SeqEventStateMachine2D`3 ====
+  IsClass=True IsAbstract=False IsInterface=False IsEnum=False IsSealed=False
+  BaseType: System.Object
+  Methods (DeclaredOnly):
+    virtual IStateMachine2D`3 Add(TMain TMain, TEvent TEvent, IEventTask eventTask, String eventName)
+    IStateMachine2D`3 Add(TMain TMain, TEvent TEvent, Func`2 stateProc, String eventName, Func`2 timeoutProc, Int32 timeoutMilliSecond, Int32 MaxCallCount, Int32 OutOfCallCountCause)
+    virtual IStateMachine2D`3 Add(TMain TMain, IStateMachine`1 fsm)
+    virtual IStateMachine2D`3 Add(TMain TMain, TEvent TEvent, String eventName)
+    virtual IStateMachine2D`3 Add(TMain TMain, TEvent TEvent, Func`2 stateProc, String eventName)
+    virtual IStateMachine2D`3 Add(TMain TMain, TEvent TEvent, ISubEventStateMachine subEventStateMachine, String eventName)
+    virtual IStateMachine2D`3 AddLink(TMain TMain, TEvent TEvent)
+    virtual IStateMachine2D`3 Clone()
+    Boolean ContainsKey(TMain mainState, TEvent newState)
+    virtual Void DebugFsm()
+    Void Dump()
+    EventState2DItem`2 GetEventStateItem(TMain TMain, TEvent TEvent)
+    Int64 GetSessionElapsedMilliseconds()
+    Void GroupByItemName(String groupItemName, Boolean isGroup, IValueConverter converter)
+    virtual Void InitializeFromStepDefinition()
+    Void InitializeState(TMain mainState, TEvent newState)
+    Void InitializeState()
+    Boolean IsTimeout(Int32 nTimeoutThresholdMilliseconds)
+    virtual Void OnPause()
+    virtual Void OnResume()
+    virtual Void Reset()
+    virtual Boolean Run()
+    virtual Task RunForeverAsync(ThreadPriority taskPriority)
+    Void SendPropertyChangedNotify(String propertyName)
+    Void SetLogger(ILog log)
+    virtual IStateMachine2D`3 Then(TEvent TEvent, Func`2 stateProc, String eventName)
+    virtual FsmReturnCode ThrowError(TCause Cause)
+    virtual Void ThrowException(TCause Cause)
+    virtual String ToString()
+    virtual Void TranslateTo(TMain mainState, TEvent newState)
+    virtual Void TranslateTo(TEvent newState)
+    Void TranslateTo(TMain newMainState)
+    Void TranslateTo(String newState)
+    Boolean TryGetEventStateItem(TMain TMain, TEvent TEvent, EventState2DItem`2& eventStateItem)
+    Boolean TryGetMetaData(TMain TMain, TEvent TEvent, StateItemMetaData& metaData)
+    Boolean TryQueryIsDangling(TMain& currentMainState, TEvent& currentState)
+    Boolean TryTranslateTo(TMain mainState, TEvent newState)
+    Void Visit(Action`1 visit)
+    virtual Void Yield(Int32 milliSeconds)
+  Key methods (incl. inherited):
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3]  Add(TMain TMain, TEvent TEvent, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] stateProc, string eventName)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3]  Add(TMain TMain, TEvent TEvent, HRT.Bcl.StateMachine.SubEventStateMachine.ISubEventStateMachine subEventStateMachine, string eventName)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3]  Add(TMain TMain, TEvent TEvent, HRT.Bcl.StateMachine.IEventTask eventTask, string eventName)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3]  Add(TMain TMain, TEvent TEvent, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] stateProc, string eventName, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] timeoutProc, int timeoutMilliSecond, int MaxCallCount, int OutOfCallCountCause)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3]  Add(TMain TMain, TEvent TEvent, string eventName)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3]  Add(TMain TMain, HRT.Bcl.StateMachine.IStateMachine[TEvent] fsm)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3] System.Boolean Run()
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3] System.Void InitializeState()
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3] System.Void InitializeState(TMain mainState, TEvent newState)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3] System.Void Reset()
+  Properties (DeclaredOnly + key inherited):
+    Int32 CircleId {get/set}
+    TMain CurrentMainState {get/set}
+    TEvent CurrentState {get/set}
+    IEnumerable`1 EventLists {get}
+    String EventName {get/set}
+    IEnumerable`1 Events {get}
+    Byte Id {get/set}
+    Boolean IsDangling {get}
+    Boolean IsEnabled {get/set}
+    Boolean IsLoggerEnabled {get/set}
+    Boolean IsMaster {get/set}
+    Boolean IsMocking {get/set}
+    Boolean IsPause {get/set}
+    Boolean IsRunning {get/set}
+    TCause LastError {get/set}
+    String Name {get/set}
+    String NextEventName {get}
+    TEvent NextState {get}
+    Int32 PauseIdleTime {get/set}
+    DateTime PauseTimeStamp {get/set}
+    Byte PlatformId {get/set}
+    TMain PreviousMainState {get/set}
+    TEvent PreviousState {get/set}
+    Int32 StepIdleTime {get/set}
+    Object Tag {get/set}
+    DateTime TranslateTime {get/set}
+    Int32 YieldIdleTime {get/set}
+    [inherited HRT.Bcl.StateMachine.SeqEventStateMachine2D`3]  CurrentMainState {get/set}
+    [inherited HRT.Bcl.StateMachine.SeqEventStateMachine2D`3]  CurrentState {get/set}
+  Events:
+     OnEventStateEnter [decl=HRT.Bcl.StateMachine.SeqEventStateMachine2D`3]
+     OnEventStateLeave [decl=HRT.Bcl.StateMachine.SeqEventStateMachine2D`3]
+    System.EventHandler`1[[HRT.Bcl.StateMachine.FsmNotifyEventArgs, HRT.Bcl.StateMachine, Version=2025.4.16.1, Culture=neutral, PublicKeyToken=null]] OnFsmNotify [decl=HRT.Bcl.StateMachine.SeqEventStateMachine2D`3]
+     OnStateChanged [decl=HRT.Bcl.StateMachine.SeqEventStateMachine2D`3]
+    System.ComponentModel.PropertyChangedEventHandler PropertyChanged [decl=HRT.Bcl.StateMachine.SeqEventStateMachine2D`3]
+
+
+==== TYPE: HRT.Bcl.StateMachine.Special.IntSeqEventStateMachine ====
+  IsClass=True IsAbstract=False IsInterface=False IsEnum=False IsSealed=False
+  BaseType: HRT.Bcl.StateMachine.SeqEventStateMachine`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]
+  Methods (DeclaredOnly):
+    virtual Void InitializeFromStepDefinition()
+  Key methods (incl. inherited):
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] HRT.Bcl.StateMachine.IStateMachine`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] Add(int TEvent, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] stateProc, string eventName)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] HRT.Bcl.StateMachine.IStateMachine`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] Add(int TEvent, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] stateProc, string eventName, int timeoutMilliSecond)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] HRT.Bcl.StateMachine.IStateMachine`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] Add(int TEvent, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] stateProc, string eventName, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] timeoutProc, int timeoutMilliSecond)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] HRT.Bcl.StateMachine.IStateMachine`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] Add(int TEvent, HRT.Bcl.StateMachine.IEventTask eventTask, string eventName)
+    [HRT.Bcl.StateMachine.StateMachineBase`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] HRT.Bcl.StateMachine.IStateMachine`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] Add(int TEvent, HRT.Bcl.StateMachine.SubEventStateMachine.ISubEventStateMachine subEventStateMachine, string eventName)
+    [HRT.Bcl.StateMachine.StateMachineBase`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] HRT.Bcl.StateMachine.IStateMachine`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] Add(int TEvent, string eventName)
+    [HRT.Bcl.StateMachine.StateMachineBase`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] HRT.Bcl.StateMachine.FsmReturnCode Goto(int newState)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] System.Boolean Run()
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] System.Void InitializeState(int state)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] System.Void Reset()
+  Properties (DeclaredOnly + key inherited):
+    Boolean IsViewTimerEnabled {get/set}
+    [inherited HRT.Bcl.StateMachine.SeqEventStateMachine`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] System.Int32 CurrentState {get}
+  Events:
+    System.Action`1[[HRT.Bcl.StateMachine.IStateMachine`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], HRT.Bcl.StateMachine, Version=2025.4.16.1, Culture=neutral, PublicKeyToken=null]] OnEventStateEnter [decl=HRT.Bcl.StateMachine.SeqEventStateMachine`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]]
+    System.Action`1[[HRT.Bcl.StateMachine.IStateMachine`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], HRT.Bcl.StateMachine, Version=2025.4.16.1, Culture=neutral, PublicKeyToken=null]] OnEventStateLeave [decl=HRT.Bcl.StateMachine.SeqEventStateMachine`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]]
+    System.EventHandler`1[[HRT.Bcl.StateMachine.FsmNotifyEventArgs, HRT.Bcl.StateMachine, Version=2025.4.16.1, Culture=neutral, PublicKeyToken=null]] OnFsmNotify [decl=HRT.Bcl.StateMachine.SeqEventStateMachine`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]]
+    HRT.Bcl.StateMachine.StateChangedEventHandler`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] OnStateChanged [decl=HRT.Bcl.StateMachine.StateMachineBase`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]]
+    System.ComponentModel.PropertyChangedEventHandler PropertyChanged [decl=HRT.Bcl.StateMachine.StateMachineBase`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]]
+
+
+==== TYPE: HRT.Bcl.StateMachine.Special.IntSeqEventStateMachine2D ====
+  IsClass=True IsAbstract=False IsInterface=False IsEnum=False IsSealed=False
+  BaseType: HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]
+  Methods (DeclaredOnly):
+    virtual Void InitializeFromStepDefinition()
+  Key methods (incl. inherited):
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] HRT.Bcl.StateMachine.IStateMachine2D`3[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] Add(int TMain, int TEvent, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] stateProc, string eventName)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] HRT.Bcl.StateMachine.IStateMachine2D`3[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] Add(int TMain, int TEvent, HRT.Bcl.StateMachine.SubEventStateMachine.ISubEventStateMachine subEventStateMachine, string eventName)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] HRT.Bcl.StateMachine.IStateMachine2D`3[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] Add(int TMain, int TEvent, HRT.Bcl.StateMachine.IEventTask eventTask, string eventName)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] HRT.Bcl.StateMachine.IStateMachine2D`3[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] Add(int TMain, int TEvent, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] stateProc, string eventName, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] timeoutProc, int timeoutMilliSecond, int MaxCallCount, int OutOfCallCountCause)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] HRT.Bcl.StateMachine.IStateMachine2D`3[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] Add(int TMain, int TEvent, string eventName)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] HRT.Bcl.StateMachine.IStateMachine2D`3[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] Add(int TMain, HRT.Bcl.StateMachine.IStateMachine[int] fsm)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] System.Boolean Run()
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] System.Void InitializeState()
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] System.Void InitializeState(int mainState, int newState)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] System.Void Reset()
+  Properties (DeclaredOnly + key inherited):
+    [inherited HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] System.Int32 CurrentMainState {get}
+    [inherited HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] System.Int32 CurrentState {get}
+  Events:
+    System.Action`1[[HRT.Bcl.StateMachine.IStateMachine2D`3[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], HRT.Bcl.StateMachine, Version=2025.4.16.1, Culture=neutral, PublicKeyToken=null]] OnEventStateEnter [decl=HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]]
+    System.Action`1[[HRT.Bcl.StateMachine.IStateMachine2D`3[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], HRT.Bcl.StateMachine, Version=2025.4.16.1, Culture=neutral, PublicKeyToken=null]] OnEventStateLeave [decl=HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]]
+    System.EventHandler`1[[HRT.Bcl.StateMachine.FsmNotifyEventArgs, HRT.Bcl.StateMachine, Version=2025.4.16.1, Culture=neutral, PublicKeyToken=null]] OnFsmNotify [decl=HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]]
+    System.EventHandler`1[[HRT.Bcl.StateMachine.State2DChangedEventArgs`2[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], HRT.Bcl.StateMachine, Version=2025.4.16.1, Culture=neutral, PublicKeyToken=null]] OnStateChanged [decl=HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]]
+    System.ComponentModel.PropertyChangedEventHandler PropertyChanged [decl=HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]]
+
+
+==== TYPE: HRT.Bcl.StateMachine.Special.StringSeqEventStateMachine ====
+  IsClass=True IsAbstract=False IsInterface=False IsEnum=False IsSealed=False
+  BaseType: HRT.Bcl.StateMachine.SeqEventStateMachine`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]
+  Methods (DeclaredOnly):
+    Void CreateDebugSampleData()
+    virtual Void InitializeFromStepDefinition()
+  Key methods (incl. inherited):
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] HRT.Bcl.StateMachine.IStateMachine`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] Add(string TEvent, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] stateProc, string eventName)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] HRT.Bcl.StateMachine.IStateMachine`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] Add(string TEvent, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] stateProc, string eventName, int timeoutMilliSecond)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] HRT.Bcl.StateMachine.IStateMachine`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] Add(string TEvent, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] stateProc, string eventName, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] timeoutProc, int timeoutMilliSecond)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] HRT.Bcl.StateMachine.IStateMachine`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] Add(string TEvent, HRT.Bcl.StateMachine.IEventTask eventTask, string eventName)
+    [HRT.Bcl.StateMachine.StateMachineBase`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] HRT.Bcl.StateMachine.IStateMachine`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] Add(string TEvent, HRT.Bcl.StateMachine.SubEventStateMachine.ISubEventStateMachine subEventStateMachine, string eventName)
+    [HRT.Bcl.StateMachine.StateMachineBase`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] HRT.Bcl.StateMachine.IStateMachine`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] Add(string TEvent, string eventName)
+    [HRT.Bcl.StateMachine.StateMachineBase`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] HRT.Bcl.StateMachine.FsmReturnCode Goto(string newState)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] System.Boolean Run()
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] System.Void InitializeState(string state)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] System.Void Reset()
+  Properties (DeclaredOnly + key inherited):
+    Boolean IsViewTimerEnabled {get/set}
+    [inherited HRT.Bcl.StateMachine.SeqEventStateMachine`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] System.String CurrentState {get}
+  Events:
+    System.Action`1[[HRT.Bcl.StateMachine.IStateMachine`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], HRT.Bcl.StateMachine, Version=2025.4.16.1, Culture=neutral, PublicKeyToken=null]] OnEventStateEnter [decl=HRT.Bcl.StateMachine.SeqEventStateMachine`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]]
+    System.Action`1[[HRT.Bcl.StateMachine.IStateMachine`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], HRT.Bcl.StateMachine, Version=2025.4.16.1, Culture=neutral, PublicKeyToken=null]] OnEventStateLeave [decl=HRT.Bcl.StateMachine.SeqEventStateMachine`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]]
+    System.EventHandler`1[[HRT.Bcl.StateMachine.FsmNotifyEventArgs, HRT.Bcl.StateMachine, Version=2025.4.16.1, Culture=neutral, PublicKeyToken=null]] OnFsmNotify [decl=HRT.Bcl.StateMachine.SeqEventStateMachine`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]]
+    HRT.Bcl.StateMachine.StateChangedEventHandler`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] OnStateChanged [decl=HRT.Bcl.StateMachine.StateMachineBase`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]]
+    System.ComponentModel.PropertyChangedEventHandler PropertyChanged [decl=HRT.Bcl.StateMachine.StateMachineBase`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]]
+
+
+==== TYPE: HRT.Bcl.StateMachine.Special.StringSeqEventStateMachine2D ====
+  IsClass=True IsAbstract=False IsInterface=False IsEnum=False IsSealed=False
+  BaseType: HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]
+  Methods (DeclaredOnly):
+    Void CreateDebugSampleData()
+    virtual Void InitializeFromStepDefinition()
+  Key methods (incl. inherited):
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] HRT.Bcl.StateMachine.IStateMachine2D`3[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] Add(string TMain, string TEvent, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] stateProc, string eventName)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] HRT.Bcl.StateMachine.IStateMachine2D`3[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] Add(string TMain, string TEvent, HRT.Bcl.StateMachine.SubEventStateMachine.ISubEventStateMachine subEventStateMachine, string eventName)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] HRT.Bcl.StateMachine.IStateMachine2D`3[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] Add(string TMain, string TEvent, HRT.Bcl.StateMachine.IEventTask eventTask, string eventName)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] HRT.Bcl.StateMachine.IStateMachine2D`3[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] Add(string TMain, string TEvent, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] stateProc, string eventName, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] timeoutProc, int timeoutMilliSecond, int MaxCallCount, int OutOfCallCountCause)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] HRT.Bcl.StateMachine.IStateMachine2D`3[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] Add(string TMain, string TEvent, string eventName)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] HRT.Bcl.StateMachine.IStateMachine2D`3[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] Add(string TMain, HRT.Bcl.StateMachine.IStateMachine[string] fsm)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] System.Boolean Run()
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] System.Void InitializeState()
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] System.Void InitializeState(string mainState, string newState)
+    [HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] System.Void Reset()
+  Properties (DeclaredOnly + key inherited):
+    [inherited HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] System.String CurrentMainState {get}
+    [inherited HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]] System.String CurrentState {get}
+  Events:
+    System.Action`1[[HRT.Bcl.StateMachine.IStateMachine2D`3[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], HRT.Bcl.StateMachine, Version=2025.4.16.1, Culture=neutral, PublicKeyToken=null]] OnEventStateEnter [decl=HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]]
+    System.Action`1[[HRT.Bcl.StateMachine.IStateMachine2D`3[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], HRT.Bcl.StateMachine, Version=2025.4.16.1, Culture=neutral, PublicKeyToken=null]] OnEventStateLeave [decl=HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]]
+    System.EventHandler`1[[HRT.Bcl.StateMachine.FsmNotifyEventArgs, HRT.Bcl.StateMachine, Version=2025.4.16.1, Culture=neutral, PublicKeyToken=null]] OnFsmNotify [decl=HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]]
+    System.EventHandler`1[[HRT.Bcl.StateMachine.State2DChangedEventArgs`2[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], HRT.Bcl.StateMachine, Version=2025.4.16.1, Culture=neutral, PublicKeyToken=null]] OnStateChanged [decl=HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]]
+    System.ComponentModel.PropertyChangedEventHandler PropertyChanged [decl=HRT.Bcl.StateMachine.SeqEventStateMachine2D`3[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]]
+
+
+==== TYPE: HRT.Bcl.StateMachine.Special.StringSeqEventStateMachineCollection ====
+  IsClass=True IsAbstract=False IsInterface=False IsEnum=False IsSealed=True
+  BaseType: System.Object
+  Methods (DeclaredOnly):
+    virtual Void Add(StringSeqEventStateMachine fsm)
+    virtual Void Clear()
+    virtual Boolean Contains(StringSeqEventStateMachine fsm)
+    virtual Void CopyTo(StringSeqEventStateMachine[] array, Int32 arrayIndex)
+    virtual IEnumerator`1 GetEnumerator()
+    virtual Boolean Remove(StringSeqEventStateMachine fsm)
+  Key methods (incl. inherited):
+    [HRT.Bcl.StateMachine.Special.StringSeqEventStateMachineCollection] System.Void Add(HRT.Bcl.StateMachine.Special.StringSeqEventStateMachine fsm)
+  Properties (DeclaredOnly + key inherited):
+    Int32 Count {get}
+    Boolean HasItem {get}
+    Boolean IsReadOnly {get}
+  Events:
+
+
+==== TYPE: HRT.Bcl.StateMachine.StateChangedEventArgs`1 ====
+  IsClass=True IsAbstract=False IsInterface=False IsEnum=False IsSealed=False
+  BaseType: System.EventArgs
+  Methods (DeclaredOnly):
+    virtual String ToString()
+  Key methods (incl. inherited):
+  Properties (DeclaredOnly + key inherited):
+    T NewState {get}
+    T OldState {get}
+  Events:
+
+
+==== TYPE: HRT.Bcl.StateMachine.StateChangedEventHandler`1 ====
+  IsClass=True IsAbstract=False IsInterface=False IsEnum=False IsSealed=True
+  BaseType: System.MulticastDelegate
+  Methods (DeclaredOnly):
+    virtual IAsyncResult BeginInvoke(Object sender, StateChangedEventArgs`1 e, AsyncCallback callback, Object object)
+    virtual Void EndInvoke(IAsyncResult result)
+    virtual Void Invoke(Object sender, StateChangedEventArgs`1 e)
+  Key methods (incl. inherited):
+  Properties (DeclaredOnly + key inherited):
+  Events:
+
+
+==== TYPE: HRT.Bcl.StateMachine.SubEventStateMachine.AbstractSubEventStateMachine ====
+  IsClass=True IsAbstract=True IsInterface=False IsEnum=False IsSealed=False
+  BaseType: System.Object
+  Methods (DeclaredOnly):
+    virtual Void DebugFsm()
+    virtual Void Reset()
+    virtual Boolean Run()
+  Key methods (incl. inherited):
+    [HRT.Bcl.StateMachine.SubEventStateMachine.AbstractSubEventStateMachine] System.Boolean Run()
+    [HRT.Bcl.StateMachine.SubEventStateMachine.AbstractSubEventStateMachine] System.Void Reset()
+  Properties (DeclaredOnly + key inherited):
+    Boolean IsCompleted {get/set}
+    Boolean IsDominant {get/set}
+    String Name {get/set}
+    SubEventStateMachineRunStatus Status {get/set}
+  Events:
+    System.EventHandler`1[[HRT.Bcl.StateMachine.SubEventStateMachine.SubEventCompletedEventArgs, HRT.Bcl.StateMachine, Version=2025.4.16.1, Culture=neutral, PublicKeyToken=null]] OnCompleted [decl=HRT.Bcl.StateMachine.SubEventStateMachine.AbstractSubEventStateMachine]
+    System.EventHandler OnInitialized [decl=HRT.Bcl.StateMachine.SubEventStateMachine.AbstractSubEventStateMachine]
+
+
+--- Extra: types named *StateMachine* ---
+==== TYPE: HRT.Bcl.StateMachine.EventStateMachine`1 ====
+  IsClass=True IsAbstract=False IsInterface=False IsEnum=False IsSealed=False
+  BaseType: 
+  Methods (DeclaredOnly):
+    virtual IStateMachine`1 Add(T TEvent, Func`2 stateProc, String eventName)
+    IStateMachine`1 Add(T TEvent, Func`2 stateProc, String eventName, Func`2 timeoutProc, Int32 timeoutMilliSecond)
+    virtual IStateMachine`1 AddLink(T TEvent, Boolean IsLink)
+    virtual IStateMachine`1 Clone()
+    virtual Void Dump()
+    Void InitializeState(T state)
+    Boolean IsTimeout(Int32 nTimeoutThresholdMilliseconds)
+    virtual IStateMachine`1 Replace(T TEvent, Func`2 stateProc, String eventName)
+    Void ResetTranslateTimer()
+    virtual Boolean Run()
+    virtual Void TranslateTo(T newState)
+    virtual Void Visit(Action`1 visit)
+  Key methods (incl. inherited):
+    [HRT.Bcl.StateMachine.EventStateMachine`1]  Add(T TEvent, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] stateProc, string eventName)
+    [HRT.Bcl.StateMachine.EventStateMachine`1]  Add(T TEvent, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] stateProc, string eventName, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] timeoutProc, int timeoutMilliSecond)
+    []  Add(T TEvent, HRT.Bcl.StateMachine.SubEventStateMachine.ISubEventStateMachine subEventStateMachine, string eventName)
+    []  Add(T TEvent, string eventName)
+    [] HRT.Bcl.StateMachine.FsmReturnCode Goto(T newState)
+    [HRT.Bcl.StateMachine.EventStateMachine`1] System.Boolean Run()
+    [HRT.Bcl.StateMachine.EventStateMachine`1] System.Void InitializeState(T state)
+    [] System.Void Reset()
+  Properties (DeclaredOnly + key inherited):
+    String EventName {get}
+    DateTime TranslateTime {get/set}
+    [inherited ]  CurrentState {get/set}
+  Events:
+     OnEventStateEnter [decl=HRT.Bcl.StateMachine.EventStateMachine`1]
+     OnEventStateLeave [decl=HRT.Bcl.StateMachine.EventStateMachine`1]
+     OnStateChanged [decl=]
+    System.ComponentModel.PropertyChangedEventHandler PropertyChanged [decl=]
+
+
+==== TYPE: HRT.Bcl.StateMachine.IEmbeddedStateMachine ====
+  IsClass=False IsAbstract=True IsInterface=True IsEnum=False IsSealed=False
+  BaseType: (null)
+  Methods (DeclaredOnly):
+    virtual abstract FsmReturnCode Run()
+  Key methods (incl. inherited):
+    [HRT.Bcl.StateMachine.IEmbeddedStateMachine] HRT.Bcl.StateMachine.FsmReturnCode Run()
+  Properties (DeclaredOnly + key inherited):
+  Events:
+
+
+==== TYPE: HRT.Bcl.StateMachine.IStateMachine`1 ====
+  IsClass=False IsAbstract=True IsInterface=True IsEnum=False IsSealed=False
+  BaseType: (null)
+  Methods (DeclaredOnly):
+    virtual abstract IStateMachine`1 Add(T TEvent, ISubEventStateMachine subEventStateMachine, String eventName)
+    virtual abstract IStateMachine`1 Add(T TEvent, Func`2 stateProc, String eventName)
+    virtual abstract IStateMachine`1 AddLink(T TEvent, Boolean IsLink)
+    virtual abstract IStateMachine`1 Clone()
+    virtual abstract Void DebugFsm()
+    virtual abstract Void Dump()
+    virtual abstract FsmReturnCode Goto(T newState)
+    virtual abstract Void OnPause()
+    virtual abstract Void OnResume()
+    virtual abstract IStateMachine`1 Replace(T TEvent, Func`2 stateProc, String eventName)
+    virtual abstract Void Reset()
+    virtual abstract Boolean Run()
+    virtual abstract Task RunForeverAsync(ThreadPriority taskPriority)
+    virtual abstract FsmReturnCode ThrowError(Int32 Cause)
+    virtual abstract Void ThrowException(Int32 Cause)
+    virtual abstract Void TranslateTo(T newState)
+    virtual abstract Void Visit(Action`1 visit)
+    virtual abstract Void Yield(Int32 milliSeconds)
+  Key methods (incl. inherited):
+    [HRT.Bcl.StateMachine.IStateMachine`1] HRT.Bcl.StateMachine.IStateMachine`1 Add(T TEvent, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] stateProc, string eventName)
+    [HRT.Bcl.StateMachine.IStateMachine`1] HRT.Bcl.StateMachine.IStateMachine`1 Add(T TEvent, HRT.Bcl.StateMachine.SubEventStateMachine.ISubEventStateMachine subEventStateMachine, string eventName)
+    [HRT.Bcl.StateMachine.IStateMachine`1] HRT.Bcl.StateMachine.FsmReturnCode Goto(T newState)
+    [HRT.Bcl.StateMachine.IStateMachine`1] System.Boolean Run()
+    [HRT.Bcl.StateMachine.IStateMachine`1] System.Void Reset()
+  Properties (DeclaredOnly + key inherited):
+    Int32 CircleId {get/set}
+    T CurrentState {get}
+    String EventName {get}
+    Int32 Id {get/set}
+    Boolean IsEnabled {get/set}
+    Boolean IsLoggerEnabled {get/set}
+    Boolean IsMocking {get/set}
+    Boolean IsPause {get/set}
+    Boolean IsRunning {get/set}
+    String Name {get/set}
+    T PreviousState {get}
+    Object Tag {get/set}
+    [inherited HRT.Bcl.StateMachine.IStateMachine`1]  CurrentState {get}
+  Events:
+     OnStateChanged [decl=HRT.Bcl.StateMachine.IStateMachine`1]
+
+
+==== TYPE: HRT.Bcl.StateMachine.IStateMachine`2 ====
+  IsClass=False IsAbstract=True IsInterface=True IsEnum=False IsSealed=False
+  BaseType: (null)
+  Methods (DeclaredOnly):
+    virtual abstract IStateMachine`2 Add(T TEvent, ISubEventStateMachine subEventStateMachine, String eventName)
+    virtual abstract IStateMachine`2 Add(T TEvent, Func`2 stateProc, String eventName)
+    virtual abstract IStateMachine`2 AddLink(T TEvent, Boolean IsLink)
+    virtual abstract IStateMachine`2 Clone()
+    virtual abstract Void DebugFsm()
+    virtual abstract Void Dump()
+    virtual abstract FsmReturnCode Goto(T newState)
+    virtual abstract FsmReturnCode Goto(String newState)
+    virtual abstract Void OnPause()
+    virtual abstract Void OnResume()
+    virtual abstract IStateMachine`2 Replace(T TEvent, Func`2 stateProc, String eventName)
+    virtual abstract Void Reset()
+    virtual abstract Boolean Run()
+    virtual abstract Task RunForeverAsync()
+    virtual abstract FsmReturnCode ThrowError(TCause Cause)
+    virtual abstract Void ThrowException(TCause Cause)
+    virtual abstract Void TranslateTo(T newState)
+    virtual abstract Void TranslateTo(String newState)
+    virtual abstract Void Visit(Action`1 visit)
+    virtual abstract Void Yield(Int32 milliSeconds)
+  Key methods (incl. inherited):
+    [HRT.Bcl.StateMachine.IStateMachine`2] HRT.Bcl.StateMachine.IStateMachine`2 Add(T TEvent, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] stateProc, string eventName)
+    [HRT.Bcl.StateMachine.IStateMachine`2] HRT.Bcl.StateMachine.IStateMachine`2 Add(T TEvent, HRT.Bcl.StateMachine.SubEventStateMachine.ISubEventStateMachine subEventStateMachine, string eventName)
+    [HRT.Bcl.StateMachine.IStateMachine`2] HRT.Bcl.StateMachine.FsmReturnCode Goto(T newState)
+    [HRT.Bcl.StateMachine.IStateMachine`2] HRT.Bcl.StateMachine.FsmReturnCode Goto(string newState)
+    [HRT.Bcl.StateMachine.IStateMachine`2] System.Boolean Run()
+    [HRT.Bcl.StateMachine.IStateMachine`2] System.Void Reset()
+  Properties (DeclaredOnly + key inherited):
+    Int32 CircleId {get/set}
+    T CurrentState {get}
+    String EventName {get}
+    Int32 Id {get/set}
+    Boolean IsEnabled {get/set}
+    Boolean IsLoggerEnabled {get/set}
+    Boolean IsMocking {get/set}
+    Boolean IsPause {get/set}
+    Boolean IsRunning {get/set}
+    String Name {get/set}
+    T PreviousState {get}
+    Object Tag {get/set}
+    [inherited HRT.Bcl.StateMachine.IStateMachine`2]  CurrentState {get}
+  Events:
+     StateChanged [decl=HRT.Bcl.StateMachine.IStateMachine`2]
+
+
+==== TYPE: HRT.Bcl.StateMachine.IStateMachine2D`2 ====
+  IsClass=False IsAbstract=True IsInterface=True IsEnum=False IsSealed=False
+  BaseType: (null)
+  Methods (DeclaredOnly):
+    virtual abstract IStateMachine2D`2 Add(TMain TMain, TEvent TEvent, Func`2 stateProc, String eventName)
+    virtual abstract IStateMachine2D`2 Add(TMain TMain, IStateMachine`1 fsm)
+    virtual abstract IStateMachine2D`2 Add(TMain TMain, TEvent TEvent, ISubEventStateMachine subEventStateMachine, String eventName)
+    virtual abstract IStateMachine2D`2 AddLink(TMain TMain, TEvent TEvent)
+    virtual abstract IStateMachine2D`2 Clone()
+    virtual abstract Void DebugFsm()
+    virtual abstract Void OnPause()
+    virtual abstract Void OnResume()
+    virtual abstract Void Reset()
+    virtual abstract Boolean Run()
+    virtual abstract Task RunForeverAsync(ThreadPriority taskPriority)
+    virtual abstract IStateMachine2D`2 Then(TEvent TEvent, Func`2 stateProc, String eventName)
+    virtual abstract FsmReturnCode ThrowError(Int32 Cause)
+    virtual abstract Void ThrowException(Int32 Cause)
+    virtual abstract Void TranslateTo(TMain mainState, TEvent newState)
+    virtual abstract Void TranslateTo(TEvent newState)
+    virtual abstract Void Yield(Int32 milliSeconds)
+  Key methods (incl. inherited):
+    [HRT.Bcl.StateMachine.IStateMachine2D`2] HRT.Bcl.StateMachine.IStateMachine2D`2 Add(TMain TMain, TEvent TEvent, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] stateProc, string eventName)
+    [HRT.Bcl.StateMachine.IStateMachine2D`2] HRT.Bcl.StateMachine.IStateMachine2D`2 Add(TMain TMain, TEvent TEvent, HRT.Bcl.StateMachine.SubEventStateMachine.ISubEventStateMachine subEventStateMachine, string eventName)
+    [HRT.Bcl.StateMachine.IStateMachine2D`2] HRT.Bcl.StateMachine.IStateMachine2D`2 Add(TMain TMain, HRT.Bcl.StateMachine.IStateMachine[TEvent] fsm)
+    [HRT.Bcl.StateMachine.IStateMachine2D`2] System.Boolean Run()
+    [HRT.Bcl.StateMachine.IStateMachine2D`2] System.Void Reset()
+  Properties (DeclaredOnly + key inherited):
+    Int32 CircleId {get/set}
+    TMain CurrentMainState {get}
+    TEvent CurrentState {get}
+    String EventName {get}
+    Byte Id {get/set}
+    Boolean IsEnabled {get/set}
+    Boolean IsLoggerEnabled {get/set}
+    Boolean IsMocking {get/set}
+    Boolean IsPause {get/set}
+    Boolean IsRunning {get/set}
+    String Name {get/set}
+    TMain PreviousMainState {get}
+    TEvent PreviousState {get}
+    Object Tag {get/set}
+    [inherited HRT.Bcl.StateMachine.IStateMachine2D`2]  CurrentMainState {get}
+    [inherited HRT.Bcl.StateMachine.IStateMachine2D`2]  CurrentState {get}
+  Events:
+
+
+==== TYPE: HRT.Bcl.StateMachine.IStateMachine2D`3 ====
+  IsClass=False IsAbstract=True IsInterface=True IsEnum=False IsSealed=False
+  BaseType: (null)
+  Methods (DeclaredOnly):
+    virtual abstract IStateMachine2D`3 Add(TMain TMain, TEvent TEvent, IEventTask eventTask, String eventName)
+    virtual abstract IStateMachine2D`3 Add(TMain TMain, IStateMachine`1 fsm)
+    virtual abstract IStateMachine2D`3 Add(TMain TMain, TEvent TEvent, ISubEventStateMachine subEventStateMachine, String eventName)
+    virtual abstract IStateMachine2D`3 Add(TMain TMain, TEvent TEvent, Func`2 stateProc, String eventName)
+    virtual abstract IStateMachine2D`3 AddLink(TMain TMain, TEvent TEvent)
+    virtual abstract IStateMachine2D`3 Clone()
+    virtual abstract Void DebugFsm()
+    virtual abstract Void OnPause()
+    virtual abstract Void OnResume()
+    virtual abstract Void Reset()
+    virtual abstract Boolean Run()
+    virtual abstract Task RunForeverAsync(ThreadPriority taskPriority)
+    virtual abstract IStateMachine2D`3 Then(TEvent TEvent, Func`2 stateProc, String eventName)
+    virtual abstract FsmReturnCode ThrowError(TCause Cause)
+    virtual abstract Void ThrowException(TCause Cause)
+    virtual abstract Void TranslateTo(TMain mainState, TEvent newState)
+    virtual abstract Void TranslateTo(TEvent newState)
+    virtual abstract Void Yield(Int32 milliSeconds)
+  Key methods (incl. inherited):
+    [HRT.Bcl.StateMachine.IStateMachine2D`3] HRT.Bcl.StateMachine.IStateMachine2D`3 Add(TMain TMain, TEvent TEvent, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] stateProc, string eventName)
+    [HRT.Bcl.StateMachine.IStateMachine2D`3] HRT.Bcl.StateMachine.IStateMachine2D`3 Add(TMain TMain, TEvent TEvent, HRT.Bcl.StateMachine.SubEventStateMachine.ISubEventStateMachine subEventStateMachine, string eventName)
+    [HRT.Bcl.StateMachine.IStateMachine2D`3] HRT.Bcl.StateMachine.IStateMachine2D`3 Add(TMain TMain, TEvent TEvent, HRT.Bcl.StateMachine.IEventTask eventTask, string eventName)
+    [HRT.Bcl.StateMachine.IStateMachine2D`3] HRT.Bcl.StateMachine.IStateMachine2D`3 Add(TMain TMain, HRT.Bcl.StateMachine.IStateMachine[TEvent] fsm)
+    [HRT.Bcl.StateMachine.IStateMachine2D`3] System.Boolean Run()
+    [HRT.Bcl.StateMachine.IStateMachine2D`3] System.Void Reset()
+  Properties (DeclaredOnly + key inherited):
+    Int32 CircleId {get/set}
+    TMain CurrentMainState {get}
+    TEvent CurrentState {get}
+    IEnumerable`1 EventLists {get}
+    String EventName {get}
+    IEnumerable`1 Events {get}
+    Byte Id {get/set}
+    Boolean IsEnabled {get/set}
+    Boolean IsLoggerEnabled {get/set}
+    Boolean IsMocking {get/set}
+    Boolean IsPause {get/set}
+    Boolean IsRunning {get/set}
+    String Name {get/set}
+    TMain PreviousMainState {get}
+    TEvent PreviousState {get}
+    Object Tag {get/set}
+    [inherited HRT.Bcl.StateMachine.IStateMachine2D`3]  CurrentMainState {get}
+    [inherited HRT.Bcl.StateMachine.IStateMachine2D`3]  CurrentState {get}
+  Events:
+    System.EventHandler`1[[HRT.Bcl.StateMachine.FsmNotifyEventArgs, HRT.Bcl.StateMachine, Version=2025.4.16.1, Culture=neutral, PublicKeyToken=null]] OnFsmNotify [decl=HRT.Bcl.StateMachine.IStateMachine2D`3]
+     OnStateChanged [decl=HRT.Bcl.StateMachine.IStateMachine2D`3]
+
+
+==== TYPE: HRT.Bcl.StateMachine.IStateMachineVisitItem`1 ====
+  IsClass=False IsAbstract=False IsInterface=False IsEnum=False IsSealed=True
+  BaseType: System.ValueType
+  Methods (DeclaredOnly):
+  Key methods (incl. inherited):
+  Properties (DeclaredOnly + key inherited):
+    String Description {get/set}
+    T Event {get/set}
+    StateItemMetaData MetaData {get/set}
+    String Name {get/set}
+    Func`2 StateProc {get/set}
+    Func`2 TimeoutProc {get/set}
+  Events:
+
+
+==== TYPE: HRT.Bcl.StateMachine.IStateMachineVisitItem`2 ====
+  IsClass=False IsAbstract=False IsInterface=False IsEnum=False IsSealed=True
+  BaseType: System.ValueType
+  Methods (DeclaredOnly):
+  Key methods (incl. inherited):
+  Properties (DeclaredOnly + key inherited):
+    String Description {get/set}
+    TEvent Event {get/set}
+    TMain Main {get/set}
+    StateItemMetaData MetaData {get/set}
+    String Name {get/set}
+    Func`2 StateProc {get/set}
+    Func`2 TimeoutProc {get/set}
+  Events:
+
+
+==== TYPE: HRT.Bcl.StateMachine.StateMachineBase`1 ====
+  IsClass=True IsAbstract=True IsInterface=False IsEnum=False IsSealed=False
+  BaseType: System.Object
+  Methods (DeclaredOnly):
+    virtual IStateMachine`1 Add(T TEvent, ISubEventStateMachine subEventStateMachine, String eventName)
+    virtual IStateMachine`1 Add(T TEvent, Func`2 stateProc, String eventName)
+    virtual IStateMachine`1 Add(T TEvent, String eventName)
+    virtual IStateMachine`1 AddLink(T TEvent, Boolean IsLink)
+    Void Clear()
+    virtual IStateMachine`1 Clone()
+    virtual Void DebugFsm()
+    virtual Void Dump()
+    EventStateItem`1 GetEventStateItem(T Event)
+    virtual FsmReturnCode Goto(T newState)
+    virtual Void OnPause()
+    virtual Void OnResume()
+    virtual IStateMachine`1 Replace(T TEvent, Func`2 stateProc, String eventName)
+    virtual Void Reset()
+    virtual Boolean Run()
+    virtual Task RunForeverAsync(ThreadPriority taskPriority)
+    Void SendPropertyChanged(String propertyName)
+    Void SendPropertyChanged()
+    Void SetLogger(ILog log)
+    virtual FsmReturnCode ThrowError(Int32 Cause)
+    virtual Void ThrowException(Int32 Cause)
+    virtual String ToString()
+    virtual Void TranslateTo(T newState)
+    virtual Void TranslateTo(String newState)
+    Boolean TryGetEventStateItem(T Event, EventStateItem`1& eventStateItem)
+    Boolean TryQueryIsDangling(String& stateName)
+    virtual Void Visit(Action`1 visit)
+    virtual Void Yield(Int32 milliSeconds)
+  Key methods (incl. inherited):
+    [HRT.Bcl.StateMachine.StateMachineBase`1]  Add(T TEvent, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] stateProc, string eventName)
+    [HRT.Bcl.StateMachine.StateMachineBase`1]  Add(T TEvent, HRT.Bcl.StateMachine.SubEventStateMachine.ISubEventStateMachine subEventStateMachine, string eventName)
+    [HRT.Bcl.StateMachine.StateMachineBase`1]  Add(T TEvent, string eventName)
+    [HRT.Bcl.StateMachine.StateMachineBase`1] HRT.Bcl.StateMachine.FsmReturnCode Goto(T newState)
+    [HRT.Bcl.StateMachine.StateMachineBase`1] System.Boolean Run()
+    [HRT.Bcl.StateMachine.StateMachineBase`1] System.Void Reset()
+  Properties (DeclaredOnly + key inherited):
+    Int32 CircleId {get/set}
+    T CurrentState {get/set}
+    T CurrentStateFrom {get/set}
+    String EventName {get}
+    IEnumerable`1 Events {get}
+    Boolean HasItems {get}
+    Int32 Id {get/set}
+    Boolean IsDangling {get}
+    Boolean IsEnabled {get/set}
+    Boolean IsLoggerEnabled {get/set}
+    Boolean IsMaster {get/set}
+    Boolean IsMocking {get/set}
+    Boolean IsPause {get/set}
+    Boolean IsRunning {get/set}
+    Int32 LastError {get/set}
+    String Name {get/set}
+    Int32 PauseIdleTime {get/set}
+    DateTime PauseTimeStamp {get/set}
+    T PreviousState {get/set}
+    Int32 StepIdleTime {get/set}
+    Object Tag {get/set}
+    Int32 YieldIdleTime {get/set}
+    [inherited HRT.Bcl.StateMachine.StateMachineBase`1]  CurrentState {get/set}
+  Events:
+     OnStateChanged [decl=HRT.Bcl.StateMachine.StateMachineBase`1]
+    System.ComponentModel.PropertyChangedEventHandler PropertyChanged [decl=HRT.Bcl.StateMachine.StateMachineBase`1]
+
+
+==== TYPE: HRT.Bcl.StateMachine.StateMachineBase`2 ====
+  IsClass=True IsAbstract=True IsInterface=False IsEnum=False IsSealed=False
+  BaseType: System.Object
+  Methods (DeclaredOnly):
+    virtual IStateMachine`2 Add(T TEvent, ISubEventStateMachine subEventStateMachine, String eventName)
+    virtual IStateMachine`2 Add(T TEvent, Func`2 stateProc, String eventName)
+    virtual IStateMachine`2 Add(T TEvent, String eventName)
+    virtual IStateMachine`2 AddLink(T TEvent, Boolean IsLink)
+    Void Clear()
+    virtual IStateMachine`2 Clone()
+    virtual Void DebugFsm()
+    virtual Void Dump()
+    EventStateItem`1 GetEventStateItem(T Event)
+    virtual FsmReturnCode Goto(String newState)
+    virtual FsmReturnCode Goto(T newState)
+    virtual Void OnPause()
+    virtual Void OnResume()
+    virtual IStateMachine`2 Replace(T TEvent, Func`2 stateProc, String eventName)
+    virtual Void Reset()
+    virtual Boolean Run()
+    virtual Task RunForeverAsync()
+    Void SetLogger(ILog log)
+    virtual FsmReturnCode ThrowError(TCause Cause)
+    virtual Void ThrowException(TCause Cause)
+    virtual String ToString()
+    virtual Void TranslateTo(T newState)
+    virtual Void TranslateTo(String newState)
+    Boolean TryGetEventStateItem(T Event, EventStateItem`1& eventStateItem)
+    Boolean TryQueryIsDangling(String& stateName)
+    virtual Void Visit(Action`1 visit)
+    virtual Void Yield(Int32 milliSeconds)
+  Key methods (incl. inherited):
+    [HRT.Bcl.StateMachine.StateMachineBase`2]  Add(T TEvent, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] stateProc, string eventName)
+    [HRT.Bcl.StateMachine.StateMachineBase`2]  Add(T TEvent, HRT.Bcl.StateMachine.SubEventStateMachine.ISubEventStateMachine subEventStateMachine, string eventName)
+    [HRT.Bcl.StateMachine.StateMachineBase`2]  Add(T TEvent, string eventName)
+    [HRT.Bcl.StateMachine.StateMachineBase`2] HRT.Bcl.StateMachine.FsmReturnCode Goto(T newState)
+    [HRT.Bcl.StateMachine.StateMachineBase`2] HRT.Bcl.StateMachine.FsmReturnCode Goto(string newState)
+    [HRT.Bcl.StateMachine.StateMachineBase`2] System.Boolean Run()
+    [HRT.Bcl.StateMachine.StateMachineBase`2] System.Void Reset()
+  Properties (DeclaredOnly + key inherited):
+    Int32 CircleId {get/set}
+    T CurrentState {get/set}
+    T CurrentStateFrom {get/set}
+    String EventName {get}
+    IEnumerable`1 Events {get}
+    Int32 Id {get/set}
+    Boolean IsDangling {get}
+    Boolean IsEnabled {get/set}
+    Boolean IsLoggerEnabled {get/set}
+    Boolean IsMaster {get/set}
+    Boolean IsMocking {get/set}
+    Boolean IsPause {get/set}
+    Boolean IsRunning {get/set}
+    TCause LastError {get/set}
+    String Name {get/set}
+    T NextState {get/set}
+    Int32 PauseIdleTime {get/set}
+    DateTime PauseTimeStamp {get/set}
+    T PreviousState {get/set}
+    Object Tag {get/set}
+    Int32 YieldIdleTime {get/set}
+    [inherited HRT.Bcl.StateMachine.StateMachineBase`2]  CurrentState {get/set}
+  Events:
+    System.ComponentModel.PropertyChangedEventHandler PropertyChanged [decl=HRT.Bcl.StateMachine.StateMachineBase`2]
+     StateChanged [decl=HRT.Bcl.StateMachine.StateMachineBase`2]
+
+
+==== TYPE: HRT.Bcl.StateMachine.StateMachineEventArgs`1 ====
+  IsClass=True IsAbstract=False IsInterface=False IsEnum=False IsSealed=True
+  BaseType: System.EventArgs
+  Methods (DeclaredOnly):
+  Key methods (incl. inherited):
+  Properties (DeclaredOnly + key inherited):
+    IStateMachine`1 Fsm {get/set}
+    Boolean Handled {get/set}
+  Events:
+
+
+==== TYPE: HRT.Bcl.StateMachine.StateMachineException`1 ====
+  IsClass=True IsAbstract=False IsInterface=False IsEnum=False IsSealed=True
+  BaseType: System.Exception
+  Methods (DeclaredOnly):
+    virtual String ToString()
+  Key methods (incl. inherited):
+  Properties (DeclaredOnly + key inherited):
+    Int32 Cause {get/set}
+    T CurrentState {get/set}
+    IStateMachine`1 Fsm {get}
+    [inherited HRT.Bcl.StateMachine.StateMachineException`1]  CurrentState {get/set}
+  Events:
+
+
+==== TYPE: HRT.Bcl.StateMachine.StateMachineException`2 ====
+  IsClass=True IsAbstract=False IsInterface=False IsEnum=False IsSealed=True
+  BaseType: System.Exception
+  Methods (DeclaredOnly):
+    virtual String ToString()
+  Key methods (incl. inherited):
+  Properties (DeclaredOnly + key inherited):
+    Int32 Cause {get/set}
+    TMain CurrentMainState {get/set}
+    TEvent CurrentState {get/set}
+    IStateMachine2D`2 Fsm {get}
+    [inherited HRT.Bcl.StateMachine.StateMachineException`2]  CurrentMainState {get/set}
+    [inherited HRT.Bcl.StateMachine.StateMachineException`2]  CurrentState {get/set}
+  Events:
+
+
+==== TYPE: HRT.Bcl.StateMachine.StateMachineException`3 ====
+  IsClass=True IsAbstract=False IsInterface=False IsEnum=False IsSealed=True
+  BaseType: System.Exception
+  Methods (DeclaredOnly):
+    virtual String ToString()
+  Key methods (incl. inherited):
+  Properties (DeclaredOnly + key inherited):
+    TCause Cause {get/set}
+    TMain CurrentMainState {get/set}
+    TEvent CurrentState {get/set}
+    IStateMachine2D`3 Fsm {get}
+    [inherited HRT.Bcl.StateMachine.StateMachineException`3]  CurrentMainState {get/set}
+    [inherited HRT.Bcl.StateMachine.StateMachineException`3]  CurrentState {get/set}
+  Events:
+
+
+==== TYPE: HRT.Bcl.StateMachine.StateMachineExceptionTCause`2 ====
+  IsClass=True IsAbstract=False IsInterface=False IsEnum=False IsSealed=True
+  BaseType: System.Exception
+  Methods (DeclaredOnly):
+    virtual String ToString()
+  Key methods (incl. inherited):
+  Properties (DeclaredOnly + key inherited):
+    TCause Cause {get/set}
+    T CurrentState {get/set}
+    IStateMachine`2 Fsm {get}
+    [inherited HRT.Bcl.StateMachine.StateMachineExceptionTCause`2]  CurrentState {get/set}
+  Events:
+
+
+==== TYPE: HRT.Bcl.StateMachine.StateMachineFsmCommentAttribute ====
+  IsClass=True IsAbstract=False IsInterface=False IsEnum=False IsSealed=True
+  BaseType: System.Attribute
+  Methods (DeclaredOnly):
+  Key methods (incl. inherited):
+  Properties (DeclaredOnly + key inherited):
+    String Comment {get/set}
+    UInt16 Seq {get/set}
+  Events:
+
+
+==== TYPE: HRT.Bcl.StateMachine.StateMachineStepDefinition2DAttribute ====
+  IsClass=True IsAbstract=False IsInterface=False IsEnum=False IsSealed=True
+  BaseType: HRT.Bcl.StateMachine.StateMachineStepDefinitionAttribute
+  Methods (DeclaredOnly):
+  Key methods (incl. inherited):
+  Properties (DeclaredOnly + key inherited):
+    String MainState {get/set}
+  Events:
+
+
+==== TYPE: HRT.Bcl.StateMachine.StateMachineStepDefinitionAttribute ====
+  IsClass=True IsAbstract=False IsInterface=False IsEnum=False IsSealed=False
+  BaseType: System.Attribute
+  Methods (DeclaredOnly):
+  Key methods (incl. inherited):
+  Properties (DeclaredOnly + key inherited):
+    String Description {get/set}
+    String EventName {get/set}
+    Int32 Id {get/set}
+  Events:
+
+
+==== TYPE: HRT.Bcl.StateMachine.StateMachineTaskPriority ====
+  IsClass=False IsAbstract=False IsInterface=False IsEnum=True IsSealed=True
+  BaseType: System.Enum
+  Enum values:
+    Lowest = 0
+    BelowNormal = 1
+    Normal = 2
+    AboveNormal = 3
+    Highest = 4
+  Methods (DeclaredOnly):
+  Key methods (incl. inherited):
+  Properties (DeclaredOnly + key inherited):
+  Events:
+
+
+==== TYPE: HRT.Bcl.StateMachine.SubEventStateMachine.ANDSubEventStateMachine ====
+  IsClass=True IsAbstract=False IsInterface=False IsEnum=False IsSealed=False
+  BaseType: HRT.Bcl.StateMachine.SubEventStateMachine.AbstractSubEventStateMachine
+  Methods (DeclaredOnly):
+    Void Add(AbstractSubEventStateMachine stateMachine)
+    virtual Boolean Run()
+  Key methods (incl. inherited):
+    [HRT.Bcl.StateMachine.SubEventStateMachine.ANDSubEventStateMachine] System.Void Add(HRT.Bcl.StateMachine.SubEventStateMachine.AbstractSubEventStateMachine stateMachine)
+    [HRT.Bcl.StateMachine.SubEventStateMachine.ANDSubEventStateMachine] System.Boolean Run()
+    [HRT.Bcl.StateMachine.SubEventStateMachine.AbstractSubEventStateMachine] System.Void Reset()
+  Properties (DeclaredOnly + key inherited):
+  Events:
+    System.EventHandler`1[[HRT.Bcl.StateMachine.SubEventStateMachine.SubEventCompletedEventArgs, HRT.Bcl.StateMachine, Version=2025.4.16.1, Culture=neutral, PublicKeyToken=null]] OnCompleted [decl=HRT.Bcl.StateMachine.SubEventStateMachine.AbstractSubEventStateMachine]
+    System.EventHandler OnInitialized [decl=HRT.Bcl.StateMachine.SubEventStateMachine.AbstractSubEventStateMachine]
+
+
+==== TYPE: HRT.Bcl.StateMachine.SubEventStateMachine.ISubEventStateMachine ====
+  IsClass=False IsAbstract=True IsInterface=True IsEnum=False IsSealed=False
+  BaseType: (null)
+  Methods (DeclaredOnly):
+    virtual abstract Void DebugFsm()
+    virtual abstract Void Reset()
+    virtual abstract Boolean Run()
+  Key methods (incl. inherited):
+    [HRT.Bcl.StateMachine.SubEventStateMachine.ISubEventStateMachine] System.Boolean Run()
+    [HRT.Bcl.StateMachine.SubEventStateMachine.ISubEventStateMachine] System.Void Reset()
+  Properties (DeclaredOnly + key inherited):
+    Boolean IsCompleted {get}
+    Boolean IsDominant {get/set}
+    String Name {get}
+    SubEventStateMachineRunStatus Status {get}
+  Events:
+    System.EventHandler`1[[HRT.Bcl.StateMachine.SubEventStateMachine.SubEventCompletedEventArgs, HRT.Bcl.StateMachine, Version=2025.4.16.1, Culture=neutral, PublicKeyToken=null]] OnCompleted [decl=HRT.Bcl.StateMachine.SubEventStateMachine.ISubEventStateMachine]
+    System.EventHandler OnInitialized [decl=HRT.Bcl.StateMachine.SubEventStateMachine.ISubEventStateMachine]
+
+
+==== TYPE: HRT.Bcl.StateMachine.SubEventStateMachine.ORSubEventStateMachine ====
+  IsClass=True IsAbstract=False IsInterface=False IsEnum=False IsSealed=False
+  BaseType: HRT.Bcl.StateMachine.SubEventStateMachine.AbstractSubEventStateMachine
+  Methods (DeclaredOnly):
+    Void Add(AbstractSubEventStateMachine stateMachine)
+    virtual Boolean Run()
+  Key methods (incl. inherited):
+    [HRT.Bcl.StateMachine.SubEventStateMachine.ORSubEventStateMachine] System.Void Add(HRT.Bcl.StateMachine.SubEventStateMachine.AbstractSubEventStateMachine stateMachine)
+    [HRT.Bcl.StateMachine.SubEventStateMachine.ORSubEventStateMachine] System.Boolean Run()
+    [HRT.Bcl.StateMachine.SubEventStateMachine.AbstractSubEventStateMachine] System.Void Reset()
+  Properties (DeclaredOnly + key inherited):
+  Events:
+    System.EventHandler`1[[HRT.Bcl.StateMachine.SubEventStateMachine.SubEventCompletedEventArgs, HRT.Bcl.StateMachine, Version=2025.4.16.1, Culture=neutral, PublicKeyToken=null]] OnCompleted [decl=HRT.Bcl.StateMachine.SubEventStateMachine.AbstractSubEventStateMachine]
+    System.EventHandler OnInitialized [decl=HRT.Bcl.StateMachine.SubEventStateMachine.AbstractSubEventStateMachine]
+
+
+==== TYPE: HRT.Bcl.StateMachine.SubEventStateMachine.SubEventStateMachineRunStatus ====
+  IsClass=False IsAbstract=False IsInterface=False IsEnum=True IsSealed=True
+  BaseType: System.Enum
+  Enum values:
+    UnKnown = 0
+    OK = 1
+    NG = 2
+    Break = 3
+  Methods (DeclaredOnly):
+  Key methods (incl. inherited):
+  Properties (DeclaredOnly + key inherited):
+  Events:
+
+
+==== TYPE: HRT.Bcl.StateMachine.WorkFlowStateMachine`2 ====
+  IsClass=True IsAbstract=False IsInterface=False IsEnum=False IsSealed=False
+  BaseType: System.Object
+  Methods (DeclaredOnly):
+    WorkFlowStateMachine`2 Add(TMain mainState, TEvent subEvent, Func`2 stateProc, String eventName)
+  Key methods (incl. inherited):
+    [HRT.Bcl.StateMachine.WorkFlowStateMachine`2] HRT.Bcl.StateMachine.WorkFlowStateMachine`2 Add(TMain mainState, TEvent subEvent, System.Func[System.Object,HRT.Bcl.StateMachine.FsmReturnCode] stateProc, string eventName)
+  Properties (DeclaredOnly + key inherited):
+    TEvent CurrentState {get/set}
+    IStateMachine`1 Item {get}
+    TMain MainState {get/set}
+    TEvent SubState {get/set}
+    [inherited HRT.Bcl.StateMachine.WorkFlowStateMachine`2]  CurrentState {get/set}
+  Events:
+
+

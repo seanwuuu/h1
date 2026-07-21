@@ -1,0 +1,439 @@
+﻿<UserControl
+    x:Class="Application.Run.Views.RecipeAutoDressView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:Application.Share.Controls;assembly=Application.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:Application.Run.Views"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:prism="http://prismlibrary.com/"
+    xmlns:vm="clr-namespace:Application.Run.ViewModels"
+    d:DesignHeight="600"
+    d:DesignWidth="570"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="#B8D8FF"
+    DataContext="{Binding RelativeSource={RelativeSource AncestorType=TabControl}, Path=DataContext.CurrentRecipe}"
+    FontSize="16"
+    mc:Ignorable="d">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="40" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="40" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid Margin="0,20,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <StackPanel Margin="0,0,0,0" Orientation="Vertical">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock
+                        Width="60"
+                        Style="{StaticResource RecipeViewThickTextStyle}"
+                        Text="Wheel " />
+                    <TextBox
+                        Width="70"
+                        controls:FocusControlBehavior.SuppressAutoFocus="True"
+                        Background="White"
+                        Foreground="Black"
+                        Style="{StaticResource RecipeViewThickTextBoxStyle}"
+                        Text="{Binding CurrentRecipe.Parameters. AutoDressWheelSpeed, UpdateSourceTrigger=PropertyChanged}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="GotFocus">
+                                <i:InvokeCommandAction Command="{Binding ShowKeyboardCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=TextBox}}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </TextBox>
+
+                    <TextBlock Style="{StaticResource RecipeViewUmTextStyle}" Text="rpm" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock
+                        Width="60"
+                        Style="{StaticResource RecipeViewThickTextStyle}"
+                        Text="SafetyGap" />
+                    <TextBox
+                        Width="70"
+                        controls:FocusControlBehavior.SuppressAutoFocus="True"
+                        Background="White"
+                        Foreground="Black"
+                        Style="{StaticResource RecipeViewThickTextBoxStyle}"
+                        Text="{Binding CurrentRecipe.Parameters.AutoDressSafetyGap, UpdateSourceTrigger=PropertyChanged}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="GotFocus">
+                                <i:InvokeCommandAction Command="{Binding ShowKeyboardCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=TextBox}}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </TextBox>
+                    <TextBlock Style="{StaticResource RecipeViewUmTextStyle}" Text="um" />
+                </StackPanel>
+            </StackPanel>
+            <StackPanel
+                Grid.Column="1"
+                Margin="0,0,0,0"
+                Orientation="Vertical">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock
+                        Width="60"
+                        Style="{StaticResource RecipeViewThickTextStyle}"
+                        Text="Dress " />
+                    <TextBox
+                        Width="70"
+                        controls:FocusControlBehavior.SuppressAutoFocus="True"
+                        Background="White"
+                        Foreground="Black"
+                        Style="{StaticResource RecipeViewThickTextBoxStyle}"
+                        Text="{Binding CurrentRecipe.Parameters. AutoDressDressSpeed, UpdateSourceTrigger=PropertyChanged}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="GotFocus">
+                                <i:InvokeCommandAction Command="{Binding ShowKeyboardCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=TextBox}}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </TextBox>
+                    <TextBlock Style="{StaticResource RecipeViewUmTextStyle}" Text="rpm" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock
+                        Width="60"
+                        Style="{StaticResource RecipeViewThickTextStyle}"
+                        Text="DressWear" />
+                    <TextBox
+                        Width="70"
+                        controls:FocusControlBehavior.SuppressAutoFocus="True"
+                        Background="White"
+                        Foreground="Black"
+                        Style="{StaticResource RecipeViewThickTextBoxStyle}"
+                        Text="{Binding CurrentRecipe.Parameters.AutoDressDressWear, UpdateSourceTrigger=PropertyChanged}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="GotFocus">
+                                <i:InvokeCommandAction Command="{Binding ShowKeyboardCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=TextBox}}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </TextBox>
+                    <TextBlock Style="{StaticResource RecipeViewUmTextStyle}" Text="um" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock
+                        Width="100"
+                        Style="{StaticResource RecipeViewThickTextStyle}"
+                        Text="TouchPersist" />
+                    <TextBox
+                        Width="70"
+                        controls:FocusControlBehavior.SuppressAutoFocus="True"
+                        Background="White"
+                        Foreground="Black"
+                        Style="{StaticResource RecipeViewThickTextBoxStyle}"
+                        Text="{Binding CurrentRecipe.Parameters.DressTouchPositionPersist, UpdateSourceTrigger=PropertyChanged}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="GotFocus">
+                                <i:InvokeCommandAction Command="{Binding ShowKeyboardCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=TextBox}}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </TextBox>
+                    <TextBlock Style="{StaticResource RecipeViewUmTextStyle}" Text="um (0=系统)" />
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+        <Grid Grid.Row="1" />
+        <Grid Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.1*" />
+                <ColumnDefinition />
+                <ColumnDefinition />
+                <ColumnDefinition Width="1.4*" />
+
+            </Grid.ColumnDefinitions>
+
+            <TextBlock
+                Grid.Column="0"
+                Margin="0,0,5,0"
+                VerticalAlignment="Center"
+                Text="" />
+            <TextBlock
+                Grid.Column="1"
+                Style="{StaticResource RecipeParam1stGrindStyle}"
+                Text="1st Grind" />
+            <TextBlock
+                Grid.Column="2"
+                Style="{StaticResource RecipeParam1stGrindStyle}"
+                Text="2nd Grind" />
+            <TextBlock
+                Grid.Column="3"
+                Margin="-45,-5,10,0"
+                Style="{StaticResource RecipeParam1stGrindStyle}"
+                Text="3rd Grind" />
+
+            <!--  Wheel RPM  -->
+            <TextBlock
+                Grid.Row="1"
+                Grid.Column="0"
+                Margin="0,15,5,0"
+                VerticalAlignment="Center"
+                Text="Use"
+                TextAlignment="Center" />
+            <CheckBox
+                Grid.Row="1"
+                Grid.Column="1"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                IsChecked="{Binding CurrentRecipe.Parameters.AutoDress1stGrindUse}" />
+            <CheckBox
+                Grid.Row="1"
+                Grid.Column="2"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                IsChecked="{Binding CurrentRecipe.Parameters.AutoDress2ndGrindUse}" />
+            <CheckBox
+                Grid.Row="1"
+                Grid.Column="3"
+                Margin="-40,0,0,0"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                IsChecked="{Binding CurrentRecipe.Parameters.AutoDress3rdGrindUse}" />
+
+            <TextBlock
+                Grid.Row="2"
+                Grid.Column="0"
+                Margin="0,22,5,0"
+                VerticalAlignment="Top"
+                FontSize="13"
+                Text="Feed Speed"
+                TextAlignment="Center" />
+            <TextBox
+                Grid.Row="2"
+                Grid.Column="1"
+                Style="{StaticResource RecipeParam1stGrindValueTextBoxStyle}" />
+            <TextBox
+                Grid.Row="2"
+                Grid.Column="2"
+                Style="{StaticResource RecipeParam1stGrindValueTextBoxStyle}"
+                Text="{Binding CurrentRecipe.Parameters.AutoDress2ndFeedSpeed, UpdateSourceTrigger=PropertyChanged}" />
+            <StackPanel
+                Grid.Row="2"
+                Grid.Column="3"
+                Orientation="Horizontal">
+                <TextBox
+                    Margin="15,20,5,0"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource RecipeParam1stGrindValueTextBoxStyle}" />
+                <TextBlock
+                    Width="50"
+                    Margin="0,5,0,5"
+                    VerticalAlignment="Bottom"
+                    FontSize="13"
+                    Foreground="Black"
+                    Text="rpm" />
+
+            </StackPanel>
+
+            <!--  Dress Wear  -->
+            <TextBlock
+                Grid.Row="3"
+                Grid.Column="0"
+                Margin="0,15,5,0"
+                VerticalAlignment="Center"
+                FontSize="13"
+                Text="Dress Wear"
+                TextAlignment="Center" />
+            <TextBox
+                Grid.Row="3"
+                Grid.Column="1"
+                Style="{StaticResource RecipeParam1stGrindValueTextBoxStyle}" />
+            <TextBox
+                Grid.Row="3"
+                Grid.Column="2"
+                Style="{StaticResource RecipeParam1stGrindValueTextBoxStyle}" />
+            <StackPanel
+                Grid.Row="3"
+                Grid.Column="3"
+                Orientation="Horizontal">
+                <TextBox
+                    Margin="15,10,5,0"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource RecipeParam1stGrindValueTextBoxStyle}" />
+                <TextBlock
+                    Width="50"
+                    Margin="0,5,0,5"
+                    VerticalAlignment="Bottom"
+                    FontSize="13"
+                    Foreground="Black"
+                    Text="um/s" />
+            </StackPanel>
+
+
+            <!--  Spark Out  -->
+            <TextBlock
+                Grid.Row="4"
+                Grid.Column="0"
+                Margin="0,15,5,0"
+                VerticalAlignment="Center"
+                FontSize="13"
+                Text="Spark Out"
+                TextAlignment="Center" />
+            <TextBox
+                Grid.Row="4"
+                Grid.Column="1"
+                Style="{StaticResource RecipeParam1stGrindValueTextBoxStyle}" />
+            <TextBox
+                Grid.Row="4"
+                Grid.Column="2"
+                Style="{StaticResource RecipeParam1stGrindValueTextBoxStyle}" />
+            <StackPanel
+                Grid.Row="4"
+                Grid.Column="3"
+                Orientation="Horizontal">
+                <TextBox
+                    Margin="15,20,5,0"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource RecipeParam1stGrindValueTextBoxStyle}" />
+                <TextBlock
+                    Width="50"
+                    Margin="0,5,0,5"
+                    VerticalAlignment="Bottom"
+                    FontSize="13"
+                    Foreground="Black"
+                    Text="um" />
+            </StackPanel>
+
+
+            <!--  2Step Pos  -->
+            <TextBlock
+                Grid.Row="5"
+                Grid.Column="0"
+                Margin="0,15,5,0"
+                VerticalAlignment="Center"
+                FontSize="13"
+                Text="2Step Pos"
+                TextAlignment="Center" />
+            <TextBox
+                Grid.Row="5"
+                Grid.Column="1"
+                Style="{StaticResource RecipeParam1stGrindValueTextBoxStyle}" />
+            <TextBox
+                Grid.Row="5"
+                Grid.Column="2"
+                Style="{StaticResource RecipeParam1stGrindValueTextBoxStyle}" />
+            <StackPanel
+                Grid.Row="5"
+                Grid.Column="3"
+                Orientation="Horizontal">
+                <TextBox
+                    Margin="15,10,5,0"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource RecipeParam1stGrindValueTextBoxStyle}" />
+                <TextBlock
+                    Width="50"
+                    Margin="0,5,0,5"
+                    VerticalAlignment="Bottom"
+                    FontSize="13"
+                    Foreground="Black"
+                    Text="um" />
+            </StackPanel>
+
+
+            <!--  2Step Speed  -->
+            <TextBlock
+                Grid.Row="6"
+                Grid.Column="0"
+                Margin="0,15,5,0"
+                VerticalAlignment="Center"
+                FontSize="13"
+                Text="2Step Speed"
+                TextAlignment="Center" />
+            <TextBox
+                Grid.Row="6"
+                Grid.Column="1"
+                Style="{StaticResource RecipeParam1stGrindValueTextBoxStyle}" />
+            <TextBox
+                Grid.Row="6"
+                Grid.Column="2"
+                Style="{StaticResource RecipeParam1stGrindValueTextBoxStyle}" />
+            <StackPanel
+                Grid.Row="6"
+                Grid.Column="3"
+                Orientation="Horizontal">
+                <TextBox
+                    Margin="15,20,5,0"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource RecipeParam1stGrindValueTextBoxStyle}" />
+                <TextBlock
+                    Width="50"
+                    Margin="0,5,0,5"
+                    VerticalAlignment="Bottom"
+                    FontSize="13"
+                    Foreground="Black"
+                    Text="um/s" />
+            </StackPanel>
+
+            <!--  Spark Out  -->
+            <TextBlock
+                Grid.Row="7"
+                Grid.Column="0"
+                Margin="0,15,5,0"
+                VerticalAlignment="Center"
+                FontSize="13"
+                Text="Repeat Count"
+                TextAlignment="Center" />
+            <TextBox
+                Grid.Row="7"
+                Grid.Column="1"
+                Style="{StaticResource RecipeParam1stGrindValueTextBoxStyle}" />
+            <TextBox
+                Grid.Row="7"
+                Grid.Column="2"
+                Style="{StaticResource RecipeParam1stGrindValueTextBoxStyle}" />
+            <StackPanel
+                Grid.Row="7"
+                Grid.Column="3"
+                Orientation="Horizontal">
+                <TextBox
+                    Margin="15,20,5,0"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource RecipeParam1stGrindValueTextBoxStyle}" />
+                <TextBlock
+                    Width="50"
+                    Margin="0,5,0,5"
+                    VerticalAlignment="Bottom"
+                    FontSize="13"
+                    Foreground="Black"
+                    Text="sec" />
+            </StackPanel>
+        </Grid>
+        <Grid Grid.Row="3" />
+        <Grid Grid.Row="4">
+            <StackPanel Margin="0,0,0,0" Orientation="Horizontal">
+                <CheckBox
+                    Content="Use Auto Dressing with grinding count"
+                    FontSize="16"
+                    IsChecked="True" />
+                <TextBox
+                    Width="70"
+                    Margin="10,0,0,0"
+                    Background="Transparent"
+                    BorderBrush="Black"
+                    BorderThickness="1"
+                    FontSize="18"
+                    Text="5"
+                    TextAlignment="Center" />
+            </StackPanel>
+
+        </Grid>
+    </Grid>
+</UserControl>

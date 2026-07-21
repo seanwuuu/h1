@@ -1,0 +1,32 @@
+---
+description: Operation/FSM 联调必须在易错与关键节点打 log；禁止 Continue 刷屏；禁止人眼盯 IO
+alwaysApply: true
+---
+
+# Operation 联调日志（默认遵守）
+
+本规则为总规则 `debug-by-log-only` 的 **Operation 域实施细则**。
+
+改 `Application.Run/Operation/**`、`OperationViewModel` 启停/Abort、Sync 时，**无需用户提醒**即按下列打 log。
+
+详细清单见 `docs/开发约束_Operation联调日志.md`；总原则见 `docs/开发约束_联调排查靠Log.md`。
+
+## 必须
+
+- 发令前/成功、超时、门禁失败、试跑停链、Abort 每步：`Logs.LogInfo` / `LogError`
+- 前缀：`[OperationFsm]`、`[Sync*]`、`[OperationAbort]`、`[预分配]`
+- Fail/Abort 文案含步骤名与关键数值（水路超时须含 DI50+阀 DO 快照）
+- **排查靠 log**：禁止让人盯 MachineIO/喷嘴/界面
+
+## 禁止
+
+- `Continue` 轮询路径每 tick 打 Info（水检/轴 Poll 未完成）
+- 只急停硬件却不 `StopAuto`（FSM 仍会发令）
+
+## 例外
+
+- 等待类允许 **≥5s** 间隔诊断快照（见 md「总清洗水 DI50」）
+
+## Abort 提醒
+
+先 `StopAuto` 再关阀/回等待位；默认**不破真空**；内门中止时不强制抬升。

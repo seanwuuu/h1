@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <!-- 启动项目构建后校验 SQLite 原生 interop，避免 clone 后仅 F5 运行时才 DllNotFoundException -->
+  <Target Name="VerifySQLiteInteropFiles"
+          AfterTargets="CopySQLiteInteropFiles"
+          Condition="'$(OutputType)' == 'WinExe' Or '$(OutputType)' == 'Exe'">
+    <Error Condition="!Exists('$(OutDir)x64\SQLite.Interop.dll')"
+           Text="缺少 $(OutDir)x64\SQLite.Interop.dll 。请先 nuget restore Shell.sln，再 Rebuild 启动项目（Shell）。" />
+    <Error Condition="!Exists('$(OutDir)x86\SQLite.Interop.dll')"
+           Text="缺少 $(OutDir)x86\SQLite.Interop.dll 。请先 nuget restore Shell.sln，再 Rebuild 启动项目（Shell）。" />
+  </Target>
+</Project>

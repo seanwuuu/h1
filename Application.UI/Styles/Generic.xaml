@@ -1,0 +1,19 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/Application.UI;component/Styles/Button.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Application.UI;component/Styles/ListBox.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Application.UI;component/Styles/RadioButton.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Application.UI;component/Styles/mahApps.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Application.UI;component/Styles/Color.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Application.UI;component/Styles/Converters.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Application.UI;component/Styles/Tab.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Application.UI;component/Styles/OperationDic.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Application.UI;component/Styles/ManualViewDic.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Application.UI;component/Styles/DressViewDic.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Application.UI;component/Styles/RecipeViewDic.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Application.UI;component/Styles/MachineIODic.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Application.UI;component/Styles/MachineDeviceAnalogDic.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Application.UI;component/Styles/AlarmDic.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Application.UI;component/Styles/ConfigDic.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

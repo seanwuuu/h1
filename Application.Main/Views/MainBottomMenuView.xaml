@@ -1,0 +1,227 @@
+﻿<UserControl
+    x:Class="Application.Main.Views.MainBottomMenuView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:coremodel="clr-namespace:Core.Models;assembly=Core"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:iconpacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:Application.Main.Views"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:prism="http://prismlibrary.com/"
+    xmlns:vm="clr-namespace:Application.Main.ViewModels"
+    d:DataContext="{d:DesignInstance vm:MainBottomMenuViewModel}"
+    d:DesignHeight="80"
+    d:DesignWidth="1500"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="#B0B0B0"
+    mc:Ignorable="d">
+    <UniformGrid Background="#B0B0B0" Rows="1">
+        <RadioButton
+            Width="70"
+            Margin="10,0,20,0"
+            Command="{Binding NavigationgToVewCommand}"
+            CommandParameter="{x:Static coremodel:Names.OperationView}"
+            Style="{StaticResource RadioButton.Menu.Style}">
+            <RadioButton.Tag>
+                <iconpacks:PackIconBoxIcons
+                    Width="24"
+                    Height="24"
+                    Margin="-15,0,0,0"
+                    Kind="RegularCaretRightCircle" />
+            </RadioButton.Tag>
+            <TextBlock
+                Width="60"
+                FontSize="11"
+                Text="Operation"
+                TextAlignment="Center" />
+        </RadioButton>
+
+        <RadioButton
+            Width="70"
+            Margin="10,0,20,0"
+            Command="{Binding NavigationgToVewCommand}"
+            CommandParameter="{x:Static coremodel:Names.ManualView}"
+            Style="{StaticResource RadioButton.Menu.Style}">
+            <RadioButton.Tag>
+                <iconpacks:PackIconPicolIcons
+                    Width="24"
+                    Height="24"
+                    Margin="-15,0,0,0"
+                    Kind="DocumentSansEdit" />
+            </RadioButton.Tag>
+            <TextBlock
+                Width="60"
+                FontSize="11"
+                Text="Manual"
+                TextAlignment="Center" />
+        </RadioButton>
+
+        <RadioButton
+            Width="70"
+            Margin="10,0,20,0"
+            Command="{Binding NavigationgToVewCommand}"
+            CommandParameter="{x:Static coremodel:Names.DressView}"
+            Style="{StaticResource RadioButton.Menu.Style}">
+            <RadioButton.Tag>
+                <iconpacks:PackIconModern
+                    Width="24"
+                    Height="24"
+                    Margin="-15,0,0,0"
+                    Kind="_3dCollada" />
+            </RadioButton.Tag>
+            <TextBlock
+                Width="60"
+                FontSize="11"
+                Text="Dress"
+                TextAlignment="Center" />
+        </RadioButton>
+
+        <RadioButton
+            Width="70"
+            Margin="10,0,20,0"
+            Command="{Binding NavigationgToVewCommand}"
+            CommandParameter="{x:Static coremodel:Names.RecipeView}"
+            Style="{StaticResource RadioButton.Menu.Style}">
+            <RadioButton.Tag>
+                <iconpacks:PackIconModern
+                    Width="24"
+                    Height="24"
+                    Margin="-15,0,0,0"
+                    Kind="Page" />
+            </RadioButton.Tag>
+            <TextBlock
+                Width="60"
+                FontSize="11"
+                Text="Rercipe"
+                TextAlignment="Center" />
+        </RadioButton>
+
+        <RadioButton
+            Width="70"
+            Margin="10,0,20,0"
+            Command="{Binding NavigationgToVewCommand}"
+            CommandParameter="{x:Static coremodel:Names.OMMView}"
+            Style="{StaticResource RadioButton.Menu.Style}">
+            <RadioButton.Tag>
+                <iconpacks:PackIconJamIcons
+                    Width="24"
+                    Height="24"
+                    Margin="-15,0,0,0"
+                    Kind="RulerF" />
+
+            </RadioButton.Tag>
+            <TextBlock
+                Width="60"
+                FontSize="11"
+                Text="OMM"
+                TextAlignment="Center" />
+        </RadioButton>
+
+        <RadioButton
+            Width="70"
+            Margin="10,0,20,0"
+            Command="{Binding NavigationgToVewCommand}"
+            CommandParameter="{x:Static coremodel:Names.ConfigView}"
+            Style="{StaticResource RadioButton.Menu.Style}">
+            <RadioButton.Tag>
+                <iconpacks:PackIconFeatherIcons
+                    Width="24"
+                    Height="24"
+                    Margin="-15,0,0,0"
+                    Kind="Settings" />
+            </RadioButton.Tag>
+            <TextBlock
+                Width="60"
+                FontSize="11"
+                Text="Config"
+                TextAlignment="Center" />
+        </RadioButton>
+
+        <RadioButton
+            Width="70"
+            Margin="15,0,20,0"
+            Command="{Binding NavigationgToVewCommand}"
+            CommandParameter="{x:Static coremodel:Names.CIMView}"
+            Style="{StaticResource RadioButton.Menu.Style}">
+            <RadioButton.Tag>
+
+                <iconpacks:PackIconOcticons
+                    Width="24"
+                    Height="24"
+                    Margin="-15,0,0,0"
+                    Kind="ArrowBoth" />
+            </RadioButton.Tag>
+            <TextBlock
+                Width="60"
+                FontSize="11"
+                Text="CIM"
+                TextAlignment="Center" />
+        </RadioButton>
+
+        <RadioButton
+            Width="70"
+            Margin="10,0,20,0"
+            Command="{Binding NavigationgToVewCommand}"
+            CommandParameter="{x:Static coremodel:Names.AlarmView}"
+            Style="{StaticResource RadioButton.Menu.Style}">
+            <RadioButton.Tag>
+
+                <iconpacks:PackIconOcticons
+                    Width="24"
+                    Height="24"
+                    Margin="-15,0,0,0"
+                    Kind="ArrowBoth" />
+            </RadioButton.Tag>
+            <TextBlock
+                Width="60"
+                FontSize="11"
+                Text="Alarm"
+                TextAlignment="Center" />
+        </RadioButton>
+
+        <RadioButton
+            Width="70"
+            Margin="10,0,20,0"
+            Command="{Binding NavigationgToVewCommand}"
+            CommandParameter="{x:Static coremodel:Names.LogView}"
+            Style="{StaticResource RadioButton.Menu.Style}">
+            <RadioButton.Tag>
+                <iconpacks:PackIconPicolIcons
+                    Width="24"
+                    Height="24"
+                    Margin="-15,0,0,0"
+                    Kind="BookText" />
+            </RadioButton.Tag>
+
+            <TextBlock
+                Width="30"
+                Margin="20,0,0,0"
+                FontSize="13"
+                Text="LogView"
+                TextAlignment="Center"
+                TextWrapping="Wrap" />
+        </RadioButton>
+
+        <RadioButton
+            Margin="10,10,10,10"
+            Command="{Binding NavigationgToVewCommand}"
+            CommandParameter="{x:Static coremodel:Names.RunView}"
+            IsChecked="True"
+            Style="{StaticResource RadioButton.Menu.Style}">
+            <TextBlock
+                Width="40"
+                Margin="15,0,0,0"
+                FontSize="11"
+                Text="Main Menu"
+                TextWrapping="Wrap" />
+            <RadioButton.Tag>
+                <iconpacks:PackIconBoxIcons
+                    Width="20"
+                    Height="20"
+                    Kind="RegularHome" />
+            </RadioButton.Tag>
+        </RadioButton>
+    </UniformGrid>
+</UserControl>

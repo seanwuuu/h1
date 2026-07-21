@@ -1,0 +1,613 @@
+﻿<UserControl
+    x:Class="Application.Main.Views.MachineMotionLimitView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:Application.Share.Controls;assembly=Application.Share"
+    xmlns:coremodel="clr-namespace:Core.Models;assembly=Core"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:Application.Main.Views"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:prism="http://prismlibrary.com/"
+    xmlns:vm="clr-namespace:Application.Main.ViewModels"
+    d:DesignHeight="900"
+    d:DesignWidth="1800"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="#F2F2F2"
+    FontSize="16"
+    mc:Ignorable="d">
+
+    <Grid Margin="0" Background="#F2F2F2">
+        <Viewbox
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            Stretch="Uniform"
+            StretchDirection="Both">
+            <Grid
+                Width="1044"
+                Height="780"
+                Background="#F2F2F2">
+                <Grid
+                    x:Name="Limit"
+                    Margin="8,10,8,8"
+                    VerticalAlignment="Top">
+                    <!--  主网格：按行划分所有区域  -->
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="58" />
+                        <RowDefinition Height="64" />
+                        <RowDefinition Height="64" />
+                        <RowDefinition Height="64" />
+                        <RowDefinition Height="64" />
+                        <RowDefinition Height="64" />
+                        <RowDefinition Height="64" />
+                        <RowDefinition Height="64" />
+                        <RowDefinition Height="64" />
+                        <RowDefinition Height="92" />
+                    </Grid.RowDefinitions>
+
+                    <Grid.Resources>
+                        <Style TargetType="TextBox">
+                            <Setter Property="HorizontalAlignment" Value="Center" />
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                            <Setter Property="FontSize" Value="12" />
+                            <Setter Property="Foreground" Value="White" />
+                            <Setter Property="Background" Value="#4A4A4A" />
+                            <Setter Property="TextAlignment" Value="Center" />
+                            <Setter Property="BorderBrush" Value="#FF4A4A4A" />
+                            <Setter Property="Margin" Value="2" />
+                            <Setter Property="VerticalContentAlignment" Value="Center" />
+                            <Setter Property="HorizontalAlignment" Value="Stretch" />
+                            <Setter Property="VerticalAlignment" Value="Stretch" />
+                        </Style>
+                        <Style x:Key="LimitLabelTextStyle" TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="White" />
+                            <Setter Property="HorizontalAlignment" Value="Center" />
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                            <Setter Property="FontSize" Value="12" />
+                            <Setter Property="Padding" Value="6,0" />
+                            <Setter Property="TextAlignment" Value="Center" />
+                            <Setter Property="TextWrapping" Value="Wrap" />
+                        </Style>
+                    </Grid.Resources>
+
+                    <!--  1. 顶部标题行  -->
+                    <Grid Grid.Row="0" Margin="0,0,0,2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200*" />
+                            <ColumnDefinition Width="106*" />
+                            <ColumnDefinition Width="101*" />
+                            <ColumnDefinition Width="100*" />
+                            <ColumnDefinition Width="105*" />
+                            <ColumnDefinition Width="98*" />
+                            <ColumnDefinition Width="105*" />
+                        </Grid.ColumnDefinitions>
+                        <Border
+                            Grid.Column="0"
+                            Margin="1"
+                            Background="#444444">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="17"
+                                FontWeight="Medium"
+                                Foreground="White"
+                                Text="Bom" />
+                        </Border>
+                        <Border
+                            Grid.Column="1"
+                            Margin="1"
+                            Background="#444444">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="17"
+                                FontWeight="Medium"
+                                Foreground="White"
+                                Text="Table R" />
+                        </Border>
+                        <Border
+                            Grid.Column="2"
+                            Margin="1"
+                            Background="#444444">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="17"
+                                FontWeight="Medium"
+                                Foreground="White"
+                                Text="Wheel R" />
+                        </Border>
+                        <Border
+                            Grid.Column="3"
+                            Margin="1"
+                            Background="#444444">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="17"
+                                FontWeight="Medium"
+                                Foreground="White"
+                                Text="Wheel Z" />
+                        </Border>
+                        <Border
+                            Grid.Column="4"
+                            Margin="1"
+                            Background="#444444">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="17"
+                                FontWeight="Medium"
+                                Foreground="White"
+                                Text="Dress R" />
+                        </Border>
+                        <Border
+                            Grid.Column="5"
+                            Margin="1"
+                            Background="#444444">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="17"
+                                FontWeight="Medium"
+                                Foreground="White"
+                                Text="Dress Z" />
+                        </Border>
+                        <Border
+                            Grid.Column="6"
+                            Margin="1"
+                            Background="#444444">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="17"
+                                FontWeight="Medium"
+                                Foreground="White"
+                                Text="OMM" />
+                        </Border>
+                    </Grid>
+
+                    <!--  2. Software Unit 分隔行  -->
+                    <Border
+                        Grid.Row="1"
+                        Margin="1"
+                        Background="#4A4A4A">
+                        <TextBlock
+                            Padding="10,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            FontSize="17"
+                            Foreground="White"
+                            Text="Software Unit" />
+                    </Border>
+
+                    <!--  3. Software Positive Limit Position (mm) 行  -->
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border
+                            Grid.Column="0"
+                            Margin="1"
+                            Background="#4A4A4A">
+                            <TextBlock Style="{StaticResource LimitLabelTextStyle}" Text="Software Positive Limit Position (mm)" />
+                        </Border>
+                        <Border
+                            Grid.Column="1"
+                            Margin="1"
+                            Background="#333333" />
+                        <Border
+                            Grid.Column="2"
+                            Margin="1"
+                            Background="#333333" />
+                        <Border
+                            Grid.Column="3"
+                            Margin="1"
+                            Background="#4A4A4A">
+                            <TextBox
+                                x:Name="WheelZ_SoftwarePLPos"
+                                FontSize="16"
+                                Foreground="White"
+                                Text="0.0030" />
+                        </Border>
+                        <Border
+                            Grid.Column="4"
+                            Margin="1"
+                            Background="#333333" />
+                        <Border
+                            Grid.Column="5"
+                            Margin="1"
+                            Background="#4A4A4A">
+                            <TextBox
+                                x:Name="DressZ_SoftwarePLPos"
+                                FontSize="16"
+                                Foreground="White"
+                                Text="0.0000" />
+                        </Border>
+                        <Border
+                            Grid.Column="6"
+                            Margin="1"
+                            Background="#4A4A4A">
+                            <TextBox
+                                x:Name="OMM_SoftwarePLPos"
+                                FontSize="16"
+                                Foreground="White"
+                                Text="0.0000" />
+                        </Border>
+                    </Grid>
+
+                    <!--  4. Software Negative Limit Position (mm) 行  -->
+                    <Grid Grid.Row="3">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border
+                            Grid.Column="0"
+                            Margin="1"
+                            Background="#FF4A4A4A">
+                            <TextBlock Style="{StaticResource LimitLabelTextStyle}" Text="Software Negative Limit Position (mm)" />
+                        </Border>
+                        <Border
+                            Grid.Column="1"
+                            Margin="1"
+                            Background="#333333" />
+                        <Border
+                            Grid.Column="2"
+                            Margin="1"
+                            Background="#333333" />
+                        <Border
+                            Grid.Column="3"
+                            Margin="1"
+                            Background="#FF4A4A4A">
+                            <TextBox
+                                x:Name="WheelZ_SoftwareNLPos"
+                                FontSize="16"
+                                Foreground="White"
+                                Text="0.0000" />
+                        </Border>
+                        <Border
+                            Grid.Column="4"
+                            Margin="1"
+                            Background="#333333" />
+                        <Border
+                            Grid.Column="5"
+                            Margin="1"
+                            Background="#FF4A4A4A">
+                            <TextBox
+                                x:Name="DressZ_SoftwareNLPos"
+                                FontSize="16"
+                                Foreground="White"
+                                Text="0.0000" />
+                        </Border>
+                        <Border
+                            Grid.Column="6"
+                            Margin="1"
+                            Background="#FF4A4A4A">
+                            <TextBox
+                                x:Name="OMM_SoftwareNLPos"
+                                FontSize="16"
+                                Foreground="White"
+                                Text="0.0000" />
+                        </Border>
+                    </Grid>
+
+                    <!--  5. Stop Action 分隔行  -->
+                    <Border
+                        Grid.Row="4"
+                        Margin="1"
+                        Background="#4A4A4A">
+                        <TextBlock
+                            Padding="10,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            FontSize="17"
+                            Foreground="White"
+                            Text="Stop Action" />
+                    </Border>
+
+                    <!--  6. Software Positive Limit 行  -->
+                    <Grid Grid.Row="5">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border
+                            Grid.Column="0"
+                            Margin="1"
+                            Background="#FF4A4A4A">
+                            <TextBlock Style="{StaticResource LimitLabelTextStyle}" Text="Software Positive Limit" />
+                        </Border>
+                        <Border
+                            Grid.Column="1"
+                            Margin="1"
+                            Background="#333333" />
+                        <Border
+                            Grid.Column="2"
+                            Margin="1"
+                            Background="#333333" />
+                        <Border
+                            Grid.Column="3"
+                            Margin="1"
+                            Background="#FF4A4A4A">
+                            <TextBox
+                                x:Name="WheelZ_SoftwarePLAction"
+                                FontSize="16"
+                                Foreground="White"
+                                Text="DEC Stop" />
+                        </Border>
+                        <Border
+                            Grid.Column="4"
+                            Margin="1"
+                            Background="#333333" />
+                        <Border
+                            Grid.Column="5"
+                            Margin="1"
+                            Background="#FF4A4A4A">
+                            <TextBox
+                                x:Name="DressZ_SoftwarePLAction"
+                                FontSize="16"
+                                Foreground="White"
+                                Text="No Action" />
+                        </Border>
+                        <Border
+                            Grid.Column="6"
+                            Margin="1"
+                            Background="#FF4A4A4A">
+                            <TextBox
+                                x:Name="OMM_SoftwarePLAction"
+                                FontSize="16"
+                                Foreground="White"
+                                Text="No Action" />
+                        </Border>
+                    </Grid>
+
+                    <!--  7. Software Negative Limit 行  -->
+                    <Grid Grid.Row="6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border
+                            Grid.Column="0"
+                            Margin="1"
+                            Background="#FF4A4A4A">
+                            <TextBlock Style="{StaticResource LimitLabelTextStyle}" Text="Software Negative Limit" />
+                        </Border>
+                        <Border
+                            Grid.Column="1"
+                            Margin="1"
+                            Background="#333333" />
+                        <Border
+                            Grid.Column="2"
+                            Margin="1"
+                            Background="#333333" />
+                        <Border
+                            Grid.Column="3"
+                            Margin="1"
+                            Background="#FF4A4A4A">
+                            <TextBox
+                                x:Name="WheelZ_SoftwareNLAction"
+                                FontSize="16"
+                                Foreground="White"
+                                Text="No Action" />
+                        </Border>
+                        <Border
+                            Grid.Column="4"
+                            Margin="1"
+                            Background="#333333" />
+                        <Border
+                            Grid.Column="5"
+                            Margin="1"
+                            Background="#FF4A4A4A">
+                            <TextBox
+                                x:Name="DressZ_SoftwareNLAction"
+                                FontSize="16"
+                                Text="No Action" />
+                        </Border>
+                        <Border
+                            Grid.Column="6"
+                            Margin="1"
+                            Background="#FF4A4A4A">
+                            <TextBox
+                                x:Name="OMM_SoftwareNLAction"
+                                FontSize="16"
+                                Text="No Action" />
+                        </Border>
+                    </Grid>
+
+                    <!--  8. Hardware/Pos Reg Limit 行  -->
+                    <Grid Grid.Row="7">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border
+                            Grid.Column="0"
+                            Margin="1"
+                            Background="#FF4A4A4A">
+                            <TextBlock Style="{StaticResource LimitLabelTextStyle}" Text="Hardware/Pos Reg Limit" />
+                        </Border>
+                        <Border
+                            Grid.Column="1"
+                            Margin="1"
+                            Background="#333333" />
+                        <Border
+                            Grid.Column="2"
+                            Margin="1"
+                            Background="#333333" />
+                        <Border
+                            Grid.Column="3"
+                            Margin="1"
+                            Background="#FF4A4A4A">
+                            <TextBox
+                                x:Name="WheelZ_HardwareRLAction"
+                                FontSize="16"
+                                Text="EMG Stop" />
+                        </Border>
+                        <Border
+                            Grid.Column="4"
+                            Margin="1"
+                            Background="#333333" />
+                        <Border
+                            Grid.Column="5"
+                            Margin="1"
+                            Background="#FF4A4A4A">
+                            <TextBox
+                                x:Name="DressZ_HardwareRLAction"
+                                FontSize="16"
+                                Text="EMG Stop" />
+                        </Border>
+                        <Border
+                            Grid.Column="6"
+                            Margin="1"
+                            Background="#FF4A4A4A">
+                            <TextBox
+                                x:Name="OMM_HardwareRLAction"
+                                FontSize="16"
+                                Text="EMG Stop" />
+                        </Border>
+                    </Grid>
+
+                    <!--  9. Amp Fault 行 + 右下角按钮  -->
+                    <Grid Grid.Row="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border
+                            Grid.Column="0"
+                            Margin="1"
+                            Background="#FF4A4A4A">
+                            <TextBlock Style="{StaticResource LimitLabelTextStyle}" Text="Amp Fault" />
+                        </Border>
+                        <Border
+                            Grid.Column="1"
+                            Margin="1"
+                            Background="#FF4A4A4A">
+                            <TextBox
+                                x:Name="TableR_AmpFault"
+                                FontSize="16"
+                                Foreground="White"
+                                Text="EMG Stop" />
+                        </Border>
+                        <Border
+                            Grid.Column="2"
+                            Margin="1"
+                            Background="#FF4A4A4A">
+                            <TextBox
+                                x:Name="WheelR_AmpFault"
+                                FontSize="16"
+                                Foreground="White"
+                                Text="EMG Stop" />
+                        </Border>
+                        <Border
+                            Grid.Column="3"
+                            Margin="1"
+                            Background="#FF4A4A4A">
+                            <TextBox
+                                x:Name="WheelZ_AmpFault"
+                                FontSize="16"
+                                Foreground="White"
+                                Text="EMG Stop" />
+                        </Border>
+                        <Border
+                            Grid.Column="4"
+                            Margin="1"
+                            Background="#FF4A4A4A">
+                            <TextBox
+                                x:Name="DressR_AmpFault"
+                                FontSize="16"
+                                Foreground="White"
+                                Text="EMG Stop" />
+                        </Border>
+                        <Border
+                            Grid.Column="5"
+                            Margin="1"
+                            Background="#FF4A4A4A">
+                            <TextBox
+                                x:Name="DressZ_AmpFault"
+                                FontSize="16"
+                                Foreground="White"
+                                Text="EMG Stop" />
+                        </Border>
+                        <Border
+                            Grid.Column="6"
+                            Margin="1"
+                            Background="#FF4A4A4A">
+                            <TextBox
+                                x:Name="OMM_AmpFault"
+                                FontSize="16"
+                                Foreground="White"
+                                Text="EMG Stop" />
+                        </Border>
+                    </Grid>
+
+                    <!--<Button x:Name="B_Save"
+                Grid.Row="9"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Margin="0,4,2,0"
+                Width="88"
+                Height="34"
+                Background="#E0E0E0"
+                BorderBrush="#666666"
+                BorderThickness="1">
+                <TextBlock x:Name="SaveAxisLimitBtn" Text="SAVE" FontSize="18" FontWeight="Medium"/>
+            </Button>-->
+
+                    <Button
+                        x:Name="B_Save"
+                        Grid.Row="9"
+                        Width="80"
+                        Height="34"
+                        Margin="0,-40,2,0"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        BorderBrush="#555555"
+                        Content="SAVE"
+                        FontSize="14"
+                        Foreground="Black" />
+                </Grid>
+            </Grid>
+        </Viewbox>
+    </Grid>
+
+
+</UserControl>
+
+
+

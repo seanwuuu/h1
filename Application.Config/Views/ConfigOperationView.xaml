@@ -1,0 +1,408 @@
+﻿<UserControl
+    x:Class="Application.Config.Views.ConfigOperationView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:Application.Share.Controls;assembly=Application.Share"
+    xmlns:coremodel="clr-namespace:Core.Models;assembly=Core"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:iconpacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:Application.Config.Views"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:prism="http://prismlibrary.com/"
+    xmlns:vm="clr-namespace:Application.Config.ViewModels"
+    d:DesignHeight="900"
+    d:DesignWidth="1800"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="#B8D8FF"
+    FontSize="16"
+    mc:Ignorable="d">
+    <Grid Margin="12,10,12,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  Top: Parameter + Handler (top-aligned, content height)  -->
+        <Grid Grid.Row="0" VerticalAlignment="Top">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.1*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="1*" />
+            </Grid.ColumnDefinitions>
+
+            <!--  Parameter Panel  -->
+            <Border
+                Grid.Column="0"
+                VerticalAlignment="Top"
+                Style="{StaticResource OmmSectionBorder}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock
+                        Grid.Row="0"
+                        Style="{StaticResource OmmSectionTitle}"
+                        Text="Parameter" />
+
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="120" />
+                            <ColumnDefinition Width="56" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="32" />
+                            <RowDefinition Height="44" />
+                            <RowDefinition Height="44" />
+                            <RowDefinition Height="44" />
+                            <RowDefinition Height="44" />
+                            <RowDefinition Height="44" />
+                            <RowDefinition Height="44" />
+                        </Grid.RowDefinitions>
+
+                        <!--  Header  -->
+                        <Border
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            Style="{StaticResource ConfigOpTableHeaderCell}">
+                            <TextBlock Style="{StaticResource ConfigOpTableHeaderText}" Text="Item" />
+                        </Border>
+                        <Border
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            Style="{StaticResource ConfigOpTableHeaderCell}">
+                            <TextBlock Style="{StaticResource ConfigOpTableHeaderText}" Text="Value" />
+                        </Border>
+                        <Border
+                            Grid.Row="0"
+                            Grid.Column="2"
+                            Height="32"
+                            Background="#000000"
+                            BorderBrush="#C8C8C8"
+                            BorderThickness="0,0,0,1">
+                            <TextBlock Style="{StaticResource ConfigOpTableHeaderText}" Text="Unit" />
+                        </Border>
+
+                        <!--  Row 1: Auto Compensation with Grinding  -->
+                        <Border
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            Style="{StaticResource ConfigOpTableCell}">
+                            <TextBlock Style="{StaticResource ConfigOpTableItemText}" Text="Auto Compensation with Grinding" />
+                        </Border>
+                        <Border
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Style="{StaticResource ConfigOpTableCell}">
+                            <CheckBox
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                IsChecked="{Binding AutoCompensationWithGrinding}" />
+                        </Border>
+                        <Border
+                            Grid.Row="1"
+                            Grid.Column="2"
+                            Height="44"
+                            Background="White"
+                            BorderBrush="#C8C8C8"
+                            BorderThickness="0,0,0,1" />
+
+                        <!--  Row 2: Auto Compensation with Dressing  -->
+                        <Border
+                            Grid.Row="2"
+                            Grid.Column="0"
+                            Style="{StaticResource ConfigOpTableCell}">
+                            <TextBlock Style="{StaticResource ConfigOpTableItemText}" Text="Auto Compensation with Dressing" />
+                        </Border>
+                        <Border
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            Style="{StaticResource ConfigOpTableCell}">
+                            <CheckBox
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                IsChecked="{Binding AutoCompensationWithDressing}" />
+                        </Border>
+                        <Border
+                            Grid.Row="2"
+                            Grid.Column="2"
+                            Height="44"
+                            Background="White"
+                            BorderBrush="#C8C8C8"
+                            BorderThickness="0,0,0,1" />
+
+                        <!--  Row 3: Wheel Z-Axis Safety Limit  -->
+                        <Border
+                            Grid.Row="3"
+                            Grid.Column="0"
+                            Style="{StaticResource ConfigOpTableCell}">
+                            <TextBlock Style="{StaticResource ConfigOpTableItemText}" Text="Wheel Z-Axis Safety Limit" />
+                        </Border>
+                        <Border
+                            Grid.Row="3"
+                            Grid.Column="1"
+                            Style="{StaticResource ConfigOpTableCell}">
+                            <TextBox Style="{StaticResource ConfigOpParamValueTextBox}" Text="{Binding WheelZAxisSafetyLimitUm, UpdateSourceTrigger=LostFocus}" />
+                        </Border>
+                        <Border
+                            Grid.Row="3"
+                            Grid.Column="2"
+                            Style="{StaticResource ConfigOpTableCell}">
+                            <TextBlock Style="{StaticResource ConfigOpUnitText}" Text="um" />
+                        </Border>
+
+                        <!--  Row 4: Vacuum Exhaust Time  -->
+                        <Border
+                            Grid.Row="4"
+                            Grid.Column="0"
+                            Style="{StaticResource ConfigOpTableCell}">
+                            <TextBlock Style="{StaticResource ConfigOpTableItemText}" Text="Vacuum Exhaust Time" />
+                        </Border>
+                        <Border
+                            Grid.Row="4"
+                            Grid.Column="1"
+                            Style="{StaticResource ConfigOpTableCell}">
+                            <TextBox Style="{StaticResource ConfigOpParamValueTextBox}" Text="{Binding VacuumExhaustTimeMs, UpdateSourceTrigger=LostFocus}" />
+                        </Border>
+                        <Border
+                            Grid.Row="4"
+                            Grid.Column="2"
+                            Style="{StaticResource ConfigOpTableCell}">
+                            <TextBlock Style="{StaticResource ConfigOpUnitText}" Text="ms" />
+                        </Border>
+
+                        <!--  Row 5: Vacuum Close Time  -->
+                        <Border
+                            Grid.Row="5"
+                            Grid.Column="0"
+                            Style="{StaticResource ConfigOpTableCell}">
+                            <TextBlock Style="{StaticResource ConfigOpTableItemText}" Text="Vacuum Close Time" />
+                        </Border>
+                        <Border
+                            Grid.Row="5"
+                            Grid.Column="1"
+                            Style="{StaticResource ConfigOpTableCell}">
+                            <TextBox Style="{StaticResource ConfigOpParamValueTextBox}" Text="{Binding VacuumCloseTimeMs, UpdateSourceTrigger=LostFocus}" />
+                        </Border>
+                        <Border
+                            Grid.Row="5"
+                            Grid.Column="2"
+                            Style="{StaticResource ConfigOpTableCell}">
+                            <TextBlock Style="{StaticResource ConfigOpUnitText}" Text="ms" />
+                        </Border>
+
+                        <!--  Row 6: Vacuum Off PIO Delay Time  -->
+                        <Border
+                            Grid.Row="6"
+                            Grid.Column="0"
+                            Style="{StaticResource ConfigOpTableCell}">
+                            <TextBlock Style="{StaticResource ConfigOpTableItemText}" Text="Vacuum Off PIO Delay Time" />
+                        </Border>
+                        <Border
+                            Grid.Row="6"
+                            Grid.Column="1"
+                            Style="{StaticResource ConfigOpTableCell}">
+                            <TextBox Style="{StaticResource ConfigOpParamValueTextBox}" Text="{Binding VacuumOffPioDelayTimeMs, UpdateSourceTrigger=LostFocus}" />
+                        </Border>
+                        <Border
+                            Grid.Row="6"
+                            Grid.Column="2"
+                            Style="{StaticResource ConfigOpTableCell}">
+                            <TextBlock Style="{StaticResource ConfigOpUnitText}" Text="ms" />
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!--  Handler Panel  -->
+            <Border
+                Grid.Column="2"
+                VerticalAlignment="Top"
+                Style="{StaticResource OmmSectionBorder}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock
+                        Grid.Row="0"
+                        Style="{StaticResource OmmSectionTitle}"
+                        Text="Handler" />
+
+                    <Grid Grid.Row="1" Margin="4,6,4,8">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="44" />
+                            <RowDefinition Height="44" />
+                            <RowDefinition Height="44" />
+                        </Grid.RowDefinitions>
+
+                        <!--  Loading Position  -->
+                        <Grid Grid.Row="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="130" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                Grid.Column="0"
+                                Style="{StaticResource ConfigOpHandlerLabel}"
+                                Text="Loading Position" />
+                            <TextBox
+                                Grid.Column="1"
+                                Style="{StaticResource ConfigOpHandlerTextBox}"
+                                Text="{Binding HandlerLoadingPositionDeg, UpdateSourceTrigger=LostFocus}" />
+                            <TextBlock
+                                Grid.Column="2"
+                                Width="Auto"
+                                Margin="4,0,0,0"
+                                Style="{StaticResource ConfigOpUnitText}"
+                                Text="°" />
+                            <Button
+                                Grid.Column="4"
+                                Command="{Binding SetLoadingPositionCommand}"
+                                Content="Set"
+                                Style="{StaticResource ConfigOpSetMoveButton}" />
+                            <Button
+                                Grid.Column="5"
+                                Command="{Binding MoveLoadingPositionCommand}"
+                                Content="Move"
+                                Style="{StaticResource ConfigOpSetMoveButton}" />
+                        </Grid>
+
+                        <!--  Unloading Position  -->
+                        <Grid Grid.Row="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="130" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                Grid.Column="0"
+                                Style="{StaticResource ConfigOpHandlerLabel}"
+                                Text="Unloading Position" />
+                            <TextBox
+                                Grid.Column="1"
+                                Style="{StaticResource ConfigOpHandlerTextBox}"
+                                Text="{Binding HandlerUnloadingPositionDeg, UpdateSourceTrigger=LostFocus}" />
+                            <TextBlock
+                                Grid.Column="2"
+                                Width="Auto"
+                                Margin="4,0,0,0"
+                                Style="{StaticResource ConfigOpUnitText}"
+                                Text="°" />
+                            <Button
+                                Grid.Column="4"
+                                Command="{Binding SetUnloadingPositionCommand}"
+                                Content="Set"
+                                Style="{StaticResource ConfigOpSetMoveButton}" />
+                            <Button
+                                Grid.Column="5"
+                                Command="{Binding MoveUnloadingPositionCommand}"
+                                Content="Move"
+                                Style="{StaticResource ConfigOpSetMoveButton}" />
+                        </Grid>
+
+                        <!--  Current Position + Homed  -->
+                        <Grid Grid.Row="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="130" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                Grid.Column="0"
+                                Style="{StaticResource ConfigOpHandlerLabel}"
+                                Text="Current Position" />
+                            <TextBox
+                                Grid.Column="1"
+                                Style="{StaticResource ConfigOpCurrentPositionTextBox}"
+                                Text="{Binding CurrentPositionDeg, Mode=OneWay}" />
+                            <TextBlock
+                                Grid.Column="2"
+                                Width="Auto"
+                                Margin="4,0,0,0"
+                                Style="{StaticResource ConfigOpUnitText}"
+                                Text="°" />
+                            <StackPanel
+                                Grid.Column="4"
+                                VerticalAlignment="Center"
+                                Orientation="Horizontal">
+                                <Ellipse
+                                    Width="12"
+                                    Height="12"
+                                    Margin="0,0,6,0"
+                                    StrokeThickness="1">
+                                    <Ellipse.Style>
+                                        <Style TargetType="Ellipse">
+                                            <Setter Property="Fill" Value="#BBBBBB" />
+                                            <Setter Property="Stroke" Value="#999999" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsTableHomed}" Value="True">
+                                                    <Setter Property="Fill" Value="#3CB371" />
+                                                    <Setter Property="Stroke" Value="#2E8B57" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Ellipse.Style>
+                                </Ellipse>
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontSize="14"
+                                    Text="Homed" />
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!--  Bottom action bar  -->
+        <StackPanel
+            Grid.Row="2"
+            Margin="0,8,0,0"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Bottom"
+            Orientation="Horizontal">
+            <Button Command="{Binding ReloadCommand}" Style="{StaticResource ConfigOpFooterButton}">
+                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                    <iconpacks:PackIconMaterial
+                        Width="16"
+                        Height="16"
+                        Margin="0,0,6,0"
+                        Kind="Refresh" />
+                    <TextBlock Text="Reload" />
+                </StackPanel>
+            </Button>
+            <Button
+                Width="110"
+                Height="36"
+                Margin="6,0,0,0"
+                Command="{Binding SaveCommand}"
+                Style="{DynamicResource MahApps.Styles.Button.Square.Accent}">
+                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                    <iconpacks:PackIconMaterial
+                        Width="16"
+                        Height="16"
+                        Margin="0,0,6,0"
+                        Kind="ContentSave" />
+                    <TextBlock Text="Save" />
+                </StackPanel>
+            </Button>
+        </StackPanel>
+    </Grid>
+</UserControl>

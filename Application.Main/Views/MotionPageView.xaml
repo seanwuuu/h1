@@ -1,0 +1,468 @@
+﻿<UserControl
+    x:Class="Application.Main.Views.MotionPageView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:coremodel="clr-namespace:Core.Models;assembly=Core"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:iconpacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:Application.Main.Views"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:prism="http://prismlibrary.com/"
+    xmlns:views="clr-namespace:Application.Main.Views"
+    xmlns:vm="clr-namespace:Application.Main.ViewModels"
+    Width="800"
+    Height="540"
+    d:DataContext="{d:DesignInstance vm:MotionPageViewModel}"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="#B8D8FF"
+    BorderBrush="#0078D7"
+    BorderThickness="1"
+    FontSize="16"
+    mc:Ignorable="d">
+    <Grid Margin="20,10">
+        <!--  主表格布局：使用 Grid 模拟表格  -->
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <!--  状态行标签列  -->
+            <ColumnDefinition Width="*" />
+            <!--  Table R 列  -->
+            <ColumnDefinition Width="*" />
+            <!--  Wheel R 列  -->
+            <ColumnDefinition Width="*" />
+            <!--  Wheel Z 列  -->
+            <ColumnDefinition Width="*" />
+            <!--  Dress R 列  -->
+            <ColumnDefinition Width="*" />
+            <!--  Dress Z 列  -->
+            <ColumnDefinition Width="*" />
+            <!--  OMM 列  -->
+            <ColumnDefinition Width="*" />
+            <!--  Reserved 列  -->
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <!--  轴名称行 0  -->
+            <RowDefinition Height="20" />
+            <!--  空白间隔 1  -->
+
+            <RowDefinition Height="Auto" />
+            <!--  Positive Limit 行 2  -->
+            <RowDefinition Height="Auto" />
+            <!--  分隔线 3  -->
+            <RowDefinition Height="Auto" />
+            <!--  Negative Limit 行 4  -->
+            <RowDefinition Height="Auto" />
+            <!--  分隔线 5  -->
+            <RowDefinition Height="Auto" />
+            <!--  Home Sensor 行 6  -->
+            <RowDefinition Height="Auto" />
+            <!--  分隔线 7  -->
+            <RowDefinition Height="Auto" />
+            <!--  Servo On/Off 行 8  -->
+            <RowDefinition Height="Auto" />
+            <!--  分隔线 9  -->
+            <RowDefinition Height="Auto" />
+            <!--  Amp Fault 行 10  -->
+            <RowDefinition Height="Auto" />
+            <!--  分隔线 11  -->
+            <RowDefinition Height="Auto" />
+            <!--  Homed 行 12  -->
+            <RowDefinition Height="Auto" />
+            <!--  分隔线 13  -->
+            <RowDefinition Height="Auto" />
+            <!--  Current Pos 行 14  -->
+            <RowDefinition Height="Auto" />
+            <!--  底部粗分隔线 15  -->
+        </Grid.RowDefinitions>
+
+        <!--  轴名称行（Table R, Wheel R, etc.）显示为上下两行  -->
+        <TextBlock
+            Grid.Row="0"
+            Grid.Column="0"
+            FontWeight="Bold"
+            Style="{StaticResource StatusLabelStyle}"
+            Text=" " />
+
+        <!--  Table R 列  -->
+        <StackPanel
+            Grid.Row="0"
+            Grid.Column="1"
+            Style="{StaticResource AxisHeaderContainerStyle}">
+            <TextBlock Style="{StaticResource AxisMainTextStyle}" Text="Wheel" />
+            <TextBlock Style="{StaticResource AxisSubTextStyle}" Text="Z" />
+        </StackPanel>
+
+        <!--  Wheel R 列  -->
+        <StackPanel
+            Grid.Row="0"
+            Grid.Column="2"
+            Style="{StaticResource AxisHeaderContainerStyle}">
+            <TextBlock Style="{StaticResource AxisMainTextStyle}" Text="Table" />
+            <TextBlock Style="{StaticResource AxisSubTextStyle}" Text="R" />
+        </StackPanel>
+
+        <!--  Wheel Z 列  -->
+        <StackPanel
+            Grid.Row="0"
+            Grid.Column="3"
+            Style="{StaticResource AxisHeaderContainerStyle}">
+            <TextBlock Style="{StaticResource AxisMainTextStyle}" Text="Dress" />
+            <TextBlock Style="{StaticResource AxisSubTextStyle}" Text="R" />
+        </StackPanel>
+
+        <!--  Dress R 列  -->
+        <StackPanel
+            Grid.Row="0"
+            Grid.Column="4"
+            Style="{StaticResource AxisHeaderContainerStyle}">
+            <TextBlock Style="{StaticResource AxisMainTextStyle}" Text="Dress" />
+            <TextBlock Style="{StaticResource AxisSubTextStyle}" Text="Z" />
+        </StackPanel>
+
+        <!--  Dress Z 列  -->
+        <StackPanel
+            Grid.Row="0"
+            Grid.Column="5"
+            Style="{StaticResource AxisHeaderContainerStyle}">
+            <TextBlock Style="{StaticResource AxisMainTextStyle}" Text="Inner" />
+            <TextBlock Style="{StaticResource AxisSubTextStyle}" Text="Z" />
+        </StackPanel>
+
+        <!--  OMM 列  -->
+        <StackPanel
+            Grid.Row="0"
+            Grid.Column="6"
+            Style="{StaticResource AxisHeaderContainerStyle}">
+            <TextBlock Style="{StaticResource AxisMainTextStyle}" Text="OMM" />
+            <TextBlock Style="{StaticResource AxisSubTextStyle}" Text="" />
+        </StackPanel>
+
+        <!--  Reserved 列  -->
+        <StackPanel
+            Grid.Row="0"
+            Grid.Column="7"
+            Style="{StaticResource AxisHeaderContainerStyle}">
+            <TextBlock Style="{StaticResource AxisMainTextStyle}" Text="Outter" />
+            <TextBlock Style="{StaticResource AxisSubTextStyle}" Text="Z" />
+        </StackPanel>
+
+        <!--  1. Positive Limit 行  -->
+        <TextBlock
+            Grid.Row="2"
+            Grid.Column="0"
+            Style="{StaticResource StatusLabelStyle}"
+            Text="Positive Limit" />
+        <Border
+            Grid.Row="2"
+            Grid.Column="1"
+            Background="{Binding ControlCard.ServoDatas[0].IsPositiveHardLimit, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="2"
+            Grid.Column="2"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="2"
+            Grid.Column="3"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="2"
+            Grid.Column="4"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="2"
+            Grid.Column="5"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="2"
+            Grid.Column="6"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="2"
+            Grid.Column="7"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+
+        <!--  分隔线 1  -->
+        <Border Grid.Row="3" Style="{StaticResource SeparatorStyle}" />
+
+        <!--  2. Negative Limit 行  -->
+        <TextBlock
+            Grid.Row="4"
+            Grid.Column="0"
+            Style="{StaticResource StatusLabelStyle}"
+            Text="Negative Limit" />
+        <Border
+            Grid.Row="4"
+            Grid.Column="1"
+            Background="{Binding ControlCard.ServoDatas[0].IsNegativeHardLimit, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="4"
+            Grid.Column="2"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="4"
+            Grid.Column="3"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="4"
+            Grid.Column="4"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="4"
+            Grid.Column="5"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="4"
+            Grid.Column="6"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="4"
+            Grid.Column="7"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+
+        <!--  分隔线 2  -->
+        <Border Grid.Row="5" Style="{StaticResource SeparatorStyle}" />
+
+        <!--  3. Home Sensor 行  -->
+        <TextBlock
+            Grid.Row="6"
+            Grid.Column="0"
+            Style="{StaticResource StatusLabelStyle}"
+            Text="Home Sensor" />
+        <Border
+            Grid.Row="6"
+            Grid.Column="1"
+            Background="{Binding ControlCard.ServoDatas[0].IsAtOrigin, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="6"
+            Grid.Column="2"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="6"
+            Grid.Column="3"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="6"
+            Grid.Column="4"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="6"
+            Grid.Column="5"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="6"
+            Grid.Column="6"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="6"
+            Grid.Column="7"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+
+        <!--  分隔线 3  -->
+        <Border Grid.Row="7" Style="{StaticResource SeparatorStyle}" />
+
+        <!--  4. Servo On/Off 行  -->
+        <TextBlock
+            Grid.Row="8"
+            Grid.Column="0"
+            Style="{StaticResource StatusLabelStyle}"
+            Text="Servo On/Off" />
+        <Border
+            Grid.Row="8"
+            Grid.Column="1"
+            Background="{Binding ControlCard.ServoDatas[0].IsServoOn, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="8"
+            Grid.Column="2"
+            Background="{Binding ControlCard.ServoDatas[1].IsServoOn, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="8"
+            Grid.Column="3"
+            Background="{Binding ControlCard.ServoDatas[2].IsServoOn, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="8"
+            Grid.Column="4"
+            Background="{Binding ControlCard.ServoDatas[3].IsServoOn, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="8"
+            Grid.Column="5"
+            Background="{Binding ControlCard.ServoDatas[4].IsServoOn, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="8"
+            Grid.Column="6"
+            Background="{Binding ControlCard.ServoDatas[5].IsServoOn, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="8"
+            Grid.Column="7"
+            Background="{Binding ControlCard.ServoDatas[6].IsServoOn, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+            Style="{StaticResource StatusLightStyle}" />
+
+        <!--  分隔线 4  -->
+        <Border Grid.Row="9" Style="{StaticResource SeparatorStyle}" />
+
+        <!--  5. Amp Fault 行  -->
+        <TextBlock
+            Grid.Row="10"
+            Grid.Column="0"
+            Style="{StaticResource StatusLabelStyle}"
+            Text="Amp Fault" />
+        <Border
+            Grid.Row="10"
+            Grid.Column="1"
+            Background="{Binding ControlCard.ServoDatas[0].IsAlarmSignal, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="10"
+            Grid.Column="2"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="10"
+            Grid.Column="3"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="10"
+            Grid.Column="4"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="10"
+            Grid.Column="5"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="10"
+            Grid.Column="6"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="10"
+            Grid.Column="7"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+
+        <!--  分隔线 5  -->
+        <Border Grid.Row="11" Style="{StaticResource SeparatorStyle}" />
+
+        <!--  6. Homed 行  -->
+        <TextBlock
+            Grid.Row="12"
+            Grid.Column="0"
+            Style="{StaticResource StatusLabelStyle}"
+            Text="Homed" />
+        <Border
+            Grid.Row="12"
+            Grid.Column="1"
+            Background="{Binding ControlCard.ServoDatas[0].IsHomed, Converter={StaticResource BooleanToColorConverter}, ConverterParameter=Invert}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="12"
+            Grid.Column="2"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="12"
+            Grid.Column="3"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="12"
+            Grid.Column="4"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="12"
+            Grid.Column="5"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="12"
+            Grid.Column="6"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+        <Border
+            Grid.Row="12"
+            Grid.Column="7"
+            Background="{Binding ControlCard.IsServoOn, Converter={StaticResource BooleanToColorConverter}}"
+            Style="{StaticResource StatusLightStyle}" />
+
+        <!--  分隔线 6  -->
+        <Border Grid.Row="13" Style="{StaticResource SeparatorStyle}" />
+
+        <!--  7. Current Pos 行  -->
+        <TextBlock
+            Grid.Row="14"
+            Grid.Column="0"
+            Style="{StaticResource StatusLabelStyle}"
+            Text="Current Pos" />
+        <TextBlock
+            Grid.Row="14"
+            Grid.Column="1"
+            Style="{StaticResource CurrentPosLabelStyle}"
+            Text="{Binding ControlCard.ServoDatas[0].DisplayPosition, Mode=OneWay, FallbackValue='0', StringFormat={}{0:F0}}" />
+        <TextBlock
+            Grid.Row="14"
+            Grid.Column="2"
+            Style="{StaticResource CurrentPosLabelStyle}"
+            Text="{Binding ControlCard.ServoDatas[1].DisplayPosition, Mode=OneWay, FallbackValue='0', StringFormat={}{0:F0}}" />
+        <TextBlock
+            Grid.Row="14"
+            Grid.Column="3"
+            Style="{StaticResource CurrentPosLabelStyle}"
+            Text="{Binding ControlCard.ServoDatas[2].DisplayPosition, Mode=OneWay, FallbackValue='0', StringFormat={}{0:F0}}" />
+        <TextBlock />
+        <TextBlock
+            Grid.Row="14"
+            Grid.Column="4"
+            Style="{StaticResource CurrentPosLabelStyle}"
+            Text="{Binding ControlCard.ServoDatas[3].DisplayPosition, Mode=OneWay, FallbackValue='0', StringFormat={}{0:F0}}" />
+        <TextBlock
+            Grid.Row="14"
+            Grid.Column="5"
+            Style="{StaticResource CurrentPosLabelStyle}"
+            Text="{Binding ControlCard.ServoDatas[4].DisplayPosition, Mode=OneWay, FallbackValue='0', StringFormat={}{0:F0}}" />
+        <TextBlock
+            Grid.Row="14"
+            Grid.Column="6"
+            Style="{StaticResource CurrentPosLabelStyle}"
+            Text="{Binding ControlCard.ServoDatas[5].DisplayPosition, Mode=OneWay, FallbackValue='0', StringFormat={}{0:F0}}" />
+        <TextBlock
+            Grid.Row="14"
+            Grid.Column="7"
+            Style="{StaticResource CurrentPosLabelStyle}"
+            Text="{Binding ControlCard.ServoDatas[6].DisplayPosition, Mode=OneWay, FallbackValue='0', StringFormat={}{0:F0}}" />
+
+        <!--  底部粗分隔线  -->
+        <Border Grid.Row="15" Style="{StaticResource BottomSeparatorStyle}" />
+    </Grid>
+</UserControl>

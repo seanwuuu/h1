@@ -1,0 +1,418 @@
+﻿<UserControl
+    x:Class="Application.Main.Views.MachineMotionMPGView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:Application.Share.Controls;assembly=Application.Share"
+    xmlns:coremodel="clr-namespace:Core.Models;assembly=Core"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:Application.Main.Views"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:prism="http://prismlibrary.com/"
+    xmlns:vm="clr-namespace:Application.Main.ViewModels"
+    d:DesignHeight="900"
+    d:DesignWidth="1800"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="#F2F2F2"
+    FontFamily="Segoe UI"
+    FontSize="16"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <LinearGradientBrush x:Key="MpgHeaderBackground" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Offset="0" Color="#444444" />
+            <GradientStop Offset="0.55" Color="#444444" />
+            <GradientStop Offset="1" Color="#444444" />
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="MpgCellBackground" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Offset="0" Color="#4A4A4A" />
+            <GradientStop Offset="1" Color="#4A4A4A" />
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="MpgPageBackground" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Offset="0" Color="#F2F2F2" />
+            <GradientStop Offset="1" Color="#F2F2F2" />
+        </LinearGradientBrush>
+
+        <Style x:Key="MpgTableCellBorderStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource MpgCellBackground}" />
+            <Setter Property="BorderBrush" Value="#666666" />
+            <Setter Property="BorderThickness" Value="0,0,1,1" />
+            <Setter Property="SnapsToDevicePixels" Value="True" />
+        </Style>
+
+        <Style
+            x:Key="MpgTableHeaderBorderStyle"
+            BasedOn="{StaticResource MpgTableCellBorderStyle}"
+            TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource MpgHeaderBackground}" />
+            <Setter Property="BorderBrush" Value="#666666" />
+        </Style>
+
+        <Style x:Key="MpgTableTextStyle" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
+        </Style>
+
+        <Style
+            x:Key="MpgTableHeaderTextStyle"
+            BasedOn="{StaticResource MpgTableTextStyle}"
+            TargetType="TextBlock">
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+
+        <Style x:Key="MpgTextBoxStyle" TargetType="TextBox">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CaretBrush" Value="White" />
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="TextAlignment" Value="Center" />
+        </Style>
+
+        <Style x:Key="MpgComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Background" Value="#4B5055" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="Black" />
+            <Setter Property="Padding" Value="0" />
+        </Style>
+
+        <Style x:Key="MpgComboBoxItemStyle" TargetType="ComboBoxItem">
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="Foreground" Value="Black" />
+        </Style>
+
+        <Style x:Key="MpgSaveButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="118" />
+            <Setter Property="Height" Value="46" />
+            <Setter Property="Background" Value="#DDDDDD" />
+            <Setter Property="BorderBrush" Value="#AAAAAA" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="Black" />
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border
+                            x:Name="ButtonBorder"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="3">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="#FFFFFF" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="#DCDCDC" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="0" Background="#F2F2F2">
+        <Viewbox
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            Stretch="Uniform"
+            StretchDirection="Both">
+            <Grid
+                Width="1044"
+                Height="780"
+                Background="#F2F2F2">
+                <Border Margin="8,10,8,8">
+                    <Border>
+                        <Grid Margin="10">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="499" />
+                                <RowDefinition Height="76" />
+                            </Grid.RowDefinitions>
+
+                            <Border
+                                Grid.Row="0"
+                                Margin="0,0,0,12"
+                                BorderBrush="#E2E3E8"
+                                BorderThickness="2"
+                                CornerRadius="2">
+                                <Border BorderBrush="#1E2227" BorderThickness="1">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="1.03*" />
+                                            <ColumnDefinition Width="1*" />
+                                            <ColumnDefinition Width="1*" />
+                                            <ColumnDefinition Width="1.1*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="58" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                        </Grid.RowDefinitions>
+
+                                        <Border
+                                            Grid.Row="0"
+                                            Grid.Column="0"
+                                            Style="{StaticResource MpgTableHeaderBorderStyle}">
+                                            <TextBlock Style="{StaticResource MpgTableHeaderTextStyle}" Text="Item" />
+                                        </Border>
+                                        <Border
+                                            Grid.Row="0"
+                                            Grid.Column="1"
+                                            Style="{StaticResource MpgTableHeaderBorderStyle}">
+                                            <TextBlock Style="{StaticResource MpgTableHeaderTextStyle}" Text="Wheel Z" />
+                                        </Border>
+                                        <Border
+                                            Grid.Row="0"
+                                            Grid.Column="2"
+                                            Style="{StaticResource MpgTableHeaderBorderStyle}">
+                                            <TextBlock Style="{StaticResource MpgTableHeaderTextStyle}" Text="Dress Z" />
+                                        </Border>
+                                        <Border
+                                            Grid.Row="0"
+                                            Grid.Column="3"
+                                            Style="{StaticResource MpgTableHeaderBorderStyle}">
+                                            <TextBlock Style="{StaticResource MpgTableHeaderTextStyle}" Text="OMM" />
+                                        </Border>
+
+                                        <Border
+                                            Grid.Row="1"
+                                            Grid.Column="0"
+                                            Style="{StaticResource MpgTableCellBorderStyle}">
+                                            <TextBlock Style="{StaticResource MpgTableTextStyle}" Text="X1" />
+                                        </Border>
+                                        <Border
+                                            Grid.Row="1"
+                                            Grid.Column="1"
+                                            Style="{StaticResource MpgTableCellBorderStyle}">
+                                            <TextBox Style="{StaticResource MpgTextBoxStyle}" Text="3" />
+                                        </Border>
+                                        <Border
+                                            Grid.Row="1"
+                                            Grid.Column="2"
+                                            Style="{StaticResource MpgTableCellBorderStyle}">
+                                            <TextBox Style="{StaticResource MpgTextBoxStyle}" Text="3" />
+                                        </Border>
+                                        <Border
+                                            Grid.Row="1"
+                                            Grid.Column="3"
+                                            Style="{StaticResource MpgTableCellBorderStyle}">
+                                            <TextBox Style="{StaticResource MpgTextBoxStyle}" Text="3" />
+                                        </Border>
+
+                                        <Border
+                                            Grid.Row="2"
+                                            Grid.Column="0"
+                                            Style="{StaticResource MpgTableCellBorderStyle}">
+                                            <TextBlock Style="{StaticResource MpgTableTextStyle}" Text="X10" />
+                                        </Border>
+                                        <Border
+                                            Grid.Row="2"
+                                            Grid.Column="1"
+                                            Style="{StaticResource MpgTableCellBorderStyle}">
+                                            <TextBox Style="{StaticResource MpgTextBoxStyle}" Text="25" />
+                                        </Border>
+                                        <Border
+                                            Grid.Row="2"
+                                            Grid.Column="2"
+                                            Style="{StaticResource MpgTableCellBorderStyle}">
+                                            <TextBox Style="{StaticResource MpgTextBoxStyle}" Text="25" />
+                                        </Border>
+                                        <Border
+                                            Grid.Row="2"
+                                            Grid.Column="3"
+                                            Style="{StaticResource MpgTableCellBorderStyle}">
+                                            <TextBox Style="{StaticResource MpgTextBoxStyle}" Text="25" />
+                                        </Border>
+
+                                        <Border
+                                            Grid.Row="3"
+                                            Grid.Column="0"
+                                            Style="{StaticResource MpgTableCellBorderStyle}">
+                                            <TextBlock Style="{StaticResource MpgTableTextStyle}" Text="X100" />
+                                        </Border>
+                                        <Border
+                                            Grid.Row="3"
+                                            Grid.Column="1"
+                                            Style="{StaticResource MpgTableCellBorderStyle}">
+                                            <TextBox Style="{StaticResource MpgTextBoxStyle}" Text="32" />
+                                        </Border>
+                                        <Border
+                                            Grid.Row="3"
+                                            Grid.Column="2"
+                                            Style="{StaticResource MpgTableCellBorderStyle}">
+                                            <TextBox Style="{StaticResource MpgTextBoxStyle}" Text="32" />
+                                        </Border>
+                                        <Border
+                                            Grid.Row="3"
+                                            Grid.Column="3"
+                                            Style="{StaticResource MpgTableCellBorderStyle}">
+                                            <TextBox Style="{StaticResource MpgTextBoxStyle}" Text="32" />
+                                        </Border>
+
+                                        <Border
+                                            Grid.Row="4"
+                                            Grid.Column="0"
+                                            Style="{StaticResource MpgTableCellBorderStyle}">
+                                            <TextBlock Style="{StaticResource MpgTableTextStyle}" Text="Direction" />
+                                        </Border>
+                                        <Border
+                                            Grid.Row="4"
+                                            Grid.Column="1"
+                                            Style="{StaticResource MpgTableCellBorderStyle}">
+                                            <ComboBox
+                                                ItemContainerStyle="{StaticResource MpgComboBoxItemStyle}"
+                                                SelectedIndex="1"
+                                                Style="{StaticResource MpgComboBoxStyle}">
+                                                <ComboBoxItem Content="CW" />
+                                                <ComboBoxItem Content="CCW" />
+                                            </ComboBox>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="4"
+                                            Grid.Column="2"
+                                            Style="{StaticResource MpgTableCellBorderStyle}">
+                                            <ComboBox
+                                                ItemContainerStyle="{StaticResource MpgComboBoxItemStyle}"
+                                                SelectedIndex="1"
+                                                Style="{StaticResource MpgComboBoxStyle}">
+                                                <ComboBoxItem Content="CW" />
+                                                <ComboBoxItem Content="CCW" />
+                                            </ComboBox>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="4"
+                                            Grid.Column="3"
+                                            Style="{StaticResource MpgTableCellBorderStyle}">
+                                            <ComboBox
+                                                ItemContainerStyle="{StaticResource MpgComboBoxItemStyle}"
+                                                SelectedIndex="1"
+                                                Style="{StaticResource MpgComboBoxStyle}">
+                                                <ComboBoxItem Content="CW" />
+                                                <ComboBoxItem Content="CCW" />
+                                            </ComboBox>
+                                        </Border>
+
+                                        <Border
+                                            Grid.Row="5"
+                                            Grid.Column="0"
+                                            Style="{StaticResource MpgTableCellBorderStyle}">
+                                            <TextBlock Style="{StaticResource MpgTableTextStyle}" Text="Mode" />
+                                        </Border>
+                                        <Border
+                                            Grid.Row="5"
+                                            Grid.Column="1"
+                                            Style="{StaticResource MpgTableCellBorderStyle}">
+                                            <ComboBox
+                                                ItemContainerStyle="{StaticResource MpgComboBoxItemStyle}"
+                                                SelectedIndex="2"
+                                                Style="{StaticResource MpgComboBoxStyle}">
+                                                <ComboBoxItem Content="X1" />
+                                                <ComboBoxItem Content="X2" />
+                                                <ComboBoxItem Content="X4" />
+                                            </ComboBox>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="5"
+                                            Grid.Column="2"
+                                            Style="{StaticResource MpgTableCellBorderStyle}">
+                                            <ComboBox
+                                                ItemContainerStyle="{StaticResource MpgComboBoxItemStyle}"
+                                                SelectedIndex="2"
+                                                Style="{StaticResource MpgComboBoxStyle}">
+                                                <ComboBoxItem Content="X1" />
+                                                <ComboBoxItem Content="X2" />
+                                                <ComboBoxItem Content="X4" />
+                                            </ComboBox>
+                                        </Border>
+                                        <Border
+                                            Grid.Row="5"
+                                            Grid.Column="3"
+                                            Style="{StaticResource MpgTableCellBorderStyle}">
+                                            <ComboBox
+                                                ItemContainerStyle="{StaticResource MpgComboBoxItemStyle}"
+                                                SelectedIndex="2"
+                                                Style="{StaticResource MpgComboBoxStyle}">
+                                                <ComboBoxItem Content="X1" />
+                                                <ComboBoxItem Content="X2" />
+                                                <ComboBoxItem Content="X4" />
+                                            </ComboBox>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </Border>
+
+                            <!--<Button
+                        Grid.Row="1"
+                        Margin="0,0,0,4"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource MpgSaveButtonStyle}">
+                        <StackPanel Orientation="Horizontal">
+                            <iconPacks:PackIconModern
+                                Width="34"
+                                Height="34"
+                                Margin="0,0,28,0"
+                                VerticalAlignment="Center"
+                                Foreground="Black"
+                                Kind="Save" />
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                FontSize="18"
+                                Foreground="Black"
+                                Text="保存" />
+                        </StackPanel>
+                    </Button>-->
+
+                            <Button
+                                x:Name="B_Save"
+                                Grid.Row="1"
+                                Width="80"
+                                Height="34"
+                                Margin="0,-50,2,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                BorderBrush="#555555"
+                                Content="SAVE"
+                                FontSize="14"
+                                Foreground="Black" />
+                        </Grid>
+                    </Border>
+                </Border>
+            </Grid>
+        </Viewbox>
+    </Grid>
+</UserControl>
+
+
+

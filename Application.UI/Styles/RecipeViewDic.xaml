@@ -1,0 +1,203 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converters="[converters ]clr-namespace:Application.UI.Converters"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks">
+
+    <Style x:Key="RecipeViewSelectButtonStyle" TargetType="Button">
+        <Setter Property="Width" Value="100" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="Margin" Value="5,10,5,0" />
+        <Setter Property="Background" Value="#ADD8E6" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="Black" />
+    </Style>
+
+    <Style x:Key="RecipeViewCopyRecipeTextStyle" TargetType="TextBlock">
+        <Setter Property="Margin" Value="0,3" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Width" Value="70" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="FontSize" Value="12" />
+    </Style>
+
+    <Style x:Key="RecipeViewThickTextStyle" TargetType="TextBlock">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Width" Value="80" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="TextAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,10,5,10" />
+    </Style>
+
+    <Style x:Key="RecipeViewThickTextBoxStyle" TargetType="TextBox">
+        <Setter Property="Width" Value="70" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Background" Value="White" />
+        <Setter Property="Foreground" Value="Black" />
+        <Setter Property="Padding" Value="2" />
+        <Setter Property="Margin" Value="5,0" />
+        <Setter Property="BorderBrush" Value="#666666" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+
+    <Style x:Key="RecipeViewUmTextStyle" TargetType="TextBlock">
+        <Setter Property="Width" Value="40" />
+        <Setter Property="Margin" Value="5,0,0,0" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="Black" />
+    </Style>
+
+    <Style x:Key="RecipeViewThickStackPanel" TargetType="StackPanel">
+        <Setter Property="Margin" Value="0,0,30,0" />
+        <Setter Property="Orientation" Value="Horizontal" />
+    </Style>
+
+    <Style x:Key="RecipeViewTextBlockHeaderStyle" TargetType="TextBlock">
+        <Setter Property="Width" Value="160" />
+        <Setter Property="Padding" Value="5" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="TextAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="RecipeViewReLoadButtonStyle" TargetType="Button">
+        <Setter Property="Width" Value="100" />
+        <Setter Property="Height" Value="40" />
+
+        <Setter Property="Background" Value="White" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="Black" />
+    </Style>
+
+    <!--  标签页样式  -->
+    <Style x:Key="RecipeViewTabHeaderStyle" TargetType="TabItem">
+        <!--  设置默认背景色（未选中时）  -->
+        <Setter Property="Background" Value="#3B4446" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="Width" Value="120" />
+
+        <!--  设置鼠标悬停时的背景色  -->
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabItem">
+                    <Border
+                        x:Name="Border"
+                        Margin="2,0"
+                        Padding="12,6"
+                        Background="{TemplateBinding Background}"
+                        BorderThickness="0">
+                        <StackPanel
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal">
+                            <!--  标题文字  -->
+                            <ContentPresenter
+                                x:Name="ContentSite"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                ContentSource="Header"
+                                TextElement.FontSize="16"
+                                TextElement.Foreground="{TemplateBinding Foreground}" />
+                        </StackPanel>
+                    </Border>
+
+                    <ControlTemplate.Triggers>
+                        <!--  选中时的样式  -->
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Border" Property="Background" Value="White" />
+                            <Setter Property="Foreground" Value="Black" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+
+    <Style x:Key="RecipeParam1stGrindStyle" TargetType="TextBlock">
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,0,5,5" />
+    </Style>
+
+    <Style x:Key="RecipeParam1stGrindValueTextBoxStyle" TargetType="TextBox">
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Width" Value="70" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="BorderBrush" Value="Black" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,20,5,0" />
+        <Setter Property="TextAlignment" Value="Center" />
+    </Style>
+
+
+
+    <Style x:Key="RecipeViewSmallTabHeaderStyle" TargetType="TabItem">
+
+        <Setter Property="Background" Value="#3B4446" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="Width" Value="100" />
+
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabItem">
+                    <Border
+                        x:Name="Border"
+                        Margin="2,0"
+                        Padding="12,6"
+                        Background="{TemplateBinding Background}"
+                        BorderThickness="0">
+                        <StackPanel
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal">
+
+                            <ContentPresenter
+                                x:Name="ContentSite"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                ContentSource="Header"
+                                TextElement.FontSize="16"
+                                TextElement.Foreground="{TemplateBinding Foreground}" />
+                        </StackPanel>
+                    </Border>
+
+                    <ControlTemplate.Triggers>
+                        <!--  选中时的样式  -->
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Border" Property="Background" Value="White" />
+                            <Setter Property="Foreground" Value="Black" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+    <!--  1stGrind下面的文本输入框样式  -->
+    <Style x:Key="RecipeParamSmall1stGrindValueTextBoxStyle" TargetType="TextBox">
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Width" Value="70" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="BorderBrush" Value="Black" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,5,5,0" />
+        <Setter Property="TextAlignment" Value="Center" />
+    </Style>
+</ResourceDictionary>

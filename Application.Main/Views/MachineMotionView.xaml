@@ -1,0 +1,90 @@
+﻿<UserControl
+    x:Class="Application.Main.Views.MachineMotionView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:Application.Share.Controls;assembly=Application.Share"
+    xmlns:coremodel="clr-namespace:Core.Models;assembly=Core"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:Application.Main.Views"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:prism="http://prismlibrary.com/"
+    xmlns:vm="clr-namespace:Application.Main.ViewModels"
+    d:DesignHeight="900"
+    d:DesignWidth="1800"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="#B8D8FF"
+    FontSize="16"
+    mc:Ignorable="d">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <i:InvokeCommandAction Command="{Binding LoadedCommand}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220" />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+        <StackPanel Background="White">
+            <RadioButton
+                Margin="0,0,0,5"
+                Command="{Binding NavigatonToViewCommand}"
+                CommandParameter="{x:Static coremodel:Names.MachineMotionAxisView}"
+                Content="Axis"
+                Style="{StaticResource RadioButton.Menu.Style}" />
+
+            <RadioButton
+                Margin="0,0,0,5"
+                Command="{Binding NavigatonToViewCommand}"
+                CommandParameter="{x:Static coremodel:Names.MachineMotionParameterView}"
+                Content="Parameter"
+                Style="{StaticResource RadioButton.Menu.Style}" />
+
+            <RadioButton
+                Margin="0,0,0,5"
+                Command="{Binding NavigatonToViewCommand}"
+                CommandParameter="{x:Static coremodel:Names.MachineMotionSpeedView}"
+                Content="Speed"
+                Style="{StaticResource RadioButton.Menu.Style}" />
+
+            <RadioButton
+                Margin="0,0,0,5"
+                Command="{Binding NavigatonToViewCommand}"
+                CommandParameter="{x:Static coremodel:Names.MachineMotionLimitView}"
+                Content="Limit"
+                Style="{StaticResource RadioButton.Menu.Style}" />
+
+            <RadioButton
+                Margin="0,0,0,5"
+                Command="{Binding NavigatonToViewCommand}"
+                CommandParameter="{x:Static coremodel:Names.MachineMotionHardwareView}"
+                Content="Hardware"
+                Style="{StaticResource RadioButton.Menu.Style}" />
+
+            <RadioButton
+                Margin="0,0,0,5"
+                Command="{Binding NavigatonToViewCommand}"
+                CommandParameter="{x:Static coremodel:Names.MachineMotionMPGView}"
+                Content="MPG"
+                Style="{StaticResource RadioButton.Menu.Style}" />
+
+            <RadioButton
+                Command="{Binding NavigatonToViewCommand}"
+                CommandParameter="{x:Static coremodel:Names.MachineMotionScaleView}"
+                Content="Scale"
+                Style="{StaticResource RadioButton.Menu.Style}" />
+
+
+
+        </StackPanel>
+
+        <ContentControl Grid.Column="1" prism:RegionManager.RegionName="{x:Static coremodel:Names.MachineMotionRegion}" />
+    </Grid>
+</UserControl>

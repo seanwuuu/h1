@@ -1,0 +1,27 @@
+---
+description: 新功能优先查阅 BCL 库，复用 IsPause/Reset 等现有能力，禁止重复造轮子
+globs:
+  - Application.Run/Operation/**
+  - Application.Run/ViewModels/OperationViewModel.cs
+  - docs/**
+alwaysApply: false
+---
+
+# 优先复用 BCL
+
+改 Operation 状态机、启停/暂停/中止前，**先查 BCL 是否已有 API**。
+
+详细清单见 `docs/开发约束_优先复用BCL.md`。
+
+## 必须
+
+- 暂停主链：`Fsm.IsPause` / `PauseAuto`，**不** Reset、**不** Abort
+- 继续：`ResumeAuto`（`IsPause=false`），**不** `StartAuto`
+- 从头跑：`StartAuto`（内部 BCL `Reset()`）
+- 中止收工：`AbortOperationAsync`（StopAuto + Sync Reset + 硬收）
+
+## 禁止
+
+- 在 ViewModel/FSM 自建暂停 gate 替代 `IsPause`
+- 用 `StartAuto` 或手写 `Reset` 实现「从暂停点继续」
+- 未查阅 `docs/_bcl_fsm_api.txt` 即新增状态机控制逻辑

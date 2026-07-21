@@ -1,0 +1,42 @@
+---
+description: 联调排查靠 log；禁止让用户盯代码/现场/IO；Agent 主动打点、用户只反馈 log
+alwaysApply: true
+---
+
+# 联调排查靠 Log（全仓库总规则）
+
+**所有 Agent 默认遵守**，无需用户每次提醒。详细说明见 `docs/开发约束_联调排查靠Log.md`。
+
+## 闭环
+
+Agent 加 log → 用户复现一次 → 用户贴 log → Agent 读 log 定性并修代码。
+
+## 必须
+
+- 缺信息时**先加 log 再让用户复现**；回复里给出 **grep 关键字**
+- Fail/超时/门禁/等待：log 含**步骤名 + 关键 raw 值**（DI/DO/轴位/耗时 ms）
+- 用户贴 log 后 Agent **自行读 log 修**，并说明依据哪几行
+- 等待类 Continue 禁止每 tick Info；允许 **≥5s** 诊断快照
+
+## 禁止
+
+- 让用户盯 MachineIO、喷嘴、界面、听泵声/设备声音
+- 让用户翻代码找断点、对照现场猜原因
+- 用截图/口述代替 log；把「可能」当结论而不读 log
+- 反复让用户做同一步人工观察
+
+## 用户只需
+
+启动/复现 → 把 `Shell/bin/Debug/logs/yyyy-MM-dd.log` 相关片段或时间点发给 Agent。
+
+## 例外
+
+换片、按急停、上电复位等**一次性物理操作**可要求用户执行；结果仍须用 log 验证。
+
+## 底层
+
+遵守 `no-low-level-hardware`：log 打在上层 Sync/ViewModel，不进雷赛驱动。
+
+## 子规范
+
+Operation/FSM → `operation-logging.mdc` + `docs/开发约束_Operation联调日志.md`
